@@ -1,0 +1,10 @@
+{
+  "name": "Vishrut Sakhiya | .NET Developer",
+  "short_name": "Vishrut Sakhiya | .NET Developer",
+  "description": "Portfolio of Vishrut Sakhiya, a .NET Developer and Software Engineer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#5a1a14",
+  "theme_color": "#5a1a14",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

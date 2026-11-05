@@ -1,0 +1,56 @@
+<section id="experience" class="relative overflow-hidden px-6 py-20 sm:py-28">
+  <div class="mx-auto max-w-3xl">
+    <app-section-header kicker="where i've worked" title="EXPERIENCE" tone="dark"></app-section-header>
+
+    <ol class="relative flex flex-col gap-10 before:absolute before:bottom-4 before:left-[9px] before:top-6 before:border-l-2 before:border-dashed before:border-(--color-accent)/40 before:content-['']">
+      @for (exp of experiences; track exp.role; let i = $index) {
+        <li
+          appReveal
+          [revealDelay]="(i * 120) + 'ms'"
+          class="relative pl-10 sm:pl-14"
+        >
+          <span
+            aria-hidden="true"
+            class="absolute left-0 top-6 h-5 w-5 rounded-full border-4 border-(--color-canvas)"
+            [ngClass]="{
+              'bg-(--color-accent) ring-4 ring-(--color-accent)/30': exp.current,
+              'bg-(--color-accent)/50': !exp.current
+            }"
+          ></span>
+
+          <div class="paper-note relative rounded-sm p-6 sm:p-8">
+            <app-tape top="-14px" left="24px" [rotate]="-4"></app-tape>
+            <span class="font-marker text-xl text-(--color-accent)">{{ exp.badge }}</span>
+            <h3 class="font-display text-2xl tracking-tight text-(--color-ink) sm:text-3xl">
+              {{ exp.role }}
+            </h3>
+            <p class="mt-1 text-sm font-semibold text-(--color-accent)">
+              {{ exp.org }} · <span class="font-normal text-(--color-ink)/70">{{ exp.place }}</span>
+            </p>
+            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-(--color-ink)/85">
+              @for (point of exp.points; track point) {
+                <li class="flex gap-2">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-accent)"></span>
+                  {{ point }}
+                </li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
+
+    <ol aria-label="Growth path" class="mt-14 flex flex-wrap items-center justify-center gap-2 text-sm font-medium">
+      @for (step of growthPath; track step; let i = $index) {
+        <li class="flex items-center gap-2">
+          <span class="rounded-full bg-(--color-accent) px-4 py-1.5 text-(--color-canvas)">
+            {{ step }}
+          </span>
+          @if (i < growthPath.length - 1) {
+            <span aria-hidden="true" class="text-(--color-accent)">→</span>
+          }
+        </li>
+      }
+    </ol>
+  </div>
+</section>

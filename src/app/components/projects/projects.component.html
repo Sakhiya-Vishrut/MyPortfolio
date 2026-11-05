@@ -1,0 +1,118 @@
+<section id="projects" class="relative overflow-hidden px-6 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl">
+    <app-section-header kicker="real business applications" title="PROJECTS" tone="dark"></app-section-header>
+
+    <div class="grid gap-10 lg:grid-cols-2">
+      @for (project of projects; track project.id; let i = $index) {
+        <article
+          appReveal
+          [revealDelay]="(i * 100) + 'ms'"
+          class="film-strip group relative p-6 pt-12 pb-12 transition-transform duration-300 hover:-translate-y-1.5 sm:p-8 sm:pt-12 sm:pb-12"
+          [class.lg:col-span-2]="project.featured"
+        >
+          <div
+            class="grid gap-6"
+            [class.lg:grid-cols-[1.2fr_1fr]]="project.featured"
+          >
+            <div class="text-(--color-canvas)">
+              <p class="font-marker text-xl">
+                {{ project.featured ? 'primary project · ' : '' }}{{ project.subtitle }}
+              </p>
+              <h3
+                class="font-display tracking-tight text-(--color-paper)"
+                [ngClass]="project.featured ? 'text-5xl sm:text-7xl' : 'text-3xl sm:text-4xl'"
+              >
+                {{ project.name.toUpperCase() }}
+              </h3>
+              <p class="mt-3 max-w-xl leading-relaxed text-(--color-canvas)/90">
+                {{ project.description }}
+              </p>
+              <ul class="mt-4 space-y-1.5 text-sm">
+                @for (feat of project.features; track feat) {
+                  <li class="flex gap-2">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-canvas)"></span>
+                    {{ feat }}
+                  </li>
+                }
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                @for (tech of project.stack; track tech) {
+                  <app-tech-pill tone="light">{{ tech }}</app-tech-pill>
+                }
+              </div>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  (click)="openCaseStudy(project)"
+                  aria-haspopup="dialog"
+                  class="inline-flex items-center gap-2 rounded-full bg-(--color-paper) px-6 py-3 font-display text-xs tracking-widest text-(--color-accent) transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-canvas) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-accent)"
+                >
+                  VIEW CASE STUDY
+                  <app-svg-icon name="arrow-up-right" className="h-4 w-4"></app-svg-icon>
+                </button>
+                @if (project.github) {
+                  <a
+                    [href]="project.github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full border-2 border-(--color-canvas) px-6 py-3 font-display text-xs tracking-widest text-(--color-canvas) transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-canvas) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-accent)"
+                  >
+                    <app-svg-icon name="github" className="h-4 w-4"></app-svg-icon>
+                    GITHUB
+                  </a>
+                }
+                @if (project.liveUrl) {
+                  <a
+                    [href]="project.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-full border-2 border-(--color-canvas) px-6 py-3 font-display text-xs tracking-widest text-(--color-canvas)"
+                  >
+                    LIVE DEMO
+                  </a>
+                }
+              </div>
+            </div>
+
+            <div class="paper-note relative h-fit rotate-1 rounded-sm p-5">
+              <app-tape top="-14px" left="calc(50% - 45px)" [rotate]="4"></app-tape>
+              <p class="font-marker text-xl text-(--color-accent)">architecture highlights</p>
+              <ul class="mt-2 space-y-2">
+                @for (hl of project.highlights; track hl) {
+                  <li class="flex items-center gap-2 font-mono text-[13px] text-(--color-ink)">
+                    <span aria-hidden="true" class="text-(--color-accent)">▸</span>
+                    {{ hl }}
+                  </li>
+                }
+              </ul>
+              <p class="mt-4 border-t border-dashed border-(--color-accent)/30 pt-3 text-xs leading-relaxed text-(--color-ink)/75">
+                <strong>Problem solved:</strong> {{ project.problem }}
+              </p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <h3 class="mt-16 text-center font-marker text-3xl text-(--color-accent)">smaller projects</h3>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      @for (sp of smallerProjects; track sp.name) {
+        <li class="rounded-sm border border-(--color-ink)/15 bg-(--color-paper) p-4 transition-colors hover:border-(--color-accent)">
+          <h4 class="text-sm font-bold">{{ sp.name }}</h4>
+          <p class="mt-1 text-xs leading-relaxed text-(--color-ink)/70">{{ sp.text }}</p>
+        </li>
+      }
+    </ul>
+
+    <p class="mt-5 text-center text-sm">
+      <a
+        [href]="socialLinks.github"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-(--color-accent) underline underline-offset-4"
+      >
+        See them on GitHub
+      </a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<header
+  class="fixed inset-x-0 top-0 z-40 transition-all duration-300"
+  [ngClass]="{
+    'bg-(--color-accent)/95 shadow-lg backdrop-blur-md': isScrolled || isMobileMenuOpen,
+    'bg-transparent': !isScrolled && !isMobileMenuOpen
+  }"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+    <a
+      href="#top"
+      aria-label="Sakhiya Vishrut — home"
+      class="nav-focus flex items-center gap-2 font-display text-2xl tracking-tight text-(--color-canvas)"
+    >
+      <span class="flex h-9 w-9 items-center justify-center rounded-sm bg-(--color-canvas) text-lg text-(--color-accent)">
+        VS
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden gap-6 lg:flex">
+      @for (item of navItems; track item.href) {
+        <a
+          [href]="item.href"
+          class="nav-focus text-sm font-medium text-(--color-canvas) transition-opacity hover:opacity-70"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="nav-focus rounded-sm p-2 text-(--color-canvas) lg:hidden"
+      [attr.aria-expanded]="isMobileMenuOpen"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="isMobileMenuOpen ? 'Close menu' : 'Open menu'"
+      (click)="toggleMobileMenu()"
+    >
+      @if (isMobileMenuOpen) {
+        <app-svg-icon name="x" className="h-5 w-5"></app-svg-icon>
+      } @else {
+        <app-svg-icon name="menu" className="h-5 w-5"></app-svg-icon>
+      }
+    </button>
+  </div>
+
+  @if (isMobileMenuOpen) {
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile"
+      class="flex flex-col gap-1 px-6 pb-5 lg:hidden"
+    >
+      @for (item of navItems; track item.href) {
+        <a
+          [href]="item.href"
+          (click)="closeMobileMenu()"
+          class="nav-focus rounded-sm py-2.5 font-display text-2xl tracking-wide text-(--color-canvas)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  }
+</header>
