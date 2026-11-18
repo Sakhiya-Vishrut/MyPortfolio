@@ -1,1 +1,3 @@
-/* Projects component scoped styles */
+:host {
+  display: block;
+}

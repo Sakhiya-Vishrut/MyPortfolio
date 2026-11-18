@@ -1,1 +1,3 @@
-/* Contact component scoped styles */
+:host {
+  display: block;
+}

@@ -3,15 +3,7 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-tape',
   standalone: true,
-  template: `
-    <span
-      class="tape"
-      aria-hidden="true"
-      [style.top]="top"
-      [style.left]="left"
-      [style.transform]="'rotate(' + rotate + 'deg)'"
-    ></span>
-  `
+  template: `<!-- Clean modern tech card - scrapbook tape removed -->`
 })
 export class TapeComponent {
   @Input() top: string = '-14px';

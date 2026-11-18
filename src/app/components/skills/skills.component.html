@@ -1,29 +1,27 @@
-<section id="skills" class="corkboard grain relative overflow-hidden px-6 py-20 sm:py-28">
-  <app-star-sticker top="6%" left="5%" [size]="32" [rotate]="-12"></app-star-sticker>
-  <app-star-sticker top="90%" left="90%" [size]="40" [rotate]="18" color="oklch(0.78 0.14 80)"></app-star-sticker>
+<section class="services section" id="skills">
+  <h2 class="section__title">
+    <span>Technical</span>
+    <br />
+    Skills & Competencies
+  </h2>
 
-  <div class="relative mx-auto max-w-5xl">
-    <app-section-header kicker="my toolbox" title="SKILLS" tone="light"></app-section-header>
+  <div class="services__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+    @for (category of skillCategories; track category.title; let i = $index) {
+      <article class="services__card">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
 
-    <ul class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-      @for (category of skillCategories; track category.title; let i = $index) {
-        <li
-          appReveal
-          [revealRot]="(i % 2 ? 1.5 : -1.5) + 'deg'"
-          [revealDelay]="((i % 3) * 100) + 'ms'"
-          class="paper-note group relative rounded-sm p-6 transition-transform hover:-translate-y-1.5 hover:rotate-0"
-        >
-          <app-tape top="-14px" left="calc(50% - 45px)" [rotate]="(i % 2 ? 1.5 : -1.5) * 3"></app-tape>
-          <h3 class="font-marker text-3xl text-(--color-accent)">{{ category.title }}</h3>
-          <ul class="mt-4 flex flex-wrap gap-2">
+        <div class="services__data">
+          <h2 class="services__title" style="text-transform: uppercase;">{{ category.title }}</h2>
+          <h3 class="services__subtitle">Core Technologies & Frameworks</h3>
+
+          <div class="services__skills">
             @for (item of category.items; track item) {
-              <li class="rounded-sm bg-(--color-accent) px-3 py-1.5 text-sm font-medium text-(--color-canvas) transition-transform hover:scale-110">
-                {{ item }}
-              </li>
+              <span class="services__skill">{{ item }}</span>
             }
-          </ul>
-        </li>
-      }
-    </ul>
+          </div>
+        </div>
+      </article>
+    }
   </div>
 </section>

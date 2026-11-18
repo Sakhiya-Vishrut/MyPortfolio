@@ -1,19 +1,2 @@
-<section id="education" class="corkboard grain relative overflow-hidden px-6 py-20 sm:py-28">
-  <div class="relative mx-auto max-w-4xl">
-    <app-section-header kicker="where i studied" title="EDUCATION" tone="light"></app-section-header>
-
-    <ul class="grid gap-10 sm:grid-cols-2">
-      @for (item of educationItems; track item.degree; let i = $index) {
-        <li
-          class="paper-note relative rounded-sm p-6"
-          [style.transform]="'rotate(' + (i ? 1.5 : -1.5) + 'deg)'"
-        >
-          <app-tape top="-14px" left="calc(50% - 45px)" [rotate]="i ? 5 : -5"></app-tape>
-          <p class="font-marker text-2xl text-(--color-accent)">{{ item.years }}</p>
-          <h3 class="mt-1 font-display text-2xl leading-tight">{{ item.degree.toUpperCase() }}</h3>
-          <p class="mt-2 text-sm text-(--color-ink)/80">{{ item.school }}</p>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
+<!-- Education is integrated directly into the Experience & Education tabbed section in ExperienceComponent -->
+<div id="education"></div>

@@ -1,1 +1,3 @@
-/* Education component scoped styles */
+:host {
+  display: block;
+}

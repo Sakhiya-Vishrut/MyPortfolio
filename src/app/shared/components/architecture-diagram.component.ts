@@ -11,26 +11,26 @@ import { CommonModule } from '@angular/common';
         @for (layer of layers; track layer; let i = $index) {
           <div class="flex flex-col gap-1">
             <div
-              class="rounded-sm border-2 px-4 py-2 text-center text-sm font-semibold"
+              class="rounded-xl border px-4 py-2.5 text-center font-mono text-xs font-semibold shadow-sm transition-all hover:scale-105"
               [ngClass]="{
-                'border-dashed border-(--color-ink)/40 text-(--color-ink)': i === 0,
-                'border-(--color-accent) bg-(--color-accent) text-(--color-canvas)': i === layers.length - 1,
-                'border-(--color-accent) text-(--color-accent)': i > 0 && i < layers.length - 1
+                'border-dashed border-slate-600 bg-slate-900/40 text-slate-400': i === 0,
+                'border-emerald-500/50 bg-emerald-500/15 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]': i === layers.length - 1,
+                'border-sky-500/40 bg-sky-500/10 text-sky-200': i > 0 && i < layers.length - 1
               }"
             >
               {{ layer }}
             </div>
             @if (i < layers.length - 1) {
-              <span aria-hidden="true" class="text-center font-mono text-(--color-accent)">↓</span>
+              <span aria-hidden="true" class="text-center font-mono text-xs text-sky-400">↓</span>
             }
           </div>
         }
       </div>
 
-      <div class="flex flex-col justify-center gap-3 border-t-2 border-dashed border-(--color-accent)/30 pt-4 sm:border-l-2 sm:border-t-0 sm:pl-6 sm:pt-0">
-        <p class="font-marker text-xl text-(--color-accent)">supporting services</p>
+      <div class="flex flex-col justify-center gap-3 border-t-2 border-dashed border-white/10 pt-4 sm:border-l-2 sm:border-t-0 sm:pl-6 sm:pt-0">
+        <p class="font-mono text-xs uppercase tracking-wider text-sky-400 font-bold">Supporting Services</p>
         @for (service of supportingServices; track service) {
-          <div class="rounded-sm bg-(--color-ink)/90 px-4 py-2 text-center text-sm font-medium text-(--color-canvas)">
+          <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/15 px-4 py-2 text-center font-mono text-xs font-semibold text-indigo-200 shadow-sm">
             {{ service }}
           </div>
         }
@@ -43,18 +43,18 @@ import { CommonModule } from '@angular/common';
 })
 export class ArchitectureDiagramComponent {
   readonly layers = [
-    'User',
+    'User (Client Request)',
     'ASP.NET Core MVC',
-    'Controllers',
-    'Services / Business Logic',
-    'Repository Pattern',
-    'Entity Framework Core',
-    'PostgreSQL'
+    'API Controllers',
+    'Services / Business Logic Layer',
+    'Repository Pattern (Data Abstraction)',
+    'Entity Framework Core (ORM)',
+    'PostgreSQL Database'
   ];
 
   readonly supportingServices = [
-    'JWT Authentication',
-    'SMTP Email (Gmail)',
-    'QuestPDF'
+    'JWT Authentication & Middleware',
+    'SMTP Email Notifications (Gmail)',
+    'QuestPDF Document Engine'
   ];
 }

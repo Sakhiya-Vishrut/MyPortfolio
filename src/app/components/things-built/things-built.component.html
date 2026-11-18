@@ -1,37 +1,42 @@
-<section id="built" class="relative overflow-hidden px-6 py-20 sm:py-28">
-  <div class="mx-auto max-w-4xl">
-    <app-section-header kicker="on github" title="THINGS I'VE BUILT" tone="dark"></app-section-header>
+<section class="section" id="built">
+  <h2 class="section__title">
+    <span>Open Source</span>
+    <br />
+    Things I've Built
+  </h2>
 
-    <ul class="grid gap-3 sm:grid-cols-2">
-      @for (item of githubBuiltItems; track item) {
-        <li>
-          <a
-            [href]="socialLinks.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-center justify-between gap-3 rounded-sm border border-(--color-ink)/15 bg-(--color-paper) p-4 transition-all hover:-translate-y-0.5 hover:border-(--color-accent) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)"
-          >
-            <span class="flex items-center gap-3 font-semibold">
-              <app-svg-icon name="github" className="h-5 w-5 text-(--color-accent)"></app-svg-icon>
-              {{ item }}
-            </span>
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-            <span class="sr-only">(opens GitHub profile)</span>
-          </a>
-        </li>
-      }
-    </ul>
+  <div class="container" style="margin-bottom: 2.5rem; text-align: center;">
+    <p style="color: var(--text-color); max-width: 650px; margin: 0 auto; font-size: var(--normal-font-size);">
+      Selected open-source repositories, projects, and utilities available on my GitHub profile.
+    </p>
+  </div>
 
-    <div class="mt-8 text-center">
+  <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto;">
+    @for (item of githubBuiltItems; track item) {
       <a
         [href]="socialLinks.github"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-(--color-accent) px-7 py-3 font-display text-xs tracking-widest text-(--color-canvas) transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) focus-visible:ring-offset-2"
+        class="contact__link"
+        style="padding: 1.25rem 1.75rem; background-color: var(--container-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.15); border-radius: 2rem; display: flex; align-items: center; justify-content: space-between;"
       >
-        <app-svg-icon name="github" className="h-4 w-4"></app-svg-icon>
-        VISIT GITHUB PROFILE
+        <span style="display: flex; align-items: center; gap: 0.75rem;">
+          <i class="ri-github-fill" style="font-size: 1.5rem; color: var(--first-color-light);"></i>
+          <span style="color: var(--title-color); font-weight: 600; font-size: var(--normal-font-size);">{{ item }}</span>
+        </span>
+        <i class="ri-arrow-right-up-long-line" style="font-size: 1.25rem; color: var(--first-color);"></i>
       </a>
-    </div>
+    }
+  </div>
+
+  <div class="container" style="text-align: center; margin-top: 3rem;">
+    <a
+      [href]="socialLinks.github"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="button"
+    >
+      Visit GitHub Profile <i class="ri-github-line"></i>
+    </a>
   </div>
 </section>

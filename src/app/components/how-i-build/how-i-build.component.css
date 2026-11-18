@@ -1,1 +1,3 @@
-/* How I build component scoped styles */
+:host {
+  display: block;
+}

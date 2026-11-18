@@ -4,7 +4,7 @@
   "description": "Portfolio of Vishrut Sakhiya, a .NET Developer and Software Engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#5a1a14",
-  "theme_color": "#5a1a14",
+  "background_color": "#0a2540",
+  "theme_color": "#0a2540",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

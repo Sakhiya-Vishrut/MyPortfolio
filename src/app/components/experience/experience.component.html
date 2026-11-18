@@ -1,56 +1,103 @@
-<section id="experience" class="relative overflow-hidden px-6 py-20 sm:py-28">
-  <div class="mx-auto max-w-3xl">
-    <app-section-header kicker="where i've worked" title="EXPERIENCE" tone="dark"></app-section-header>
+<section class="work section" id="experience">
+  <h2 class="section__title">
+    <span>My Career</span>
+    <br />
+    Experience & Education
+  </h2>
 
-    <ol class="relative flex flex-col gap-10 before:absolute before:bottom-4 before:left-[9px] before:top-6 before:border-l-2 before:border-dashed before:border-(--color-accent)/40 before:content-['']">
-      @for (exp of experiences; track exp.role; let i = $index) {
-        <li
-          appReveal
-          [revealDelay]="(i * 120) + 'ms'"
-          class="relative pl-10 sm:pl-14"
-        >
-          <span
-            aria-hidden="true"
-            class="absolute left-0 top-6 h-5 w-5 rounded-full border-4 border-(--color-canvas)"
-            [ngClass]="{
-              'bg-(--color-accent) ring-4 ring-(--color-accent)/30': exp.current,
-              'bg-(--color-accent)/50': !exp.current
-            }"
-          ></span>
+  <div class="work__container container grid">
+    <div class="work__tabs">
+      <!-- Button Experience -->
+      <button
+        class="work__button"
+        [class.work-active]="activeTab() === 'experience'"
+        (click)="setTab('experience')"
+        type="button"
+      >
+        Experience <i class="ri-briefcase-3-line"></i>
+      </button>
 
-          <div class="paper-note relative rounded-sm p-6 sm:p-8">
-            <app-tape top="-14px" left="24px" [rotate]="-4"></app-tape>
-            <span class="font-marker text-xl text-(--color-accent)">{{ exp.badge }}</span>
-            <h3 class="font-display text-2xl tracking-tight text-(--color-ink) sm:text-3xl">
-              {{ exp.role }}
-            </h3>
-            <p class="mt-1 text-sm font-semibold text-(--color-accent)">
-              {{ exp.org }} · <span class="font-normal text-(--color-ink)/70">{{ exp.place }}</span>
-            </p>
-            <ul class="mt-4 space-y-2 text-sm leading-relaxed text-(--color-ink)/85">
-              @for (point of exp.points; track point) {
-                <li class="flex gap-2">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-(--color-accent)"></span>
-                  {{ point }}
-                </li>
-              }
-            </ul>
-          </div>
-        </li>
+      <!-- Button Education -->
+      <button
+        class="work__button"
+        [class.work-active]="activeTab() === 'education'"
+        (click)="setTab('education')"
+        type="button"
+      >
+        Education <i class="ri-graduation-cap-line"></i>
+      </button>
+    </div>
+
+    <div class="work__area">
+      <div class="work__line"></div>
+
+      <!-- Content Experience -->
+      @if (activeTab() === 'experience') {
+        <div class="work__content">
+          @for (exp of experiences; track exp.role) {
+            <div class="work__card">
+              <div class="work__data">
+                <div>
+                  <h1 class="work__title">{{ exp.role }}</h1>
+                  <h3 class="work__subtitle">{{ exp.org }} · {{ exp.place }}</h3>
+                </div>
+                <h2 class="work__year" style="color: var(--first-color-light); font-size: 1.15rem;">
+                  {{ exp.badge }}
+                </h2>
+              </div>
+
+              <ul style="display: grid; row-gap: 0.5rem; margin-top: 0.5rem;">
+                @for (point of exp.points; track point) {
+                  <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; color: var(--text-color);">
+                    <i class="ri-checkbox-circle-line" style="color: var(--first-color); margin-top: 0.15rem;"></i>
+                    <span>{{ point }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
       }
-    </ol>
 
-    <ol aria-label="Growth path" class="mt-14 flex flex-wrap items-center justify-center gap-2 text-sm font-medium">
-      @for (step of growthPath; track step; let i = $index) {
-        <li class="flex items-center gap-2">
-          <span class="rounded-full bg-(--color-accent) px-4 py-1.5 text-(--color-canvas)">
+      <!-- Content Education -->
+      @if (activeTab() === 'education') {
+        <div class="work__content">
+          @for (edu of educationItems; track edu.degree) {
+            <div class="work__card">
+              <div class="work__data">
+                <div>
+                  <h1 class="work__title">{{ edu.degree }}</h1>
+                  <h3 class="work__subtitle">{{ edu.school }}</h3>
+                </div>
+                <h2 class="work__year" style="color: var(--first-color-light); font-size: 1.15rem;">
+                  {{ edu.years }}
+                </h2>
+              </div>
+
+              <p class="work__description">
+                Academic foundation in Computer Science, Software Engineering, algorithms, relational database architectures, and distributed systems.
+              </p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Growth path -->
+    <div style="margin-top: 3rem; text-align: center;">
+      <h3 style="font-size: 1rem; color: var(--title-color); margin-bottom: 1rem;">
+        Growth Path
+      </h3>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; align-items: center;">
+        @for (step of growthPath; track step; let i = $index) {
+          <span style="background-color: var(--container-color); border: 1px solid var(--first-color); color: var(--first-color-light); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.813rem; font-family: var(--second-font);">
             {{ step }}
           </span>
           @if (i < growthPath.length - 1) {
-            <span aria-hidden="true" class="text-(--color-accent)">→</span>
+            <span style="color: var(--first-color); font-weight: bold;">→</span>
           }
-        </li>
-      }
-    </ol>
+        }
+      </div>
+    </div>
   </div>
 </section>

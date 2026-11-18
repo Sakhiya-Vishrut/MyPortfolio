@@ -8,17 +8,24 @@ import { RevealDirective } from '../directives/reveal.directive';
   imports: [CommonModule, RevealDirective],
   template: `
     <div appReveal class="reveal relative mb-12 text-center sm:mb-16">
-      <p [class]="'font-marker text-2xl sm:text-3xl ' + (tone === 'light' ? 'text-(--color-canvas)' : 'text-(--color-accent)')">
+      <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-sky-400 backdrop-blur-md">
+        <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
         {{ kicker }}
-      </p>
-      <h2 [class]="'font-display text-5xl tracking-tight sm:text-7xl ' + (tone === 'light' ? 'text-(--color-paper)' : 'text-(--color-ink)')">
+      </div>
+      <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-gradient-title">
         {{ title }}
       </h2>
+      @if (subtitle) {
+        <p class="mx-auto mt-4 max-w-2xl text-base text-slate-400 sm:text-lg">
+          {{ subtitle }}
+        </p>
+      }
     </div>
   `
 })
 export class SectionHeaderComponent {
   @Input({ required: true }) kicker!: string;
   @Input({ required: true }) title!: string;
-  @Input() tone: 'light' | 'dark' = 'light';
+  @Input() subtitle?: string;
+  @Input() tone: 'light' | 'dark' = 'dark';
 }

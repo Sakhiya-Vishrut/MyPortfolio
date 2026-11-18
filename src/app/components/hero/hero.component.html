@@ -1,116 +1,63 @@
-<section id="top" class="film-strip relative overflow-hidden px-6 pt-32 pb-20 sm:pt-36">
-  <app-star-sticker top="22%" left="46%" [size]="26" [rotate]="-10"></app-star-sticker>
-  <app-star-sticker top="78%" left="6%" [size]="30" [rotate]="14" color="oklch(0.78 0.14 80)"></app-star-sticker>
-
-  <div class="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] [&>*]:min-w-0">
-    <div>
-      <p class="hero-in font-marker text-2xl text-(--color-canvas) sm:text-3xl" style="animation-delay: 0ms;">
-        Sakhiya Vishrut · .NET Developer / Software Engineer
-      </p>
-      <h1 class="hero-in mt-3 font-display text-[11.5vw] leading-[0.92] tracking-tight text-(--color-paper) sm:text-8xl lg:text-7xl xl:text-8xl" style="animation-delay: 100ms;">
-        BUILDING RELIABLE SOFTWARE WITH <span class="text-(--color-canvas) underline decoration-dashed decoration-2 underline-offset-8">.NET</span>
+<section class="home section section-top section-two" id="top">
+  <div class="home__shadow"></div>
+  <div class="home__container container grid">
+    <div class="home__data">
+      <h3 class="home__greeting">Hello, I'm</h3>
+      <h1 class="home__name">
+        Vishrut <br />
+        Sakhiya
       </h1>
-      <p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-(--color-canvas)/90 sm:text-lg" style="animation-delay: 220ms;">
-        I’m Vishrut Sakhiya — a .NET Developer and Software Engineer focused on C#, ASP.NET Core, APIs, databases and real-world business applications.
-      </p>
-
-      <div class="hero-in mt-8 flex flex-wrap gap-3" style="animation-delay: 320ms;">
-        <a
-          href="#projects"
-          class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-canvas) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-accent) bg-(--color-paper) text-(--color-accent)"
-        >
-          VIEW MY WORK →
-        </a>
-        <a
-          [href]="socialLinks.resume"
-          download
-          class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-canvas) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-accent) border-2 border-(--color-canvas) text-(--color-canvas)"
-        >
-          <app-svg-icon name="download" className="h-4 w-4"></app-svg-icon>
-          DOWNLOAD RESUME
-        </a>
-        <a
-          href="#contact"
-          class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-canvas) focus-visible:ring-offset-2 focus-visible:ring-offset-(--color-accent) border-2 border-(--color-canvas) text-(--color-canvas)"
-        >
-          LET'S CONNECT
-        </a>
-      </div>
-
-      <ul class="hero-in mt-7 flex gap-5 text-(--color-canvas)" style="animation-delay: 420ms;">
-        <li>
-          <a
-            [href]="socialLinks.linkedin"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-focus flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
-          >
-            <app-svg-icon name="linkedin" className="h-5 w-5"></app-svg-icon>
-            LinkedIn
-          </a>
-        </li>
-        <li>
-          <a
-            [href]="socialLinks.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-focus flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
-          >
-            <app-svg-icon name="github" className="h-5 w-5"></app-svg-icon>
-            GitHub
-          </a>
-        </li>
-        <li>
-          <a
-            [href]="'mailto:' + socialLinks.email"
-            class="nav-focus flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
-          >
-            <app-svg-icon name="mail" className="h-5 w-5"></app-svg-icon>
-            Email
-          </a>
-        </li>
-      </ul>
     </div>
 
-    <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
-      <div class="paper-note relative -rotate-2 rounded-sm p-5">
-        <app-tape top="-14px" left="calc(50% - 45px)" [rotate]="-5"></app-tape>
-        <div class="mb-3 flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-(--color-accent)"></span>
-          <span class="h-2.5 w-2.5 rounded-full bg-(--color-accent)/50"></span>
-          <span class="h-2.5 w-2.5 rounded-full bg-(--color-accent)/25"></span>
-          <span class="ml-2 font-mono text-[11px] text-(--color-ink)/60">FreightController.cs</span>
-        </div>
-        <pre class="overflow-hidden font-mono text-[12px] leading-relaxed text-(--color-ink) sm:text-[13px]">[Authorize]
-[HttpGet("api/freights")]
-public async Task&lt;IActionResult&gt; GetAll()
-&#123;
-    var items = await _service.GetAllAsync();
-    return Ok(items);
-&#125;</pre>
-      </div>
-
-      @for (chip of floatChips; track chip.label) {
-        <span
-          class="float-chip absolute flex h-14 w-14 items-center justify-center rounded-full bg-(--color-canvas) font-display text-lg text-(--color-accent) shadow-lg"
-          [style.top]="chip.top"
-          [style.left]="chip.left"
-          [style.animation-delay]="chip.delay"
-        >
-          {{ chip.label }}
-        </span>
-      }
+    <div class="home__image">
+      <div class="blob-animate"></div>
+      <img
+        src="/vishrut-hero.png"
+        alt="Vishrut Sakhiya - .NET Developer & Software Engineer"
+        class="home__profile"
+      />
     </div>
+
+    <div class="home__info">
+      <h3 class="home__split">Creative</h3>
+      <h2 class="home__profession-1">.NET Backend</h2>
+      <h2 class="home__profession-2">Developer</h2>
+    </div>
+
+    <div class="home__social">
+      <a
+        [href]="socialLinks.linkedin"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="home__social-link"
+        aria-label="LinkedIn"
+      >
+        <i class="ri-linkedin-fill"></i>
+      </a>
+      <a
+        [href]="socialLinks.github"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="home__social-link"
+        aria-label="GitHub"
+      >
+        <i class="ri-github-line"></i>
+      </a>
+      <a
+        [href]="'mailto:' + socialLinks.email"
+        class="home__social-link"
+        aria-label="Email"
+      >
+        <i class="ri-mail-line"></i>
+      </a>
+    </div>
+
+    <a
+      [href]="socialLinks.resume"
+      download
+      class="home__cv"
+    >
+      Resume <i class="ri-file-list-2-line"></i>
+    </a>
   </div>
-
-  <ul
-    aria-label="Core technologies"
-    class="relative mx-auto mt-16 flex max-w-6xl flex-wrap justify-center gap-x-8 gap-y-3 border-t border-dashed border-(--color-canvas)/40 pt-6"
-  >
-    @for (tech of coreTech; track tech) {
-      <li class="font-display text-lg tracking-wide text-(--color-canvas)">
-        {{ tech }}
-      </li>
-    }
-  </ul>
 </section>

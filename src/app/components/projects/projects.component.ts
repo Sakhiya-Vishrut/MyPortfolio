@@ -1,24 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PortfolioService } from '../../services/portfolio.service';
-import { SectionHeaderComponent } from '../../shared/components/section-header.component';
-import { TapeComponent } from '../../shared/components/tape.component';
-import { TechPillComponent } from '../../shared/components/tech-pill.component';
-import { SvgIconComponent } from '../../shared/components/svg-icon.component';
-import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { ProjectItem } from '../../models/portfolio.models';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [
-    CommonModule,
-    SectionHeaderComponent,
-    TapeComponent,
-    TechPillComponent,
-    SvgIconComponent,
-    RevealDirective
-  ],
+  imports: [CommonModule],
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.css']
 })

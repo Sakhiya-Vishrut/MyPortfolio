@@ -1,10 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PortfolioService } from '../../services/portfolio.service';
-import { TapeComponent } from '../../shared/components/tape.component';
-import { SvgIconComponent } from '../../shared/components/svg-icon.component';
-import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface StatusMessage {
   kind: 'ok' | 'err';
@@ -14,13 +11,7 @@ interface StatusMessage {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    TapeComponent,
-    SvgIconComponent,
-    RevealDirective
-  ],
+  imports: [CommonModule, FormsModule],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })
@@ -29,6 +20,8 @@ export class ContactComponent {
 
   readonly socialLinks = this.portfolioService.socialLinks;
   readonly currentYear = new Date().getFullYear();
+
+  copied = signal<boolean>(false);
 
   formData = {
     name: '',
@@ -40,6 +33,15 @@ export class ContactComponent {
   errors: Record<string, string> = {};
   statusMessage: StatusMessage | null = null;
   isSubmitting = false;
+
+  copyEmail(): void {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(this.socialLinks.email).then(() => {
+        this.copied.set(true);
+        setTimeout(() => this.copied.set(false), 2500);
+      });
+    }
+  }
 
   onInputChange(field: string): void {
     if (this.errors[field]) {
@@ -77,7 +79,7 @@ export class ContactComponent {
 
       this.statusMessage = {
         kind: 'ok',
-        text: 'Your email app should open with the message ready to send.'
+        text: 'Your email application has been opened with your message ready to send.'
       };
     }
   }

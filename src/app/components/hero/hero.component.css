@@ -1,1 +1,3 @@
-/* Hero component scoped styles */
+:host {
+  display: block;
+}

@@ -1,178 +1,182 @@
-<section id="contact" class="relative overflow-hidden px-6 py-20 sm:py-28">
-  <div appReveal class="reveal mx-auto max-w-5xl">
-    <div class="text-center">
-      <p class="font-marker text-3xl text-(--color-accent)">say hello</p>
-      <h2 class="font-display text-5xl tracking-tight sm:text-7xl">HAVE A PROJECT IN MIND?</h2>
-      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-(--color-ink)/80">
-        Whether you need a business application, backend API, database-driven system, or .NET development support, let's connect.
-      </p>
+<section class="contact section" id="contact">
+  <div class="contact__container container grid">
+    <div class="contact__data">
+      <h2 class="section__title">Contact Me</h2>
+
+      <p class="contact__description">Tell me about your next project or backend engineering challenge.</p>
+
+      <button class="contact__button button" (click)="copyEmail()" type="button" id="contact-btn">
+        {{ copied() ? 'Copied to Clipboard!' : 'Copy Email' }} <i [class]="copied() ? 'ri-check-line' : 'ri-file-copy-line'"></i>
+        <span class="contact__email" id="contact-email">{{ socialLinks.email }}</span>
+      </button>
     </div>
 
-    <div class="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-      <div>
-        <ul class="space-y-4">
-          <li class="flex items-center gap-3">
-            <app-svg-icon name="mail" className="h-5 w-5 text-(--color-accent)"></app-svg-icon>
-            <a class="font-medium underline-offset-4 hover:underline" [href]="'mailto:' + socialLinks.email">
-              {{ socialLinks.email }}
-            </a>
-          </li>
-          <li class="flex items-center gap-3">
-            <app-svg-icon name="phone" className="h-5 w-5 text-(--color-accent)"></app-svg-icon>
-            <a class="font-medium underline-offset-4 hover:underline" [href]="socialLinks.phoneTel">
-              {{ socialLinks.phone }}
-            </a>
-          </li>
-          <li class="flex items-center gap-3">
-            <app-svg-icon name="mappin" className="h-5 w-5 text-(--color-accent)"></app-svg-icon>
-            <span class="font-medium">{{ socialLinks.location }}</span>
-          </li>
-        </ul>
+    <div class="contact__content grid">
+      <div class="contact__info grid">
+        <div>
+          <h3 class="contact__title">Email</h3>
+          <address class="contact__address">
+            <a [href]="'mailto:' + socialLinks.email" style="color: inherit;">{{ socialLinks.email }}</a>
+          </address>
+        </div>
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a
-            [href]="'mailto:' + socialLinks.email"
-            class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) focus-visible:ring-offset-2 bg-(--color-accent) text-(--color-canvas)"
-          >
-            <app-svg-icon name="mail" className="h-4 w-4"></app-svg-icon>
-            EMAIL ME
-          </a>
+        <div>
+          <h3 class="contact__title">Location</h3>
+          <address class="contact__address">
+            {{ socialLinks.location }}
+          </address>
+        </div>
+      </div>
+
+      <div class="contact__social">
+        <h3 class="contact__title">Professional Profiles</h3>
+
+        <div class="contact__links">
           <a
             [href]="socialLinks.linkedin"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) focus-visible:ring-offset-2 border-2 border-(--color-accent) text-(--color-accent)"
+            class="contact__link"
           >
-            <app-svg-icon name="linkedin" className="h-4 w-4"></app-svg-icon>
-            LINKEDIN
+            LinkedIn
+            <i class="ri-arrow-right-up-long-line"></i>
           </a>
+
           <a
             [href]="socialLinks.github"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) focus-visible:ring-offset-2 border-2 border-(--color-accent) text-(--color-accent)"
+            class="contact__link"
           >
-            <app-svg-icon name="github" className="h-4 w-4"></app-svg-icon>
-            GITHUB
+            GitHub
+            <i class="ri-arrow-right-up-long-line"></i>
           </a>
         </div>
       </div>
 
-      <form
-        (ngSubmit)="onSubmit()"
-        noValidate
-        class="paper-note relative rounded-sm p-6 sm:p-8"
-      >
-        <app-tape top="-14px" left="calc(50% - 45px)" [rotate]="-4"></app-tape>
+      <div class="contact__write">
+        <h3 class="contact__title">Direct Reach</h3>
 
-        <div class="grid gap-4">
+        <div class="contact__links">
+          <a
+            [href]="'https://wa.me/917573008353'"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact__link"
+          >
+            WhatsApp
+            <i class="ri-arrow-right-up-long-line"></i>
+          </a>
+
+          <a
+            [href]="socialLinks.phoneTel"
+            class="contact__link"
+          >
+            Phone (+91 7573008353)
+            <i class="ri-arrow-right-up-long-line"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct Message Form -->
+    <div style="background-color: var(--container-color); padding: 2.5rem; border-radius: 3rem; border: 1px solid hsla(var(--hue), 60%, 64%, 0.15); max-width: 800px; margin: 3rem auto 0; width: 100%;">
+      <h3 style="font-size: 1.35rem; color: var(--title-color); margin-bottom: 0.5rem; font-family: var(--second-font);">
+        Send a Direct Message
+      </h3>
+      <p style="font-size: var(--small-font-size); color: var(--text-color); margin-bottom: 1.5rem;">
+        Fill out this form and it will prepare a structured email directly to Vishrut.
+      </p>
+
+      <form (ngSubmit)="onSubmit()" noValidate style="display: grid; gap: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
           <div>
-            <label for="name" class="text-sm font-semibold">Name</label>
+            <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Your Name *</label>
             <input
-              id="name"
               type="text"
-              autocomplete="name"
-              [(ngModel)]="formData.name"
               name="name"
+              [(ngModel)]="formData.name"
               (input)="onInputChange('name')"
-              [class.border-red-700]="errors['name']"
-              [attr.aria-invalid]="!!errors['name']"
-              [attr.aria-describedby]="errors['name'] ? 'name-err' : null"
-              class="mt-1 w-full rounded-sm border-2 border-(--color-ink)/20 bg-white px-3 py-2.5 text-sm focus:border-(--color-accent) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)/40 aria-[invalid=true]:border-red-700"
+              placeholder="e.g. John Doe"
+              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
             />
             @if (errors['name']) {
-              <p id="name-err" class="mt-1 text-xs font-medium text-red-800">
-                {{ errors['name'] }}
-              </p>
+              <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['name'] }}</span>
             }
           </div>
 
           <div>
-            <label for="email" class="text-sm font-semibold">Email</label>
+            <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Email Address *</label>
             <input
-              id="email"
               type="email"
-              autocomplete="email"
-              [(ngModel)]="formData.email"
               name="email"
+              [(ngModel)]="formData.email"
               (input)="onInputChange('email')"
-              [class.border-red-700]="errors['email']"
-              [attr.aria-invalid]="!!errors['email']"
-              [attr.aria-describedby]="errors['email'] ? 'email-err' : null"
-              class="mt-1 w-full rounded-sm border-2 border-(--color-ink)/20 bg-white px-3 py-2.5 text-sm focus:border-(--color-accent) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)/40 aria-[invalid=true]:border-red-700"
+              placeholder="e.g. john@company.com"
+              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
             />
             @if (errors['email']) {
-              <p id="email-err" class="mt-1 text-xs font-medium text-red-800">
-                {{ errors['email'] }}
-              </p>
+              <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['email'] }}</span>
             }
           </div>
+        </div>
 
-          <div>
-            <label for="subject" class="text-sm font-semibold">Subject</label>
-            <input
-              id="subject"
-              type="text"
-              [(ngModel)]="formData.subject"
-              name="subject"
-              (input)="onInputChange('subject')"
-              [class.border-red-700]="errors['subject']"
-              [attr.aria-invalid]="!!errors['subject']"
-              [attr.aria-describedby]="errors['subject'] ? 'subject-err' : null"
-              class="mt-1 w-full rounded-sm border-2 border-(--color-ink)/20 bg-white px-3 py-2.5 text-sm focus:border-(--color-accent) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)/40 aria-[invalid=true]:border-red-700"
-            />
-            @if (errors['subject']) {
-              <p id="subject-err" class="mt-1 text-xs font-medium text-red-800">
-                {{ errors['subject'] }}
-              </p>
-            }
-          </div>
-
-          <div>
-            <label for="message" class="text-sm font-semibold">Message</label>
-            <textarea
-              id="message"
-              rows="5"
-              [(ngModel)]="formData.message"
-              name="message"
-              (input)="onInputChange('message')"
-              [class.border-red-700]="errors['message']"
-              [attr.aria-invalid]="!!errors['message']"
-              [attr.aria-describedby]="errors['message'] ? 'message-err' : null"
-              class="mt-1 w-full rounded-sm border-2 border-(--color-ink)/20 bg-white px-3 py-2.5 text-sm focus:border-(--color-accent) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent)/40 aria-[invalid=true]:border-red-700"
-            ></textarea>
-            @if (errors['message']) {
-              <p id="message-err" class="mt-1 text-xs font-medium text-red-800">
-                {{ errors['message'] }}
-              </p>
-            }
-          </div>
-
-          <button
-            type="submit"
-            [disabled]="isSubmitting"
-            class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-xs tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) focus-visible:ring-offset-2 bg-(--color-accent) text-(--color-canvas) disabled:opacity-60"
-          >
-            {{ isSubmitting ? 'SENDING…' : 'SEND MESSAGE' }}
-          </button>
-
-          @if (statusMessage) {
-            <p
-              role="status"
-              aria-live="polite"
-              class="text-sm font-medium"
-              [class.text-red-800]="statusMessage.kind === 'err'"
-              [class.text-(--color-accent)]="statusMessage.kind === 'ok'"
-            >
-              {{ statusMessage.text }}
-            </p>
+        <div>
+          <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Subject *</label>
+          <input
+            type="text"
+            name="subject"
+            [(ngModel)]="formData.subject"
+            (input)="onInputChange('subject')"
+            placeholder="e.g. .NET Backend Project / Job Opportunity"
+            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
+          />
+          @if (errors['subject']) {
+            <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['subject'] }}</span>
           }
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Your Message *</label>
+          <textarea
+            rows="4"
+            name="message"
+            [(ngModel)]="formData.message"
+            (input)="onInputChange('message')"
+            placeholder="Describe your project, timeline, or requirements..."
+            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none; resize: vertical;"
+          ></textarea>
+          @if (errors['message']) {
+            <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['message'] }}</span>
+          }
+        </div>
+
+        @if (statusMessage) {
+          <div style="padding: 0.85rem 1.25rem; border-radius: 1rem; background-color: hsla(140, 60%, 50%, 0.15); border: 1px solid hsla(140, 60%, 50%, 0.4); color: #51cf66; font-size: 0.85rem;">
+            {{ statusMessage.text }}
+          </div>
+        }
+
+        <div style="margin-top: 0.5rem;">
+          <button type="submit" class="button" style="cursor: pointer;">
+            Send Message <i class="ri-send-plane-fill"></i>
+          </button>
         </div>
       </form>
     </div>
   </div>
-
-  <footer class="mt-16 text-center text-xs text-(--color-ink)/65">
-    © {{ currentYear }} Sakhiya Vishrut · .NET Developer / Software Engineer · {{ socialLinks.location }}
-  </footer>
 </section>
+
+<!-- FOOTER -->
+<footer class="footer grid">
+  <div class="blob-animate"></div>
+
+  <div class="footer__copy">
+    All Rights Reserved By <span>Vishrut Sakhiya</span>
+  </div>
+
+  <div class="footer__year">
+    &#169;
+    <span id="footer-year">{{ currentYear }}</span>
+  </div>
+</footer>

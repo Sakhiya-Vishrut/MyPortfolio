@@ -1,25 +1,37 @@
-<section id="how" class="corkboard grain relative overflow-hidden px-6 py-20 sm:py-28">
-  <div class="relative mx-auto max-w-6xl">
-    <app-section-header kicker="my workflow" title="HOW I BUILD" tone="light"></app-section-header>
+<section class="services section" id="methodology">
+  <h2 class="section__title">
+    <span>Engineering</span>
+    <br />
+    Methodology & Delivery
+  </h2>
 
-    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      @for (step of workflowSteps; track step.title; let i = $index) {
-        <li
-          appReveal
-          [revealDelay]="((i % 4) * 80) + 'ms'"
-          class="paper-note relative rounded-sm p-5"
-        >
-          <span class="font-marker text-3xl text-(--color-accent)">
+  <div class="container" style="margin-bottom: 2.5rem; text-align: center;">
+    <p style="color: var(--text-color); max-width: 650px; margin: 0 auto; font-size: var(--normal-font-size);">
+      A structured, systematic engineering process ensuring reliable, high-performance, and maintainable software.
+    </p>
+  </div>
+
+  <div class="services__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+    @for (step of workflowSteps; track step.title; let i = $index) {
+      <article class="services__card" style="padding: 2rem 1.5rem;">
+        <div class="blob"></div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1;">
+          <span style="font-family: var(--second-font); font-size: 1.75rem; font-weight: 700; color: var(--first-color);">
             {{ padZero(i + 1) }}
           </span>
-          <h3 class="font-display text-xl leading-tight text-(--color-ink)">
-            {{ step.title.toUpperCase() }}
+          <i class="ri-checkbox-circle-fill" style="color: var(--first-color-light); font-size: 1.25rem;"></i>
+        </div>
+
+        <div class="services__data" style="margin-top: 0.5rem;">
+          <h3 style="font-size: 1.15rem; color: var(--title-color); margin-bottom: 0.5rem; font-family: var(--second-font);">
+            {{ step.title }}
           </h3>
-          <p class="mt-2 text-sm leading-relaxed text-(--color-ink)/80">
+          <p style="font-size: var(--small-font-size); color: var(--text-color); line-height: 1.6;">
             {{ step.text }}
           </p>
-        </li>
-      }
-    </ol>
+        </div>
+      </article>
+    }
   </div>
 </section>
