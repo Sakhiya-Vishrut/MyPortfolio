@@ -80,7 +80,7 @@
     </div>
 
     <!-- Direct Message Form -->
-    <div style="background-color: var(--container-color); padding: 2.5rem; border-radius: 3rem; border: 1px solid hsla(var(--hue), 60%, 64%, 0.15); max-width: 800px; margin: 3rem auto 0; width: 100%;">
+    <div style="background-color: var(--container-color); padding: 2.5rem; border-radius: 3rem; border: 1px solid var(--border-color); max-width: 800px; margin: 3rem auto 0; width: 100%;">
       <h3 style="font-size: 1.35rem; color: var(--title-color); margin-bottom: 0.5rem; font-family: var(--second-font);">
         Send a Direct Message
       </h3>
@@ -98,7 +98,7 @@
               [(ngModel)]="formData.name"
               (input)="onInputChange('name')"
               placeholder="e.g. John Doe"
-              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
+              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
             />
             @if (errors['name']) {
               <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['name'] }}</span>
@@ -113,7 +113,7 @@
               [(ngModel)]="formData.email"
               (input)="onInputChange('email')"
               placeholder="e.g. john@company.com"
-              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
+              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
             />
             @if (errors['email']) {
               <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['email'] }}</span>
@@ -129,7 +129,7 @@
             [(ngModel)]="formData.subject"
             (input)="onInputChange('subject')"
             placeholder="e.g. .NET Backend Project / Job Opportunity"
-            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
+            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
           />
           @if (errors['subject']) {
             <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['subject'] }}</span>
@@ -144,7 +144,7 @@
             [(ngModel)]="formData.message"
             (input)="onInputChange('message')"
             placeholder="Describe your project, timeline, or requirements..."
-            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.25); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none; resize: vertical;"
+            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none; resize: vertical;"
           ></textarea>
           @if (errors['message']) {
             <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['message'] }}</span>
@@ -152,7 +152,7 @@
         </div>
 
         @if (statusMessage) {
-          <div style="padding: 0.85rem 1.25rem; border-radius: 1rem; background-color: hsla(140, 60%, 50%, 0.15); border: 1px solid hsla(140, 60%, 50%, 0.4); color: #51cf66; font-size: 0.85rem;">
+          <div style="padding: 0.85rem 1.25rem; border-radius: 1rem; background-color: rgba(176, 141, 87, 0.15); border: 1px solid var(--first-color); color: var(--first-color-light); font-size: 0.85rem;">
             {{ statusMessage.text }}
           </div>
         }

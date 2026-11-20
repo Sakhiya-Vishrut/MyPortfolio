@@ -29,10 +29,10 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       @if (project(); as p) {
         <div
           data-lenis-prevent
-          style="max-height: 85vh; overflow-y: auto; background-color: var(--container-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.3); border-radius: 2.5rem; padding: 2.5rem; color: var(--text-color); box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);"
+          style="max-height: 85vh; overflow-y: auto; background-color: var(--container-color); border: 1px solid var(--border-color); border-radius: 2.5rem; padding: 2.5rem; color: var(--text-color); box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);"
         >
           <!-- Header -->
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid hsla(var(--hue), 60%, 64%, 0.15); padding-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;">
             <div>
               <span style="display: inline-block; padding: 0.35rem 0.85rem; border-radius: 2rem; background-color: var(--body-color); border: 1px solid var(--first-color); color: var(--first-color-light); font-size: 0.75rem; font-family: var(--second-font); margin-bottom: 0.75rem;">
                 Detailed Case Study
@@ -48,7 +48,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
               type="button"
               (click)="onClose()"
               aria-label="Close case study"
-              style="background: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.3); border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; color: var(--title-color); cursor: pointer; font-size: 1.25rem;"
+              style="background: var(--body-color); border: 1px solid var(--border-color); border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; color: var(--title-color); cursor: pointer; font-size: 1.25rem;"
             >
               <i class="ri-close-line"></i>
             </button>
@@ -62,7 +62,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
           </div>
 
           <!-- Problem solved callout -->
-          <div style="margin-top: 1.5rem; padding: 1.25rem; border-radius: 1.5rem; background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.2); font-size: 0.9rem; line-height: 1.6;">
+          <div style="margin-top: 1.5rem; padding: 1.25rem; border-radius: 1.5rem; background-color: var(--body-color); border: 1px solid var(--border-color); font-size: 0.9rem; line-height: 1.6;">
             <strong style="color: var(--first-color-light);">Problem Solved: </strong>
             {{ p.problem }}
           </div>
@@ -70,7 +70,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
           <!-- Case study sections -->
           <div style="margin-top: 2rem; display: grid; gap: 1.5rem;">
             @for (sec of p.caseStudy; track sec.title; let i = $index) {
-              <section style="background-color: var(--body-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.15); border-radius: 1.5rem; padding: 1.5rem;">
+              <section style="background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1.5rem; padding: 1.5rem;">
                 <h3 style="font-size: 1.15rem; color: var(--title-color); font-family: var(--second-font); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
                   <span style="font-family: var(--second-font); font-size: 0.9rem; color: var(--first-color); font-weight: 700;">
                     0{{ i + 1 }}
@@ -93,7 +93,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                   </ul>
                 }
                 @if (p.id === 'transportguru' && sec.title === 'Architecture') {
-                  <div style="margin-top: 1.25rem; padding-top: 1rem; border-t: 1px solid hsla(var(--hue), 60%, 64%, 0.15);">
+                  <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
                     <app-architecture-diagram></app-architecture-diagram>
                   </div>
                 }

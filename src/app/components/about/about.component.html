@@ -1,7 +1,8 @@
 <section class="about section" id="about">
+  <div class="blob-animate" style="top: 25%; left: 50%; transform: translate(-50%, -50%); width: min(380px, 80vw); height: min(380px, 80vw); opacity: 0.18; filter: blur(60px); pointer-events: none; z-index: 0;"></div>
   <div class="about__shadow"></div>
 
-  <div class="about__container container grid">
+  <div class="about__container container" style="position: relative; z-index: 1;">
     <div class="about__data">
       <h2 class="section__title">
         <span>About</span>
@@ -10,7 +11,7 @@
       </h2>
 
       <p class="about__description">
-        I'm a <b>.NET Developer & Software Engineer</b> focused on building reliable, maintainable, and business-oriented enterprise applications with <b>C#, ASP.NET Core, REST APIs, EF Core</b>, and relational databases.
+        I'm a <b>.NET Developer &amp; Software Engineer</b> focused on building reliable, maintainable, and business-oriented enterprise applications with <b>C#, ASP.NET Core, REST APIs, EF Core</b>, and relational databases.
       </p>
 
       <p class="about__description">
@@ -18,32 +19,24 @@
       </p>
 
       <!-- 4 Pillars -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-block: 2rem; text-align: left;">
+      <div class="about__pillars">
         @for (pillar of skillPillars; track pillar.title) {
-          <div style="background-color: var(--container-color); padding: 1.25rem; border-radius: 1.5rem; border: 1px solid hsla(var(--hue), 60%, 64%, 0.15);">
-            <h4 style="color: var(--first-color-light); font-size: 0.95rem; margin-bottom: 0.35rem;">{{ pillar.title }}</h4>
-            <p style="font-size: 0.813rem; color: var(--text-color);">{{ pillar.text }}</p>
+          <div class="about__pillar-card">
+            <h4>{{ pillar.title }}</h4>
+            <p>{{ pillar.text }}</p>
           </div>
         }
       </div>
 
-      <a
-        [href]="socialLinks.resume"
-        download
-        class="button"
-      >
-        Download Resume <i class="ri-file-list-2-line"></i>
-      </a>
-    </div>
-
-    <div class="about__image">
-      <div class="blob-animate"></div>
-      <div class="blob-animate"></div>
-      <img
-        src="/vishrut-about.png"
-        alt="Vishrut Sakhiya"
-        class="about__profile"
-      />
+      <div class="about__action">
+        <a
+          [href]="socialLinks.resume"
+          download
+          class="button"
+        >
+          Download Resume <i class="ri-file-list-2-line"></i>
+        </a>
+      </div>
     </div>
   </div>
 </section>

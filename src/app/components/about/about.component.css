@@ -1,3 +1,69 @@
 :host {
   display: block;
 }
+
+.about__container {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about__data {
+  text-align: center;
+}
+
+.about__data .section__title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.about__description {
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
+  font-size: var(--normal-font-size);
+  line-height: 1.8;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.about__pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-block: 2.5rem;
+  text-align: left;
+}
+
+.about__pillar-card {
+  background-color: var(--container-color);
+  padding: 1.5rem 1.25rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+}
+
+.about__pillar-card:hover {
+  border-color: var(--first-color);
+  transform: translateY(-0.25rem);
+  box-shadow: 0 10px 24px rgba(176, 141, 87, 0.18);
+}
+
+.about__pillar-card h4 {
+  color: var(--first-color-light);
+  font-family: var(--second-font);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.about__pillar-card p {
+  font-size: 0.813rem;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.about__action {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}

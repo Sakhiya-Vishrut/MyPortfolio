@@ -1,3 +1,89 @@
 :host {
   display: block;
 }
+
+@media screen and (max-width: 1149px) {
+  .home__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 4rem;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home__data {
+    position: static;
+    text-align: center;
+    margin-bottom: 1rem;
+    z-index: 2;
+  }
+
+  .home__image {
+    position: relative;
+    display: grid;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .home__profile {
+    max-width: min(340px, 80vw);
+    height: auto;
+  }
+
+  .home__info {
+    position: static;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    z-index: 2;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .home__name {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    word-break: break-word;
+  }
+
+  .home__profession-1,
+  .home__profession-2 {
+    font-size: clamp(1.2rem, 5.5vw, 1.85rem);
+    word-break: break-word;
+  }
+
+  .home__social {
+    position: static;
+    flex-direction: row;
+    column-gap: 1.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+    z-index: 2;
+  }
+
+  .home__cv {
+    position: static;
+    rotate: 0deg;
+    margin-top: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    column-gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--container-color);
+    color: var(--title-color);
+    font-size: var(--small-font-size);
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    z-index: 2;
+  }
+
+  .home__cv:hover {
+    border-color: var(--first-color);
+    color: var(--first-color-light);
+    box-shadow: 0 4px 16px rgba(176, 141, 87, 0.25);
+  }
+}

@@ -49,6 +49,14 @@ export class App implements OnInit, OnDestroy {
       const cursor = this.cursorRef.nativeElement;
       cursor.style.left = `${e.clientX}px`;
       cursor.style.top = `${e.clientY}px`;
+      cursor.classList.add('cursor--active');
+    }
+  }
+
+  @HostListener('document:mouseleave')
+  onMouseLeave(): void {
+    if (isPlatformBrowser(this.platformId) && this.cursorRef) {
+      this.cursorRef.nativeElement.classList.remove('cursor--active');
     }
   }
 

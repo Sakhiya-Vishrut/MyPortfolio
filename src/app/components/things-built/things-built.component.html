@@ -11,14 +11,14 @@
     </p>
   </div>
 
-  <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto;">
+  <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto;">
     @for (item of githubBuiltItems; track item) {
       <a
         [href]="socialLinks.github"
         target="_blank"
         rel="noopener noreferrer"
         class="contact__link"
-        style="padding: 1.25rem 1.75rem; background-color: var(--container-color); border: 1px solid hsla(var(--hue), 60%, 64%, 0.15); border-radius: 2rem; display: flex; align-items: center; justify-content: space-between;"
+        style="padding: 1.25rem 1.75rem; background-color: var(--container-color); border: 1px solid var(--border-color); border-radius: 2rem; display: flex; align-items: center; justify-content: space-between; transition: border-color 0.3s, transform 0.3s;"
       >
         <span style="display: flex; align-items: center; gap: 0.75rem;">
           <i class="ri-github-fill" style="font-size: 1.5rem; color: var(--first-color-light);"></i>

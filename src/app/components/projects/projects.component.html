@@ -5,7 +5,7 @@
     Client Projects
   </h2>
 
-  <div class="projects__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+  <div class="projects__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem;">
     @for (project of projects; track project.id; let i = $index) {
       <article class="projects__card">
         <div class="blob"></div>
@@ -63,8 +63,8 @@
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
       @for (sp of smallerProjects; track sp.name) {
-        <div style="background-color: var(--container-color); padding: 1.25rem; border-radius: 1.5rem; border: 1px solid hsla(var(--hue), 60%, 64%, 0.1);">
-          <h4 style="font-size: 0.95rem; color: var(--title-color); margin-bottom: 0.35rem;">{{ sp.name }}</h4>
+        <div style="background-color: var(--container-color); padding: 1.25rem; border-radius: 1.5rem; border: 1px solid var(--border-color); transition: border-color 0.3s, transform 0.3s;">
+          <h4 style="font-size: 0.95rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">{{ sp.name }}</h4>
           <p style="font-size: 0.813rem; color: var(--text-color);">{{ sp.text }}</p>
         </div>
       }
