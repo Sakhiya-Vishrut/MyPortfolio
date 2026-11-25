@@ -184,7 +184,7 @@ export const SMALLER_PROJECTS: SmallerProject[] = [
 ];
 
 export const GITHUB_BUILT_ITEMS: string[] = [
-  'TransportGuru',
+  'Logistic Management',
   'Iscon Gathiya Management System',
   'Send WhatsApp Notification',
   'Darshan University Clone',
@@ -205,12 +205,12 @@ export const SOCIAL_LINKS = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'transportguru',
-    name: 'TransportGuru',
+    id: 'Logistic Management',
+    name: 'Logistic Management',
     subtitle: 'Transport & Logistics Management System',
     featured: true,
     description: 'A full-stack transportation management system for logistics companies to manage vehicles, drivers, freights and invoices.',
-    problem: 'Logistics companies juggle vehicles, drivers, freight and billing across scattered records. TransportGuru brings these workflows into one secure, database-driven system.',
+    problem: 'Logistics companies juggle vehicles, drivers, freight and billing across scattered records. Logistic Management brings these workflows into one secure, database-driven system.',
     features: [
       'Vehicle, driver and freight management',
       'Invoice management and invoice generation',
@@ -237,7 +237,7 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: [
       {
         title: 'Overview',
-        body: 'TransportGuru is a full-stack web application built with ASP.NET Core MVC for logistics companies. It covers the day-to-day records of a transport business — vehicles, drivers, freights and invoices — in a single system.'
+        body: 'Logistic Management is a full-stack web application built with ASP.NET Core MVC for logistics companies. It covers the day-to-day records of a transport business — vehicles, drivers, freights and invoices — in a single system.'
       },
       {
         title: 'Architecture',

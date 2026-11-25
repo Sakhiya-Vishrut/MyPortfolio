@@ -5,31 +5,23 @@
     Methodology & Delivery
   </h2>
 
-  <div class="container" style="margin-bottom: 2.5rem; text-align: center;">
-    <p style="color: var(--text-color); max-width: 650px; margin: 0 auto; font-size: var(--normal-font-size);">
+  <div class="container build__intro">
+    <p class="build__subtitle">
       A structured, systematic engineering process ensuring reliable, high-performance, and maintainable software.
     </p>
   </div>
 
-  <div class="services__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem;">
+  <div class="build__container container grid">
     @for (step of workflowSteps; track step.title; let i = $index) {
-      <article class="services__card" style="padding: 2rem 1.5rem;">
-        <div class="blob"></div>
-
-        <div style="display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1;">
-          <span style="font-family: var(--second-font); font-size: 1.75rem; font-weight: 700; color: var(--first-color);">
-            {{ padZero(i + 1) }}
-          </span>
-          <i class="ri-checkbox-circle-fill" style="color: var(--first-color-light); font-size: 1.25rem;"></i>
+      <article class="build__card">
+        <div class="build__header">
+          <span class="build__number">{{ padZero(i + 1) }}</span>
+          <i class="ri-checkbox-circle-fill build__check"></i>
         </div>
 
-        <div class="services__data" style="margin-top: 0.5rem;">
-          <h3 style="font-size: 1.15rem; color: var(--title-color); margin-bottom: 0.5rem; font-family: var(--second-font);">
-            {{ step.title }}
-          </h3>
-          <p style="font-size: var(--small-font-size); color: var(--text-color); line-height: 1.6;">
-            {{ step.text }}
-          </p>
+        <div class="build__body">
+          <h3 class="build__title">{{ step.title }}</h3>
+          <p class="build__desc">{{ step.text }}</p>
         </div>
       </article>
     }

@@ -5,15 +5,17 @@
     Skills & Competencies
   </h2>
 
-  <div class="services__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
+  <div class="services__container container grid">
     @for (category of skillCategories; track category.title; let i = $index) {
       <article class="services__card">
-        <div class="blob"></div>
-        <div class="blob blob-2"></div>
-
         <div class="services__data">
-          <h2 class="services__title" style="text-transform: uppercase;">{{ category.title }}</h2>
-          <h3 class="services__subtitle">Core Technologies & Frameworks</h3>
+          <div class="services__header">
+            <span class="services__number">0{{ i + 1 }}</span>
+            <i class="ri-checkbox-circle-fill services__icon"></i>
+          </div>
+
+          <h2 class="services__title">{{ category.title }}</h2>
+          <h3 class="services__subtitle">Core Technologies &amp; Frameworks</h3>
 
           <div class="services__skills">
             @for (item of category.items; track item) {

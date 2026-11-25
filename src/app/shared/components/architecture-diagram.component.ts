@@ -5,56 +5,142 @@ import { CommonModule } from '@angular/common';
   selector: 'app-architecture-diagram',
   standalone: true,
   imports: [CommonModule],
+  styles: [`
+    .arch-diagram {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media screen and (min-width: 600px) {
+      .arch-diagram {
+        grid-template-columns: 1fr 220px;
+      }
+    }
+
+    .arch-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .arch-layer {
+      background: rgba(48, 41, 35, 0.7);
+      border: 1px solid rgba(176, 141, 87, 0.3);
+      border-radius: 0.75rem;
+      padding: 0.65rem 1rem;
+      text-align: center;
+      font-size: 0.78rem;
+      font-family: var(--second-font);
+      font-weight: 600;
+      color: var(--title-color);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .arch-layer:hover {
+      border-color: var(--first-color);
+      background: rgba(176, 141, 87, 0.12);
+    }
+
+    .arch-layer.is-first {
+      border-style: dashed;
+      color: var(--first-color-light);
+      background: rgba(32, 27, 24, 0.6);
+    }
+
+    .arch-layer.is-last {
+      background: var(--first-color);
+      color: var(--body-color);
+      font-weight: 800;
+      border-color: var(--first-color-light);
+      box-shadow: 0 4px 16px rgba(176, 141, 87, 0.35);
+    }
+
+    .arch-arrow {
+      text-align: center;
+      color: var(--first-color-light);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .arch-services {
+      border-top: 1px dashed rgba(176, 141, 87, 0.3);
+      padding-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      justify-content: center;
+    }
+
+    @media screen and (min-width: 600px) {
+      .arch-services {
+        border-top: none;
+        border-left: 1px dashed rgba(176, 141, 87, 0.3);
+        padding-left: 1.25rem;
+        padding-top: 0;
+      }
+    }
+
+    .arch-services-title {
+      font-family: var(--second-font);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--first-color-light);
+      text-align: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .arch-service-pill {
+      background: rgba(32, 27, 24, 0.8);
+      border: 1px solid rgba(176, 141, 87, 0.35);
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      text-align: center;
+      font-size: 0.75rem;
+      font-family: var(--second-font);
+      font-weight: 600;
+      color: var(--first-color-light);
+    }
+  `],
   template: `
-    <figure class="mt-4 grid gap-6 sm:grid-cols-[1fr_auto]" aria-label="TransportGuru architecture diagram">
-      <div class="flex flex-col gap-1">
+    <figure class="arch-diagram" aria-label="System architecture diagram">
+      <div class="arch-layers">
         @for (layer of layers; track layer; let i = $index) {
-          <div class="flex flex-col gap-1">
-            <div
-              class="rounded-xl border px-4 py-2.5 text-center font-mono text-xs font-semibold shadow-sm transition-all hover:scale-105"
-              [ngClass]="{
-                'border-dashed border-slate-600 bg-slate-900/40 text-slate-400': i === 0,
-                'border-emerald-500/50 bg-emerald-500/15 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.2)]': i === layers.length - 1,
-                'border-sky-500/40 bg-sky-500/10 text-sky-200': i > 0 && i < layers.length - 1
-              }"
-            >
-              {{ layer }}
-            </div>
-            @if (i < layers.length - 1) {
-              <span aria-hidden="true" class="text-center font-mono text-xs text-sky-400">↓</span>
-            }
+          <div class="arch-layer" [class.is-first]="i === 0" [class.is-last]="i === layers.length - 1">
+            {{ layer }}
           </div>
+          @if (i < layers.length - 1) {
+            <div class="arch-arrow">↓</div>
+          }
         }
       </div>
 
-      <div class="flex flex-col justify-center gap-3 border-t-2 border-dashed border-white/10 pt-4 sm:border-l-2 sm:border-t-0 sm:pl-6 sm:pt-0">
-        <p class="font-mono text-xs uppercase tracking-wider text-sky-400 font-bold">Supporting Services</p>
+      <div class="arch-services">
+        <p class="arch-services-title">Supporting Services</p>
         @for (service of supportingServices; track service) {
-          <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/15 px-4 py-2 text-center font-mono text-xs font-semibold text-indigo-200 shadow-sm">
+          <div class="arch-service-pill">
             {{ service }}
           </div>
         }
       </div>
-      <figcaption class="sr-only">
-        Request flow from user through MVC, controllers, services, repositories and EF Core to PostgreSQL, with JWT, SMTP and QuestPDF as supporting services.
-      </figcaption>
     </figure>
   `
 })
 export class ArchitectureDiagramComponent {
   readonly layers = [
-    'User (Client Request)',
-    'ASP.NET Core MVC',
-    'API Controllers',
-    'Services / Business Logic Layer',
-    'Repository Pattern (Data Abstraction)',
+    'User / Client Interface',
+    'ASP.NET Core MVC & REST Controllers',
+    'Service / Business Logic Layer',
+    'Repository Pattern & Unit of Work',
     'Entity Framework Core (ORM)',
-    'PostgreSQL Database'
+    'PostgreSQL / SQL Server Database'
   ];
 
   readonly supportingServices = [
-    'JWT Authentication & Middleware',
-    'SMTP Email Notifications (Gmail)',
+    'JWT Authentication & RBAC',
+    'SMTP Email Notifications',
     'QuestPDF Document Engine'
   ];
 }

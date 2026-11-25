@@ -39,28 +39,71 @@ export class App implements OnInit, OnDestroy {
 
   @ViewChild('cursorRef') cursorRef!: ElementRef<HTMLDivElement>;
 
+  private touchTimeout: ReturnType<typeof setTimeout> | null = null;
+
   ngOnInit(): void {
     this.scrollService.init();
   }
 
-  @HostListener('document:mousemove', ['$event'])
-  onMouseMove(e: MouseEvent): void {
-    if (isPlatformBrowser(this.platformId) && this.cursorRef) {
-      const cursor = this.cursorRef.nativeElement;
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
-      cursor.classList.add('cursor--active');
+  private updateCursor(clientX: number, clientY: number, target?: EventTarget | null, isTouch = false): void {
+    if (!isPlatformBrowser(this.platformId) || !this.cursorRef?.nativeElement) return;
+
+    const cursor = this.cursorRef.nativeElement;
+    cursor.style.transform = `translate3d(calc(${clientX}px - 50%), calc(${clientY}px - 50%), 0)`;
+    cursor.classList.add('cursor--active');
+
+    if (target && target instanceof HTMLElement) {
+      const isInteractive = !!target.closest('a, button, input, textarea, select, [role="button"], .button, .projects__card, .services__card, .case-tab');
+      cursor.classList.toggle('cursor--hover', isInteractive);
+    }
+
+    if (isTouch) {
+      if (this.touchTimeout) clearTimeout(this.touchTimeout);
+      this.touchTimeout = setTimeout(() => {
+        if (this.cursorRef?.nativeElement) {
+          this.cursorRef.nativeElement.classList.remove('cursor--active', 'cursor--hover');
+        }
+      }, 1500);
+    }
+  }
+
+  @HostListener('document:pointermove', ['$event'])
+  onPointerMove(e: PointerEvent): void {
+    this.updateCursor(e.clientX, e.clientY, e.target, e.pointerType === 'touch');
+  }
+
+  @HostListener('document:pointerdown', ['$event'])
+  onPointerDown(e: PointerEvent): void {
+    this.updateCursor(e.clientX, e.clientY, e.target, e.pointerType === 'touch');
+  }
+
+  @HostListener('document:touchstart', ['$event'])
+  onTouchStart(e: TouchEvent): void {
+    if (e.touches && e.touches.length > 0) {
+      const touch = e.touches[0];
+      this.updateCursor(touch.clientX, touch.clientY, e.target, true);
+    }
+  }
+
+  @HostListener('document:touchmove', ['$event'])
+  onTouchMove(e: TouchEvent): void {
+    if (e.touches && e.touches.length > 0) {
+      const touch = e.touches[0];
+      this.updateCursor(touch.clientX, touch.clientY, e.target, true);
     }
   }
 
   @HostListener('document:mouseleave')
   onMouseLeave(): void {
     if (isPlatformBrowser(this.platformId) && this.cursorRef) {
-      this.cursorRef.nativeElement.classList.remove('cursor--active');
+      this.cursorRef.nativeElement.classList.remove('cursor--active', 'cursor--hover');
     }
   }
 
   ngOnDestroy(): void {
     this.scrollService.destroy();
+    if (this.touchTimeout) {
+      clearTimeout(this.touchTimeout);
+    }
   }
 }

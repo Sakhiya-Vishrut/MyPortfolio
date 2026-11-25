@@ -9,9 +9,9 @@ const js = fs.readFileSync('reference_assets/index.js', 'utf8');
 // Let's write a script to find data objects in the JS bundle.
 console.log('Extracting sections and text...');
 
-// Let's find occurrences of TransportGuru, Iscon Gathiya, Hats Off Solutions, etc.
+// Let's find occurrences of Logistic Management, Iscon Gathiya, Hats Off Solutions, etc.
 const keywords = [
-  'TransportGuru',
+  'Logistic Management',
   'Iscon Gathiya',
   'Draw Management',
   'Hats Off Solutions',

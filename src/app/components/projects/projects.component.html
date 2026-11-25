@@ -5,51 +5,79 @@
     Client Projects
   </h2>
 
-  <div class="projects__container container grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem;">
+  <div class="projects__container container grid">
     @for (project of projects; track project.id; let i = $index) {
       <article class="projects__card">
-        <div class="blob"></div>
-
-        <div class="projects__number">
-          <h1>0{{ i + 1 }}</h1>
-          <h3>{{ project.featured ? 'Flagship' : 'Enterprise' }}</h3>
-        </div>
-
-        <div class="projects__data">
-          <h1 class="projects__title">
-            {{ project.name }}
-          </h1>
-          <p class="projects__subtitle" style="color: var(--first-color-light);">{{ project.subtitle }}</p>
-          <p class="projects__description">
-            {{ project.description }}
-          </p>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem;">
-            @for (tech of project.stack; track tech) {
-              <span class="services__skill">{{ tech }}</span>
-            }
+        <div>
+          <div class="projects__number">
+            <h1>0{{ i + 1 }}</h1>
+            <h3>{{ project.tag || (project.featured ? 'Flagship' : 'Enterprise') }}</h3>
           </div>
 
-          <div style="margin-top: 1.5rem; display: flex; flex-wrap: gap; gap: 1rem; align-items: center;">
-            <button
-              type="button"
-              (click)="openCaseStudy(project)"
-              class="button"
-              style="padding: 0.75rem 1.25rem; font-size: 0.8rem; cursor: pointer;"
-            >
-              Case Study <i class="ri-arrow-right-up-long-line"></i>
-            </button>
-            @if (project.github) {
+          @if (project.imageUrl) {
+            <div class="projects__img-wrapper" (click)="openCaseStudy(project)" title="Click to view full case study & screenshots">
+              <img [src]="project.imageUrl" [alt]="project.name + ' preview'" class="projects__img" />
+              <div class="projects__img-overlay">
+                <span class="projects__img-badge">
+                  <i class="ri-eye-line"></i> View System UI
+                </span>
+              </div>
+            </div>
+          }
+
+          <div class="projects__data">
+            <h1 class="projects__title">
+              {{ project.name }}
+            </h1>
+            <p class="projects__subtitle">{{ project.subtitle }}</p>
+            <p class="projects__description">
+              {{ project.description }}
+            </p>
+
+            @if (project.liveUrl) {
               <a
-                [href]="project.github"
+                [href]="project.liveUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="color: var(--title-color); display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem;"
+                class="projects__live-link"
+                [attr.aria-label]="'Visit live website ' + project.liveUrl"
               >
-                GitHub <i class="ri-github-line"></i>
+                <span class="projects__live-dot"></span>
+                <span class="projects__live-content">
+                  <span class="projects__live-label">Live Production URL</span>
+                  <strong class="projects__live-url">{{ project.liveUrl }}</strong>
+                </span>
+                <i class="ri-external-link-line projects__live-icon"></i>
               </a>
             }
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;">
+              @for (tech of project.stack; track tech) {
+                <span class="services__skill">{{ tech }}</span>
+              }
+            </div>
           </div>
+        </div>
+
+        <div style="margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; border-top: 1px solid rgba(176, 141, 87, 0.2); padding-top: 1.25rem;">
+          <button
+            type="button"
+            (click)="openCaseStudy(project)"
+            class="button"
+            style="padding: 0.75rem 1.4rem; font-size: 0.82rem; cursor: pointer;"
+          >
+            Case Study <i class="ri-arrow-right-up-long-line"></i>
+          </button>
+          @if (project.github) {
+            <a
+              [href]="project.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: var(--title-color); display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-family: var(--second-font); font-weight: 600;"
+            >
+              GitHub <i class="ri-github-line"></i>
+            </a>
+          }
         </div>
       </article>
     }

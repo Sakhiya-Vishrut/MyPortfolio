@@ -8,7 +8,7 @@ const js = fs.readFileSync('reference_assets/index.js', 'utf8');
 // Usually React ends around imports or "use client" or the first component.
 console.log('Total length:', js.length);
 
-// Let's find "TransportGuru" or "Vishrut Sakhiya"
+// Let's find "Logistic Management" or "Vishrut Sakhiya"
 const appStart = js.indexOf('Vishrut Sakhiya');
 console.log('App code around Vishrut Sakhiya at index:', appStart);
 
