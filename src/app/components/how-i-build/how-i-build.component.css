@@ -3,7 +3,7 @@
 }
 
 .build__intro {
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   text-align: center;
 }
 
@@ -19,8 +19,8 @@
 
 .build__container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .build__card {
@@ -28,8 +28,8 @@
   background: radial-gradient(circle at 10% 10%, rgba(176, 141, 87, 0.22), transparent 75%),
               linear-gradient(145deg, #302923, #241d18);
   border: 1px solid rgba(176, 141, 87, 0.28);
-  padding: 2.25rem 1.75rem;
-  border-radius: 2.25rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 2rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;

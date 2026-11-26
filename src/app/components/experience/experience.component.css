@@ -2,22 +2,77 @@
   display: block;
 }
 
+.work__container {
+  max-width: 980px;
+  margin-inline: auto;
+  row-gap: 2rem;
+}
+
 .work__tabs {
   width: 100%;
-  max-width: 360px;
+  max-width: 340px;
   margin-inline: auto;
   border: 1px solid var(--border-color);
   background-color: var(--container-color);
+  padding: 0.9rem 1.5rem;
+}
+
+.work__area {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.work__line {
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(176, 141, 87, 0.25), var(--first-color-alt-2));
+  position: absolute;
+  left: 0.45rem;
+  top: 0;
+  border-radius: 2px;
+}
+
+.work__line::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background-color: var(--first-color);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -2px;
+  left: -5px;
+  box-shadow: 0 0 12px rgba(176, 141, 87, 0.7);
+}
+
+.work__content {
+  display: grid;
+  row-gap: 1.5rem;
 }
 
 .work__card {
+  position: relative;
   background: radial-gradient(circle at 10% 10%, rgba(176, 141, 87, 0.15), transparent 75%),
               linear-gradient(145deg, #302923, #241d18);
   border: 1px solid rgba(176, 141, 87, 0.28);
-  border-radius: 2rem;
-  padding: 2rem 1.75rem;
+  border-radius: 1.75rem;
+  padding: 1.75rem 1.75rem;
   transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: grid;
+  row-gap: 0.85rem;
+}
+
+.work__card::before {
+  content: "";
+  position: absolute;
+  left: -1.9rem;
+  top: 1.9rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--body-color);
+  border: 2px solid var(--first-color-light);
+  box-shadow: 0 0 10px rgba(176, 141, 87, 0.6);
 }
 
 .work__card:hover {
@@ -26,13 +81,123 @@
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(176, 141, 87, 0.2);
 }
 
+.work__data {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.work__title {
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  margin-bottom: 0.3rem;
+}
+
+.work__subtitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--first-color);
+}
+
+.work__year {
+  font-size: 0.85rem !important;
+  font-family: var(--second-font);
+  padding: 0.3rem 0.85rem;
+  border-radius: 2rem;
+  background: rgba(176, 141, 87, 0.14);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  color: var(--first-color-light) !important;
+  white-space: nowrap;
+}
+
+/* Growth Path */
+.growth__section {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.growth__heading {
+  font-size: 1rem;
+  color: var(--title-color);
+  margin-bottom: 1rem;
+}
+
+.growth__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.growth__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.growth__pill {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: var(--container-color);
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  color: var(--first-color-light);
+  padding: 0.7rem 0.9rem;
+  border-radius: 1.5rem;
+  font-size: 0.78rem;
+  font-family: var(--second-font);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.growth__num {
+  color: var(--first-color);
+  font-weight: 800;
+  font-size: 0.74rem;
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .growth__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media screen and (max-width: 768px) {
   .work__area {
-    padding-left: 0.75rem;
+    padding-left: 1.25rem;
+  }
+
+  .work__line {
+    left: 0.25rem;
   }
 
   .work__card {
-    padding: 1.25rem 1rem;
-    border-radius: 1.5rem;
+    padding: 1.25rem 1.15rem;
+    border-radius: 1.35rem;
+  }
+
+  .work__card::before {
+    left: -1.35rem;
+    top: 1.45rem;
+    width: 9px;
+    height: 9px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .growth__grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .growth__pill {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.65rem 1rem;
   }
 }

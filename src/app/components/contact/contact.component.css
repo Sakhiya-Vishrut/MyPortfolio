@@ -1,3 +1,39 @@
 :host {
   display: block;
 }
+
+.contact__form-card {
+  background-color: var(--container-color);
+  padding: 2.25rem;
+  border-radius: 2.25rem;
+  border: 1px solid var(--border-color);
+  max-width: 780px;
+  margin: 0.5rem auto 0;
+  width: 100%;
+}
+
+.contact__form-title {
+  font-size: 1.35rem;
+  color: var(--title-color);
+  margin-bottom: 0.45rem;
+  font-family: var(--second-font);
+}
+
+.contact__form-subtitle {
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  margin-bottom: 1.35rem;
+}
+
+.contact__form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+}
+
+@media screen and (max-width: 576px) {
+  .contact__form-card {
+    padding: 1.5rem 1.2rem;
+    border-radius: 1.5rem;
+  }
+}

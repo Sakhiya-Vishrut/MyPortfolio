@@ -396,6 +396,10 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       grid-template-columns: repeat(3, 1fr);
     }
 
+    .case-gallery-thumbs.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .case-gallery-thumb {
       position: relative;
       border-radius: 0.85rem;
@@ -591,7 +595,8 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
         height: auto;
       }
       .case-gallery-thumbs,
-      .case-gallery-thumbs.cols-3 {
+      .case-gallery-thumbs.cols-3,
+      .case-gallery-thumbs.cols-4 {
         grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
       }
       .case-gallery-thumb {
@@ -706,7 +711,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                   </p>
                 </div>
 
-                <div class="case-gallery-thumbs" [class.cols-3]="p.images.length > 4">
+                <div class="case-gallery-thumbs" [class.cols-3]="p.images.length === 5 || p.images.length === 6" [class.cols-4]="p.images.length >= 7">
                   @for (img of p.images; track img.url; let idx = $index) {
                     <button
                       type="button"

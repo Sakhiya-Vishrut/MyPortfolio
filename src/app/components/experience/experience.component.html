@@ -84,18 +84,18 @@
     </div>
 
     <!-- Growth path -->
-    <div style="margin-top: 3rem; text-align: center;">
-      <h3 style="font-size: 1rem; color: var(--title-color); margin-bottom: 1rem;">
+    <div class="growth__section">
+      <h3 class="growth__heading">
         Growth Path
       </h3>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; align-items: center;">
+      <div class="growth__grid">
         @for (step of growthPath; track step; let i = $index) {
-          <span style="background-color: var(--container-color); border: 1px solid var(--first-color); color: var(--first-color-light); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.813rem; font-family: var(--second-font);">
-            {{ step }}
-          </span>
-          @if (i < growthPath.length - 1) {
-            <span style="color: var(--first-color); font-weight: bold;">→</span>
-          }
+          <div class="growth__item">
+            <span class="growth__pill">
+              <span class="growth__num">0{{ i + 1 }}</span>
+              <span>{{ step }}</span>
+            </span>
+          </div>
         }
       </div>
     </div>

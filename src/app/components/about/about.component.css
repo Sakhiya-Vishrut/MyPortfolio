@@ -3,7 +3,7 @@
 }
 
 .about__container {
-  max-width: 900px;
+  max-width: 960px;
   margin-inline: auto;
   text-align: center;
 }
@@ -14,25 +14,38 @@
 
 .about__data .section__title {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .about__description {
   max-width: 780px;
   margin-inline: auto;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.15rem;
   font-size: var(--normal-font-size);
-  line-height: 1.8;
+  line-height: 1.75;
   color: var(--text-color);
   text-align: center;
 }
 
 .about__pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.25rem;
-  margin-block: 2.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-block: 1.85rem;
   text-align: left;
+}
+
+@media screen and (max-width: 992px) {
+  .about__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .about__pillars {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 }
 
 .about__pillar-card {

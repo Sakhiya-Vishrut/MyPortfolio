@@ -267,17 +267,12 @@ export const SMALLER_PROJECTS: SmallerProject[] = [
 ];
 
 export const GITHUB_BUILT_ITEMS: string[] = [
-  'LUCY-AI',
-  'IsconGathiya',
-  'Logistic Management',
   'WhatshapMassageSend',
   'E-commerce-application-design',
-  'ott-player',
+  'OTT-player',
   'Darshan-Univesity',
-  'QCAPI',
   'SNAKE-GAME',
   'TIC---TAC---TOE-GAME',
-  'CALCULATOR'
 ];
 
 export const SOCIAL_LINKS = {
@@ -508,7 +503,7 @@ export const PROJECTS: ProjectItem[] = [
       'Modular Financial Advisory Practice Divisions'
     ],
     github: SOCIAL_LINKS.github,
-    liveUrl: 'https://www.saiyedassociates.com/Home',
+    liveUrl: 'https://www.saiyedassociates.com',
     imageUrl: '/projects/ca-web/hero-portal.jpg',
     galleryTitle: 'Live Angular 21 SSR Advisory Portal',
     images: [
@@ -767,6 +762,45 @@ export const PROJECTS: ProjectItem[] = [
       'Angular 17+ Analytics Dashboard'
     ],
     github: SOCIAL_LINKS.github,
+    imageUrl: '/projects/crl-erp/erp-cashflow.png',
+    galleryTitle: 'Live Enterprise ERP & Financial Suite',
+    images: [
+      {
+        url: '/projects/crl-erp/erp-cashflow.png',
+        caption: 'AR Aging & Cash Flow Command Center — Real-time accounts receivable donut breakdown (₹26.25 L), 30-day Cash Flow forecast graph, and 5-stage Orders Pipeline tracking.',
+        tag: 'AR & Cash Flow'
+      },
+      {
+        url: '/projects/crl-erp/erp-dashboard.png',
+        caption: 'Executive Sales & Inventory Overview — Multi-metric KPI sparklines (428 Items, 42 Active Customers, 18 Low Stock Alerts), Monthly Sales bars, and YoY Revenue Trends.',
+        tag: 'Sales Analytics'
+      },
+      {
+        url: '/projects/crl-erp/tax-compliance.jpg',
+        caption: 'GST & Tax Compliance Engine — Automated return summaries (GSTR-1, GSTR-2B, GSTR-3B, GSTR-9) displaying Output Tax, Input Tax Credit (ITC), Net Tax Payable, and variance ledgers.',
+        tag: 'GST Compliance'
+      },
+      {
+        url: '/projects/crl-erp/invoice-reports.jpg',
+        caption: 'Invoice Reports & Billing Directory — Filterable invoice explorer (Sales, Paid, Overdue, Credit/Debit Notes) with amount totals, client details, and document export actions.',
+        tag: 'Invoice Reports'
+      },
+      {
+        url: '/projects/crl-erp/product-inventory.png',
+        caption: 'Purchase & Product Inventory Manager — Enterprise SKU directory displaying total inventory valuation (₹4.69 Cr), category badges, low/out-of-stock status filters, and stock counts.',
+        tag: 'Inventory Hub'
+      },
+      {
+        url: '/projects/crl-erp/profit-loss.png',
+        caption: 'Profit & Loss Executive Statement — Automated P&L breakdown tracking Revenue, COGS, Gross Margin (55.14%), Operating Profit, and scheduled PDF/Excel/CSV report exports.',
+        tag: 'Profit & Loss'
+      },
+      {
+        url: '/projects/crl-erp/system-settings.jpg',
+        caption: 'Modular ERP Settings Architecture — Unified configuration hub spanning Company, Product, Inventory, Sales, Purchase, Finance & Tax, and multi-tier Workflow Approvals.',
+        tag: 'ERP Settings'
+      }
+    ],
     caseStudy: [
       {
         title: 'Project Overview',
@@ -830,6 +864,30 @@ export const PROJECTS: ProjectItem[] = [
       'Automated QuestPDF Appointment Slips'
     ],
     github: SOCIAL_LINKS.github,
+    imageUrl: '/projects/appointment-management/booking-hero.png',
+    galleryTitle: 'Live Online Booking & Vendor Portal',
+    images: [
+      {
+        url: '/projects/appointment-management/booking-hero.png',
+        caption: 'Online Appointment Booking Hero — Service-based business booking portal showcasing live revenue trends, order analytics (890 sales, 1,234 visitors), and instant scheduling CTAs.',
+        tag: 'Booking Hero'
+      },
+      {
+        url: '/projects/appointment-management/solutions-menu.png',
+        caption: 'Multi-Industry Solutions Directory — Categorized solutions tailored by business size (Individuals, Small Business, Enterprise) and industry vertical (Healthcare, Education, Wellness, Retail).',
+        tag: 'Solutions Menu'
+      },
+      {
+        url: '/projects/appointment-management/vendor-setup.jpg',
+        caption: 'Vendor Onboarding & Setup Pipeline — Streamlined account provisioning and service configuration flow guiding vendors from signup to live appointment calendar scheduling.',
+        tag: 'Vendor Setup'
+      },
+      {
+        url: '/projects/appointment-management/contact-map.jpg',
+        caption: 'Client Inquiry & Office Map Connect — Interactive contact form paired with embedded Google Maps location preview and instant WhatsApp support trigger.',
+        tag: 'Contact & Map'
+      }
+    ],
     caseStudy: [
       {
         title: 'Project Overview',
