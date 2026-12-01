@@ -4,6 +4,7 @@
 
 .about__container {
   max-width: 960px;
+  width: 100%;
   margin-inline: auto;
   text-align: center;
 }
@@ -45,6 +46,10 @@
   .about__pillars {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .about__pillar-card {
+    padding: 1.4rem 1.2rem;
   }
 }
 

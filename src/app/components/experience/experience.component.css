@@ -4,6 +4,7 @@
 
 .work__container {
   max-width: 980px;
+  width: 100%;
   margin-inline: auto;
   row-gap: 2rem;
 }
@@ -20,6 +21,7 @@
 .work__area {
   position: relative;
   padding-left: 2rem;
+  width: 100%;
 }
 
 .work__line {
@@ -27,7 +29,7 @@
   height: 100%;
   background: linear-gradient(180deg, rgba(176, 141, 87, 0.25), var(--first-color-alt-2));
   position: absolute;
-  left: 0.45rem;
+  left: 0.5rem;
   top: 0;
   border-radius: 2px;
 }
@@ -65,7 +67,9 @@
 .work__card::before {
   content: "";
   position: absolute;
-  left: -1.9rem;
+  box-sizing: border-box;
+  /* Align dot center directly on .work__line center (8px + 1.5px = 9.5px) */
+  left: calc(-2rem + 3px);
   top: 1.9rem;
   width: 11px;
   height: 11px;
@@ -115,6 +119,7 @@
 .growth__section {
   margin-top: 1rem;
   text-align: center;
+  width: 100%;
 }
 
 .growth__heading {
@@ -128,6 +133,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
   align-items: stretch;
+  width: 100%;
 }
 
 .growth__item {
@@ -170,11 +176,18 @@
 
 @media screen and (max-width: 768px) {
   .work__area {
-    padding-left: 1.25rem;
+    padding-left: 1.5rem;
   }
 
   .work__line {
-    left: 0.25rem;
+    width: 2px;
+    left: 0.4375rem;
+  }
+
+  .work__line::after {
+    width: 12px;
+    height: 12px;
+    left: -5px;
   }
 
   .work__card {
@@ -183,21 +196,27 @@
   }
 
   .work__card::before {
-    left: -1.35rem;
+    /* Align dot center cleanly on .work__line center (7px + 1px = 8px), inside .work__area */
+    left: calc(-1.5rem + 2px);
     top: 1.45rem;
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
   }
 }
 
 @media screen and (max-width: 576px) {
+  .work__tabs {
+    padding: 0.8rem 1.2rem;
+  }
+
   .growth__grid {
     grid-template-columns: 1fr;
     gap: 0.65rem;
   }
+
   .growth__pill {
     justify-content: flex-start;
     text-align: left;
-    padding: 0.65rem 1rem;
+    padding: 0.75rem 1rem;
   }
 }

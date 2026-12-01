@@ -289,35 +289,34 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'lucy-ai',
     name: 'LUCY AI',
-    subtitle: 'Autonomous AI Voice Assistant & Desktop Automation System',
+    subtitle: 'Voice-Activated Desktop Assistant & Windows Automation (.NET 10 + Python)',
     featured: true,
-    tag: 'Flagship AI',
-    description: 'An advanced AI desktop assistant built with .NET 10 and C# WPF, featuring real-time Whisper speech recognition, System.Speech synthesis, local Ollama LLM intelligence (phi4, llama3.2), holographic UI, and automated desktop commands.',
-    problem: 'Desktop users and developers need a hands-free, intelligent assistant that can listen to voice prompts, interact with local OS workflows, execute automation scripts, and integrate generative AI without latency or complex manual steps.',
+    tag: 'Desktop AI',
+    description: 'A Windows desktop AI assistant built with .NET 10, C# WPF (MVVM), and a Python voice bridge. Combines local Whisper speech recognition (faster-whisper), Windows System.Speech synthesis, local Ollama LLM inference (phi4, llama3.2), system telemetry, and voice-driven OS automation.',
+    problem: 'Running voice control, offline speech-to-text, local LLM inference, and Windows automation in a responsive desktop interface without freezing the UI thread or depending exclusively on cloud connectivity.',
     features: [
-      'Continuous real-time speech recognition via Whisper and voice command parsing',
-      'Natural audio speech synthesis response via System.Speech engine',
-      'Local LLM inference via Ollama (phi4, llama3.2) for intelligent, private dialogue',
-      'Desktop automation (launching applications, web searches, file management, system tasks)',
-      'Holographic animated interface built with WPF adhering to the MVVM pattern',
-      'Contextual conversation memory, audio troubleshooting pipelines, and rolling Serilog diagnostics'
+      'Continuous microphone capture (sounddevice) and local Whisper STT (faster-whisper base.en / tiny.en) bridged into .NET 10 via PythonBridgeService',
+      'Local LLM inference via Ollama REST API (phi4, llama3.2, qwen2.5, deepseek-r1, mistral, gemma3) with built-in offline intent and knowledge-base fallback',
+      'Windows voice automation launching apps (Chrome, VS Code, Visual Studio, Spotify, WhatsApp, Calculator, Notepad), YouTube playback, Google search, volume keys via user32.dll, screenshots, lock screen, and voice-confirmed shutdown/restart',
+      'Live CPU, RAM, battery, and network telemetry (SystemMetricsService), background file indexing, and persistent JSON memory storage',
+      'Custom animated WPF holographic controls (Hologram3DControl & LucyParticleHologramControl) backed by CommunityToolkit.Mvvm and rolling Serilog logs'
     ],
     stack: [
       'C#',
-      '.NET 10.0',
+      '.NET 10',
       'WPF',
       'CommunityToolkit.Mvvm',
-      'Ollama (phi4 / llama3.2)',
+      'Python',
+      'faster-whisper',
+      'Ollama API',
       'System.Speech',
-      'Whisper STT',
-      'Serilog',
-      'Dependency Injection'
+      'Serilog'
     ],
     highlights: [
-      'Asynchronous Event-Driven Voice Architecture',
-      'Sub-second Speech Processing Pipeline',
-      'Local Ollama AI Inference (phi4 / llama3.2)',
-      'MVVM Architecture with CommunityToolkit'
+      'Hybrid C# (.NET 10 WPF) & Python (faster-whisper) Voice Bridge',
+      'Local Ollama LLM Inference with Offline Fallback Engine',
+      'MVVM Architecture with Dependency Injection & IOptions Config',
+      'Win32 API & Process Automation with Safety Confirmation'
     ],
     github: 'https://github.com/Sakhiya-Vishrut/LUCY-AI',
     imageUrl: '/projects/lucy/lucy-main.jpg',
@@ -325,54 +324,45 @@ export const PROJECTS: ProjectItem[] = [
     images: [
       {
         url: '/projects/lucy/lucy-main.jpg',
-        caption: 'LUCY AI Holographic OS (.NET 10 & WPF) — Telemetry dashboard with active CPU/RAM monitoring, 3D particle core, and modular voice navigation.',
+        caption: 'LUCY AI Desktop Interface (.NET 10 & WPF) — System telemetry dashboard monitoring live CPU/RAM usage alongside the interactive holographic core and module controls.',
         tag: 'Main Interface'
       },
       {
         url: '/projects/lucy/lucy-speaking.jpg',
-        caption: 'Voice Assistant Workspace — Continuous speech synthesis engine, multi-module system sidebar, and active AI conversation states.',
+        caption: 'Voice Response State — System.Speech synthesis feedback with modular navigation and active assistant status indicators.',
         tag: 'Speaking State'
       },
       {
         url: '/projects/lucy/lucy-listening.jpg',
-        caption: 'Jarvis Voice OS Engine — Continuous speech engine running local Ollama phi4 inference with sub-second wake word response.',
+        caption: 'Listening & Ollama Core — Continuous voice capture running local Ollama phi4 inference and "Lucy" wake-word detection.',
         tag: 'Listening State'
       }
     ],
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'LUCY AI is an innovative desktop artificial intelligence assistant engineered in C# and .NET 10. Designed for hands-free productivity and futuristic human-computer interaction, it unifies real-time speech recognition, conversational LLM processing, voice audio synthesis, and automated operating system controls into a cohesive desktop application.'
+        body: 'LUCY AI is a Windows desktop assistant developed in C# (.NET 10 WPF) paired with a Python voice-processing script (voice_engine.py). Configured through appsettings.json and Microsoft.Extensions.Hosting dependency injection, it handles wake-word speech input, local LLM queries, spoken TTS responses, and Windows automation tasks.'
       },
       {
-        title: 'Core Architecture',
-        body: 'The project implements a decoupled architecture composed of four primary layers: the Voice Pipeline (audio capture, speech recognition, and audio synthesis), the Intent & Command Engine (grammar matching and prompt structuring), the AI Brain (Ollama local inference and RESTful cloud LLMs), and the WPF Presentation Layer (holographic UI and real-time status telemetry).'
+        title: 'Layered Service Architecture',
+        body: 'The solution separates responsibilities across dedicated service modules: VoiceEngineService and PythonBridgeService manage speech capture and TTS events; AIBrainService queries local Ollama endpoints (http://localhost:11434/api/generate); WindowsAutomationService dispatches OS actions; and MainViewModel binds telemetry, subtitles, and module states to WPF views.'
       },
       {
-        title: 'Voice & Speech Pipeline',
+        title: 'Voice & Local AI Pipeline',
         bullets: [
-          'Automatic audio input device detection and volume threshold configuration.',
-          'Custom wake-phrase detection ("Lucy") and hands-free conversational listening loops.',
-          'High-fidelity SpeechSynthesizer integration for natural spoken responses.',
-          'Sub-second turnaround time from voice command to spoken audio feedback.'
+          'sounddevice captures 16kHz microphone audio and streams events over JSON IPC from voice_engine.py to .NET.',
+          'faster-whisper runs local CPU transcription (base.en with automatic fallback to tiny.en).',
+          'System.Speech.Synthesis provides primary spoken responses with pyttsx3 available as a Python TTS fallback.',
+          'Ollama inference supports hot-switching configured models (phi4, llama3.2, qwen2.5, deepseek-r1, mistral, gemma3).'
         ]
       },
       {
-        title: 'Desktop Automation Engine',
+        title: 'Desktop Automation & Telemetry',
         bullets: [
-          'Process execution dispatcher for opening applications, tools, and system utilities.',
-          'Automated web browser querying and dynamic URL navigation.',
-          'System management routines including volume adjustments and window controls.',
-          'Modular command registration enabling quick expansion of new voice intents.'
-        ]
-      },
-      {
-        title: 'Engineering Decisions',
-        bullets: [
-          'Asynchronous task scheduling (async/await) ensures the holographic UI stays fluid at 60 FPS during AI inference.',
-          'Modular provider pattern allows seamless switching between local Ollama models (phi4/llama3.2) and cloud LLM endpoints.',
-          'Structured logging with rolling Serilog log files in a dedicated Logs directory for live diagnostics.',
-          'Graceful degradation to offline fallback voice commands when internet connectivity is interrupted.'
+          'Opens installed desktop tools and web targets (Chrome, VS Code, Visual Studio, Spotify, WhatsApp, YouTube, Google search).',
+          'Controls Windows master volume and mute via user32.dll keybd_event P/Invoke, lock screen, and screenshot capture.',
+          'Requires explicit voice confirmation ("yes" / "confirm") before executing system shutdown or restart commands.',
+          'Tracks live CPU/RAM metrics, indexes user directories asynchronously, persists facts in LocalApplicationData JSON, and logs to rolling Serilog files.'
         ]
       }
     ]
@@ -380,36 +370,33 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'iscon-gathiya',
     name: 'ISconGathiya',
-    subtitle: 'Multi-Branch Restaurant Operations & Employee Attendance System',
+    subtitle: 'Multi-Branch Workforce, Branch & Shift Attendance Management System',
     featured: true,
     tag: 'Enterprise System',
-    description: 'A comprehensive web-based management platform for multi-branch restaurant operations, real-time employee attendance tracking with QR codes, shift scheduling, ClosedXML payroll export, and role-based administrative control.',
-    problem: 'Managing staff attendance, shift timings, branch inventory, and role privileges across multiple physical restaurant branches manually resulted in operational discrepancies and delayed payroll calculation.',
+    description: 'An ASP.NET Core 8 MVC web application built with C#, Entity Framework Core, Dapper, and PostgreSQL to manage distributed restaurant branches, employee directories, and Day/Night shift attendance tracking across locations.',
+    problem: 'Coordinating staff records, Day/Night shift attendance, absentee tracking, and temporary branch transfers across multiple retail branches required a centralized database-backed web portal with role-based access control.',
     features: [
-      'Multi-branch employee attendance logging with QR code clock-in and precise shift tracking',
-      'Role-based access control (Admin, Branch Manager, Staff Members) via custom AuthManager middleware',
-      'Automated payroll preparation and shift calculation summaries exported to Excel with ClosedXML',
-      'Dynamic receipt and voucher generation via iText7 PDF library',
-      'Centralized PostgreSQL database storing cross-branch records with Entity Framework Core',
-      'Responsive management dashboard built with Bootstrap 5 and ASP.NET Core MVC'
+      'Multi-branch location management (BranchController) with encoded branch IDs, create/edit forms, and AJAX grid filtering across cities and states',
+      'Shift-segmented attendance tracking (AttendanceController) supporting Day/Night shift selection, live Present and Absent views, employee sign-out, absence reason updates, and inter-branch staff transfers (ChangeBranch)',
+      'Centralized Employee Directory (EmployeeController) with multi-criteria location, shift, and branch filters plus tabbed employee detail views (Overview, Contact, Employment, Documents)',
+      '6-project clean layered architecture (Common, Data, Domain, Postgres, Service, Web MVC) combining Entity Framework Core 8 with Dapper stored-data access',
+      'JWT cookie authentication, custom AuthManager authorization, IMemoryCache caching, and NLog diagnostics'
     ],
     stack: [
       'ASP.NET Core MVC',
-      'C# (.NET 8.0)',
+      'C# (.NET 8)',
       'Entity Framework Core',
+      'Dapper',
       'PostgreSQL',
-      'JWT Authentication',
-      'AuthManager Middleware',
-      'QRCoder',
-      'ClosedXML',
-      'iText7',
-      'Bootstrap 5'
+      'JWT Auth',
+      'NLog',
+      'Bootstrap'
     ],
     highlights: [
-      'Custom AuthManager Middleware',
-      'QR Code Attendance Clock-in',
-      'ClosedXML Payroll & Shift Export',
-      'Clean Layered Architecture with Unit of Work'
+      '6-Layer Solution (Common, Data, Domain, Postgres, Service, Web)',
+      'Dual ORM Strategy: EF Core 8 (Npgsql) + DapperService',
+      'Day/Night Shift Attendance & Inter-Branch Transfers',
+      'JWT Cookie Authentication & Custom AuthManager'
     ],
     github: 'https://github.com/Sakhiya-Vishrut/IsconGathiya',
     imageUrl: '/projects/iscon-gathiya/employee-details.jpg',
@@ -417,146 +404,124 @@ export const PROJECTS: ProjectItem[] = [
     images: [
       {
         url: '/projects/iscon-gathiya/employee-details.jpg',
-        caption: 'Employee Profile Details Modal — Real-time staff record viewer featuring Overview, Contact, Employment, and Documents tabs with branch and active status indicators.',
+        caption: 'Employee Profile Details Modal — Staff record viewer featuring Overview, Contact, Employment, and Documents tabs with branch assignment and active status.',
         tag: 'Employee Profile'
       },
       {
         url: '/projects/iscon-gathiya/attendance-list.jpg',
-        caption: 'Branch Attendance Tracking — Live Present List segmented by branch and Day/Night shift toggles with instant search filtering and one-click employee sign-out.',
+        caption: 'Branch Attendance Tracker — Live Present list segmented by branch and Day/Night shift toggles with instant search filtering and employee sign-out actions.',
         tag: 'Attendance Tracker'
       },
       {
         url: '/projects/iscon-gathiya/employee-directory.jpg',
-        caption: 'Centralized Employee Directory — Multi-criteria filtering across State, City, Shift, Branch, Name, and Staff ID with color-coded Day/Night shift rows and CRUD controls.',
+        caption: 'Centralized Employee Directory — Multi-criteria filtering across State, City, Shift, Branch, Name, and Staff ID with Day/Night shift rows and CRUD actions.',
         tag: 'Employee Directory'
       },
       {
         url: '/projects/iscon-gathiya/branch-management.jpg',
-        caption: 'Multi-Branch Operations Ledger — Centralized store directory managing physical locations across Changodar, Chotila, Makarba, Vadodara, Gandhinagar, and more.',
+        caption: 'Multi-Branch Operations Ledger — Store directory managing physical branch records across Gujarat locations including Changodar, Chotila, Makarba, Vadodara, and Gandhinagar.',
         tag: 'Branch Directory'
       }
     ],
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'The ISconGathiya Management System is an enterprise management platform created to streamline operations across distributed restaurant branches. It unifies attendance recording, shift assignments, and branch administrative oversight into a secure, single-pane web solution.'
+        body: 'ISconGathiya is an internal operations and workforce management web platform built with ASP.NET Core 8 MVC and PostgreSQL. It centralizes branch records, staff onboarding profiles, and daily Day/Night shift attendance workflows in a single administrative interface.'
       },
       {
-        title: 'Authentication & Security',
-        body: 'Security is anchored by JSON Web Tokens (JWT) combined with a custom AuthManager middleware component. Every incoming HTTP request is intercepted to validate token claims, branch identity, and role permissions before access is granted to sensitive endpoints.'
+        title: 'Multi-Project Architecture',
+        body: 'The codebase follows a decoupled 6-project layout: IsconGathiya (MVC Controllers, Razor Views, Mappers, ViewModels), IsconGathiya.Service (Branch, Employee, Attendance, Location & Account repositories plus MemoryCacheManager), IsconGathiya.Data (DapperService), IsconGathiya.Domain (EF Core ApplicationDbContext & DataModels), IsconGathiya.Postgres, and IsconGathiya.Common (Auth, Crypto, Email, Logging helpers).'
       },
       {
         title: 'Core Functional Modules',
         bullets: [
-          'Branch management module for adding, updating, and monitoring physical locations.',
-          'QR Code-based employee attendance ledger with clock-in/clock-out timestamps and status filters.',
-          'Role-based authorization segregating central headquarters from local store managers.',
-          'Reporting views aggregating daily, weekly, and monthly attendance summaries exported with ClosedXML.'
+          'AttendanceController: Shift-based employee lookup (GetEmployeesByShift), attendance submission, Present/Absent dashboards, sign-out recording, reason updates, and inter-branch transfers.',
+          'BranchController: Branch directory listing and encoded-ID add/edit forms with SweetAlert TempData feedback notifications.',
+          'EmployeeController: Filterable staff directory with cascaded Country/State/City lookups (LocationRepository) and detail modal partials.',
+          'Global exception handling middleware in Program.cs dispatching structured diagnostic error reports in non-development environments.'
         ]
       },
       {
-        title: 'Database Architecture',
-        body: 'PostgreSQL provides robust persistence via Entity Framework Core code-first migrations. The schema models branch-to-employee hierarchies with cascade protection, automated timestamp triggers, and indexed queries for instant dashboard loading.'
-      },
-      {
-        title: 'Engineering Decisions',
+        title: 'Data & Security Layer',
         bullets: [
-          'Custom middleware centralization keeps controllers clean and eliminates repetitive auth checks.',
-          'Repository pattern abstracts data access across Common, Data, Domain, and Service layers.',
-          'Type-safe LINQ queries prevent SQL injection and ensure compile-time verification.',
-          'Integrated QRCoder for instant physical badge scanning at store branches.'
+          'Uses Npgsql Entity Framework Core 8 alongside Dapper for high-efficiency filtered grid queries.',
+          'System.IdentityModel.Tokens.Jwt handles token generation and claim decoding for authenticated sessions.',
+          'MemoryCacheManager reduces repeated database lookups across location and branch dropdown datasets.'
         ]
       }
     ]
   },
   {
     id: 'ca-web',
-    name: 'CA-Web',
-    subtitle: 'Chartered Accountant Web Portal & Financial Practice Management',
+    name: 'CA-Web (Saiyed & Associates)',
+    subtitle: 'Chartered Accountant Advisory Website (Angular 21 SSR)',
     featured: false,
     tag: 'Financial Portal',
-    description: 'An enterprise Server-Side Rendered (SSR) web portal engineered in Angular 21 for Chartered Accountant firms, featuring dedicated modules for GST compliance, Income Tax (ITR), Audit & Assurance, Corporate Advisory, Litigation, and automated client inquiry dispatch with EmailJS.',
-    problem: 'Chartered Accountant firms manage hundreds of corporate and individual clients with strict statutory filing deadlines, fragmented client inquiries, and complex compliance services that required a modern, SEO-optimized advisory portal.',
+    description: 'A live Server-Side Rendered (SSR) web portal engineered with Angular 21, Express 5, TypeScript, and Bootstrap 5 for a Chartered Accountancy practice, showcasing statutory service divisions and EmailJS-powered client inquiry dispatch.',
+    problem: 'A Chartered Accountancy firm needed a fast, search-indexable web presence organizing specialized Tax, Audit, GST, Litigation, and Advisory practices alongside direct consultation inquiries without maintaining a custom backend mail server.',
     features: [
-      'Built with Angular 21 utilizing Server-Side Rendering (@angular/ssr) for lightning-fast loads and SEO',
-      'Comprehensive service divisions: GST Services, Income Tax Planning, Audit & Assurance, Litigation, Corporate Advisory',
-      'Interactive client inquiry and consultation booking pipeline with asynchronous EmailJS integration',
-      'SweetAlert2 interactive validation dialogs for client form submissions',
-      'Modern responsive design with Bootstrap 5, Bootstrap Icons, and smooth AOS scroll animations',
-      'Reactive state management and clean component architecture using modern Angular signals and RxJS'
+      'Angular 21 application with Server-Side Rendering (@angular/ssr + Express 5), robots.txt, and sitemap.xml for SEO',
+      'Dedicated routes across practice areas: Advisory & Consultancy, Audit & Assurance, GST Services, Income Tax, Litigation, About Us, and Contact Us',
+      'Direct client consultation form integrated with @emailjs/browser, template-driven validation, and SweetAlert2 confirmation/error modals',
+      'Responsive Bootstrap 5 and Bootstrap Icons UI enhanced with AOS scroll reveal animations and custom Web Animations API transitions'
     ],
     stack: [
       'Angular 21',
       'TypeScript',
-      'Angular SSR (@angular/ssr)',
-      'Bootstrap 5 & Icons',
-      'RxJS',
+      'Angular SSR',
+      'Express',
+      'Bootstrap 5',
+      'EmailJS',
       'SweetAlert2',
-      'AOS Animations',
-      'EmailJS (@emailjs/browser)',
-      'HTML5 / CSS3'
+      'AOS',
+      'RxJS'
     ],
     highlights: [
-      'Angular 21 Server-Side Rendering (SSR)',
-      'Automated Client Email Dispatch via EmailJS',
-      'SweetAlert2 Interactive User Feedback',
-      'Modular Financial Advisory Practice Divisions'
+      'Live Production Deployment at saiyedassociates.com',
+      'Angular 21 SSR with Express 5 Node Engine',
+      'EmailJS Consultation Pipeline + SweetAlert2 Feedback',
+      '7 Standalone Practice & Informational Routes'
     ],
-    github: SOCIAL_LINKS.github,
     liveUrl: 'https://www.saiyedassociates.com',
     imageUrl: '/projects/ca-web/hero-portal.jpg',
     galleryTitle: 'Live Angular 21 SSR Advisory Portal',
     images: [
       {
         url: '/projects/ca-web/hero-portal.jpg',
-        caption: 'Saiyed & Associates Advisory Landing Page — Server-Side Rendered (SSR) Angular 21 financial portal featuring gold-accent navigation, interactive hero carousel, and practice highlights.',
+        caption: 'Saiyed & Associates Advisory Landing Page — Server-Side Rendered (SSR) Angular 21 portal with responsive navigation and practice highlights.',
         tag: 'Portal Hero'
       },
       {
         url: '/projects/ca-web/tax-services.jpg',
-        caption: 'Income Tax & Audit Advisory Modules — Structured service showcase covering ITR Filing (AIS/26AS matching), Tax Planning, TDS Retainers (Forms 24Q/26Q/27Q), Section 44AB Tax Audits, Scrutiny Defense, and Corporate MAT/DTAA Consultancy.',
+        caption: 'Tax & Audit Advisory Modules — Service cards detailing ITR Filing (AIS/26AS matching), Tax Planning, TDS Retainers, Tax Audit Assistance (Section 44AB), Scrutiny Defense, and Corporate Tax Consultancy.',
         tag: 'Tax & Audit'
       },
       {
         url: '/projects/ca-web/gst-workflow.png',
-        caption: 'GST Compliance Process Timeline — Step-by-step GST return pipeline illustrating invoice verification, GSTR-2B ITC reconciliations, liability estimation, and GSTR-1/GSTR-3B filing.',
+        caption: 'GST Compliance Workflow — Visual breakdown of GST registration, return preparation, ITC reconciliation, and statutory filing stages.',
         tag: 'GST Workflow'
       },
       {
         url: '/projects/ca-web/office-locator.jpg',
-        caption: 'Interactive Office Locator & Client Connect — Embedded Google Maps integration pinpointing the Ahmedabad advisory office alongside one-click directions and Contact FAQ support.',
-        tag: 'Office Locator'
+        caption: 'Office Locator & Client Inquiry — Contact page pairing direct consultation dispatch (EmailJS + SweetAlert2) with office location details.',
+        tag: 'Contact & Map'
       }
     ],
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'CA-Web is an enterprise web portal engineered specifically for Chartered Accountant firms to present their professional advisory services, streamline client consultation inquiries, and automate statutory compliance communication with corporate and individual taxpayers.'
+        body: 'CA-Web is the live corporate website for Saiyed & Associates, built with Angular 21 standalone components and Angular SSR. It organizes the firm\'s statutory accounting and tax advisory practices into clear, navigable pages with direct client inquiry delivery.'
       },
       {
         title: 'Angular 21 SSR Architecture',
-        body: 'Engineered with Angular 21 and the modern @angular/ssr package backed by Express. Server-Side Rendering delivers pre-rendered HTML to client browsers, achieving sub-second initial paint times, stellar Core Web Vitals, and optimal search engine discoverability for statutory tax advisory terms.'
+        body: 'Uses @angular/ssr with an Express 5 Node server (server.ts) to pre-render routes cleanly for search engines and fast initial paint, paired with static sitemap.xml and robots.txt configuration.'
       },
       {
-        title: 'Specialized Practice Divisions',
+        title: 'Practice Routes & Client Inquiry Flow',
         bullets: [
-          'GST Service Module: GST registrations, monthly/quarterly return filings (GSTR-1, GSTR-3B), and input tax credit reconciliations.',
-          'Income Tax Planning: ITR filing for individuals and corporate entities, TDS calculations, and advance tax planning.',
-          'Audit & Assurance: Statutory company audits, internal operational audits, and compliance certifications.',
-          'Corporate Advisory & Litigation: Representation before tax authorities, appeals, and company law advisory.'
-        ]
-      },
-      {
-        title: 'Client Inquiry & Email Pipeline',
-        body: 'Client inquiry workflows are powered by direct @emailjs/browser integration, allowing clients to submit consultation requests that are routed directly to the firm\'s partners. Submissions are validated reactively and paired with SweetAlert2 interactive modals for instant visual feedback.'
-      },
-      {
-        title: 'Engineering Decisions',
-        bullets: [
-          'Component modularity cleanly decouples each service division (Advisory, Audit, GST, Income Tax, Litigation).',
-          'Angular Router with pre-loading guarantees smooth, instantaneous navigation without page reloads.',
-          'AOS (Animate on Scroll) provides elegant entrance animations for section cards and compliance roadmaps.',
-          'Mobile-first responsive styling with Bootstrap 5 ensures seamless accessibility across all smartphone and tablet devices.'
+          'Routes configured in app.routes.ts: Home, About-Us, Contact-Us, Consultancy-and-advisory, Audit-Assurance, GST-services, Income-Tax, and Litigation.',
+          'ContactUsComponents validates consultation forms with Angular FormsModule and dispatches messages via @emailjs/browser.',
+          'Provides clear success and error dialog feedback using SweetAlert2 with disabled submit state during async requests.'
         ]
       }
     ]
@@ -564,97 +529,84 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'nopcommerce-project',
     name: 'nopCommerce E-Commerce Platform',
-    subtitle: 'Enterprise Multi-Store E-Commerce & Custom Plugin Architecture',
+    subtitle: 'Enterprise Storefront & Admin Commerce Workspace',
     featured: false,
     tag: 'E-Commerce Solution',
-    description: 'A scalable, enterprise-grade e-commerce application developed on the nopCommerce .NET framework, customized with tailored payment provider plugins (Razorpay, Stripe), automated inventory synchronization, and multi-store catalog management.',
-    problem: 'Standard e-commerce templates lack enterprise customization for specialized B2B pricing tiers, regional payment providers, warehouse stock replenishment, and multi-store inventory synchronizations.',
+    description: 'An e-commerce storefront and administrative management implementation on the nopCommerce .NET platform, featuring multi-category product browsing, order fulfillment consoles, SKU inventory controls, and scheduled system task orchestration.',
+    problem: 'Managing configurable product catalogs, faceted storefront discovery, fulfillment statuses, and recurring background maintenance tasks across an online retail operation in one unified platform.',
     features: [
-      'Custom nopCommerce plugin development in .NET adhering to onion architecture',
-      'Multi-store catalog management with category-specific pricing, attributes, and tiered discounts',
-      'Payment gateway integration with custom webhooks, Razorpay, and Stripe payment processing',
-      'Automated order lifecycle management with instant customer invoice notifications',
-      'High-performance product filtering using LINQ queries and distributed caching layers',
-      'REST API endpoints for ERP systems and companion mobile shopping applications'
+      'Responsive storefront showcase displaying featured products, customer star ratings, pricing, cart, wishlist, and comparison controls',
+      'Multi-faceted catalog filtering by Categories, Manufacturers, Popular Tags, price/name sorting, and page-size controls',
+      'Admin Orders & Sales Console tracking order, payment, and shipping statuses alongside revenue summaries, Excel import/export, and PDF invoices',
+      'Granular Admin Product Catalog & Scheduled Tasks configuration covering SKU stock levels, attributes, rentals, SEO metadata, tax updates, GDPR retention, and email queues'
     ],
     stack: [
-      'nopCommerce (.NET 8.0)',
+      'nopCommerce',
       'ASP.NET Core',
       'C#',
       'Entity Framework Core',
-      'SQL Server / PostgreSQL',
-      'Custom Plugin Architecture',
-      'Razor / ViewComponents',
-      'Razorpay & Stripe',
-      'REST APIs',
+      'SQL Server',
+      'Razor Views',
       'LINQ'
     ],
     highlights: [
-      'Modular Plugin Architecture',
-      'Inversion of Control & Dependency Injection',
-      'Event-Driven Order Processing Consumers',
-      'High-Volume Product Catalog Optimization'
+      'Storefront Featured Grid & Multi-Faceted Catalog Filters',
+      'Admin Order Fulfillment with PDF & Excel Workflows',
+      'Granular SKU, Attribute, Rental & SEO Configuration',
+      'Automated Scheduled Background Task Management'
     ],
-    github: SOCIAL_LINKS.github,
     imageUrl: '/projects/nopcommerce/storefront-featured.jpg',
     galleryTitle: 'Live Storefront & Enterprise Admin Console',
     images: [
       {
         url: '/projects/nopcommerce/storefront-featured.jpg',
-        caption: 'E-Commerce Storefront Showcase — Responsive Featured Products grid displaying configurable desktops, electronics, smartphones, and virtual gift cards with star ratings and cart controls.',
+        caption: 'E-Commerce Storefront Showcase — Featured Products grid displaying configurable hardware, electronics, and virtual gift cards with star ratings and cart controls.',
         tag: 'Storefront UI'
       },
       {
         url: '/projects/nopcommerce/category-catalog.jpg',
-        caption: 'Multi-Faceted Catalog & Filtering — Category navigation featuring left-rail filters (Categories, Manufacturers, Popular Tags), sorting, display pagination, and rental/purchase actions.',
+        caption: 'Multi-Faceted Catalog & Filtering — Category browsing featuring left-rail filters (Categories, Manufacturers, Popular Tags), sorting, pagination, and add-to-cart actions.',
         tag: 'Category Filter'
       },
       {
         url: '/projects/nopcommerce/admin-orders.png',
-        caption: 'Sales & Order Fulfillment Console — Admin orders dashboard tracking payment, shipping, and order statuses alongside revenue summaries, Excel export/import, and PDF invoice printing.',
+        caption: 'Sales & Order Fulfillment Console — Admin orders dashboard tracking payment, shipping, and order statuses alongside revenue summaries, Excel export/import, and PDF invoices.',
         tag: 'Orders & PDF'
       },
       {
         url: '/projects/nopcommerce/admin-products.png',
-        caption: 'Catalog Inventory Management — Administrative product directory managing SKUs, pricing, live stock quantities, publication toggles, bulk product editing, and PDF catalog generation.',
+        caption: 'Catalog Inventory Management — Administrative product directory managing SKUs, pricing, stock quantities, publication toggles, and bulk editing.',
         tag: 'Product Grid'
       },
       {
         url: '/projects/nopcommerce/scheduled-tasks.png',
-        caption: 'System Scheduled Tasks & Integrations — Automated background task scheduler managing Avalara tax rates, GDPR retention, Brevo & PayPal Zettle plugin syncs, currency rates, and email queues.',
+        caption: 'System Scheduled Tasks — Background task scheduler managing tax rate updates, GDPR retention, currency rate syncs, and email queue dispatch.',
         tag: 'System Tasks'
       },
       {
         url: '/projects/nopcommerce/product-config.png',
-        caption: 'Modular Product Configuration Engine — Granular admin control panels covering pricing, shipping, inventory, multimedia, product attributes, downloadable goods, rentals, subscriptions, and SEO.',
+        caption: 'Modular Product Configuration — Admin configuration panels spanning pricing, shipping, inventory, product attributes, downloadable goods, rentals, subscriptions, and SEO.',
         tag: 'Product Config'
       }
     ],
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'An enterprise e-commerce platform built upon the open-source nopCommerce .NET framework, architected to handle complex commercial catalogs, custom pricing engines, regional payment gateways, and third-party enterprise integrations.'
+        body: 'An e-commerce implementation built on the nopCommerce .NET framework, configured to run both a customer-facing storefront and a back-office administration suite for catalog, order, and system management.'
       },
       {
-        title: 'Custom Plugin Engineering',
-        body: 'Developed custom plugins adhering to nopCommerce standards without modifying the core codebase. Plugins implement interfaces such as IPaymentMethod, IDiscountProvider, and INotificationConsumer, ensuring flawless future framework upgrades.'
-      },
-      {
-        title: 'Catalog & Performance Tuning',
+        title: 'Storefront & Discovery Experience',
         bullets: [
-          'Configured multi-tier product hierarchies with dynamic specifications and attributes.',
-          'Leveraged distributed memory caching to maintain sub-second product page loads.',
-          'Integrated secure payment webhooks with automated idempotent order reconciliation.',
-          'Implemented responsive storefront styling tailored for both mobile shoppers and desktop buyers.'
+          'Displays structured product grids with ratings, pricing, wishlist, compare, and cart actions.',
+          'Provides faceted category filtering by Categories, Manufacturers, and Popular Tags alongside sort order and pagination options.'
         ]
       },
       {
-        title: 'Engineering Decisions',
+        title: 'Admin Operations & Scheduled Tasks',
         bullets: [
-          'Strict adherence to onion architecture decouples domain entities from infrastructure.',
-          'Event-driven consumer pattern handles asynchronous background emails and inventory updates.',
-          'LINQ query projection prevents over-fetching on large product catalogs.',
-          'Database indexing on SKU, product tags, and category IDs ensures fast filtering.'
+          'Order console monitors payment and fulfillment lifecycles with PDF invoice download and Excel export/import tools.',
+          'Product catalog configuration manages SKU tracking, stock thresholds, pricing rules, shipping properties, and SEO settings.',
+          'Built-in scheduler automates background tax syncs, email queues, currency rate refreshes, and data retention tasks.'
         ]
       }
     ]
@@ -662,170 +614,157 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'logistic-management',
     name: 'Logistic Management',
-    subtitle: 'Fleet Operations, Freight Dispatch & Billing Automation System',
+    subtitle: 'Fleet Operations, Freight Dispatch, Lorry Reports & Billing System',
     featured: true,
     tag: 'Flagship Platform',
-    description: 'A full-stack transportation and logistics management system for fleet companies, handling end-to-end vehicle scheduling, driver allocations, freight memos, automated QuestPDF invoices, EPPlus dispatch logs, and SMTP email alerts.',
-    problem: 'Logistics companies juggle hundreds of vehicles, fluctuating driver commissions, multi-city freight trips, and billing records across fragmented spreadsheets, causing billing delays and dispatch bottlenecks.',
+    description: 'A multi-layer fleet and freight operations web application (TransportGuru) built in ASP.NET Core 8 MVC, Entity Framework Core 9, and PostgreSQL, covering bookings, freight memos, dispatch challans, labour payments, QuestPDF invoices, Excel exports, and SMTP alerts.',
+    problem: 'Fleet operators managing depots, divisions, vehicles, drivers, bookings, freight memos, labour rates, and multi-party billing (consigner, consignee, customer) needed an integrated system replacing manual dispatch sheets and billing calculations.',
     features: [
-      'Complete vehicle fleet directory and driver assignment management',
-      'Freight memo generation, trip tracking, and dispatch scheduling',
-      'Labour payment and driver trip allowance tracking with balance calculation',
-      'Automated PDF invoice generation using QuestPDF document engine',
-      'Dispatch reporting with EPPlus and ClosedXML Excel exports',
-      'Automated dispatch alerts and status notifications via Gmail SMTP integration'
+      '22+ MVC operational controllers covering Companies, Depots, Divisions, Transporters, Vehicles, Drivers, Consigners, Consignees, Customers, Bookings, and Team Members',
+      'End-to-end consignment workflows: Freight Memos, Customer Freight & Rate matrices, Dispatch Challans, Invoices, and Lorry Reports',
+      'Labour and per-labour rate management with automated Labour Payment calculations and reporting',
+      'Dynamic PDF invoice generation using QuestPDF alongside ClosedXML, EPPlus, and OpenXML Excel workbook exports across invoices, challans, memos, and lorry reports',
+      'JWT cookie-backed authentication (AuthToken), AutoMapper 14 DTO mapping, QRCoder utilities, and Gmail SMTP email notifications'
     ],
     stack: [
-      'ASP.NET Core MVC (.NET 8.0)',
-      'C#',
+      'ASP.NET Core MVC',
+      'C# (.NET 8)',
       'Entity Framework Core 9',
-      'PostgreSQL (Npgsql 9)',
-      'JWT Authentication',
+      'PostgreSQL',
+      'JWT Auth',
       'QuestPDF',
-      'EPPlus & ClosedXML',
+      'ClosedXML',
+      'EPPlus',
+      'AutoMapper',
       'QRCoder',
-      'Gmail SMTP',
-      'Bootstrap 5'
+      'SMTP Email'
     ],
     highlights: [
-      '5-Layer Clean Architecture',
-      'Repository Pattern with Dependency Injection',
-      'High-Speed QuestPDF Document Engine',
-      'Automated SMTP Email Dispatch Pipeline'
+      '6-Assembly Layered Solution (Common, Data, Domain, Postgres, Service, Web)',
+      'QuestPDF Invoices + ClosedXML & EPPlus Excel Exports',
+      '22+ Operational Controllers (Freight, Challan, Labour, Lorry)',
+      'JWT Cookie Authentication & Gmail SMTP Dispatch'
     ],
-    github: SOCIAL_LINKS.github,
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'Logistic Management (formerly Logistic Management) delivers end-to-end operational visibility for logistics and fleet transportation companies, unifying vehicle tracking, driver commissions, freight consignments, and invoice delivery into a high-performance web platform.'
+        body: 'Logistic Management (TransportGuru) is an enterprise transport and freight operations web application engineered in ASP.NET Core 8 MVC with Entity Framework Core 9 and PostgreSQL. It centralizes depot setup, fleet and driver records, consignment bookings, freight billing, labour settlements, and document export pipelines.'
       },
       {
         title: 'Multi-Layered Architecture',
-        body: 'Built on ASP.NET Core MVC with clean separation of concerns across 5 dedicated layers: Logistic Management (Web Controllers), Logistic Management.Service (business logic), Logistic Management.Data (repositories), Logistic Management.Domain (entities & DTOs), and Logistic Management.Postgres (database context & EF Core 9 migrations).'
+        body: 'Structured across 6 assemblies: TransportGuru (MVC Controllers & Views), TransportGuru.Service (22+ scoped repositories & login auth), TransportGuru.Data (repository contracts), TransportGuru.Domain (EF Core ApplicationDbContext & entities), TransportGuru.Postgres, and TransportGuru.common (EmailSender & shared constants).'
       },
       {
-        title: 'Automated Document Generation',
-        body: 'Invoices, freight delivery memos, and labour payment vouchers are generated dynamically as high-resolution PDFs using QuestPDF, alongside automated Excel dispatch logs generated via EPPlus and ClosedXML.'
-      },
-      {
-        title: 'Key Operational Modules',
+        title: 'PDF, Excel & Email Pipelines',
         bullets: [
-          'Vehicle fleet directory tracking registration, insurance, fitness, and capacity.',
-          'Driver management recording license validity, contact details, and trip allowances.',
-          'Freight dispatching tracking sender, receiver, destination, rate per ton, and total freight.',
-          'Consignment tracking with QR code labels generated dynamically with QRCoder.'
+          'InvoiceController generates formatted PDF invoices with QuestPDF (Community license) alongside Excel exports.',
+          'DispatchChallanController, FreightMemoController, InvoiceController, and LorryReportController export structured .xlsx reports via ClosedXML and EPPlus.',
+          'EmailSender dispatches HTML operational notifications to team members and system users over configured SMTP (smtp.gmail.com).'
         ]
       },
       {
-        title: 'Engineering Decisions',
+        title: 'Core Operational Modules',
         bullets: [
-          'Repository pattern abstracts PostgreSQL database operations to keep controllers lightweight.',
-          'Asynchronous database queries (async/await) handle concurrent dispatch entries under heavy traffic.',
-          'Soft delete patterns retain historical trip and invoice records for taxation audits.',
-          'Automated SMTP email service sends instant PDF invoices to clients upon dispatch completion.'
+          'Master Data: Company, Depot, Division, Transporter, Vehicle Category, Vehicle, Driver, Customer, Consigner, and Consignee management.',
+          'Dispatch & Billing: BookController, CustomerFreightController, RateController, FreightMemoController, DispatchChallanController, and InvoiceController.',
+          'Labour & Analytics: LabourController, RatePerLabourController, LabourPaymentController, LorryReportController, and DasboardController secured via cookie-stored JWT tokens.'
         ]
       }
     ]
   },
   {
     id: 'crl-erp-metacortax',
-    name: 'CRL ERP Metacortex',
-    subtitle: 'Enterprise Resource Planning & IT Operations Management System',
+    name: 'Nexo7 ERP',
+    subtitle: 'Modular Financial Analytics & Business Operations SPA (Angular 17)',
     featured: false,
     tag: 'Enterprise ERP',
-    description: 'A multi-layered enterprise ERP and administrative control panel engineered with clean domain-driven architecture in .NET 8 and Angular, managing sales leads, two-factor authentication (TOTP), client contracts, billing invoices, and employee delegation.',
-    problem: 'Growing enterprise IT organizations struggle with disparate tools for sales pipelines, project milestones, internal staff allocation, and financial tracking, needing a unified, high-security ERP system.',
+    description: 'A modular Angular 17 and TypeScript enterprise resource planning single-page application built with TailwindCSS, Chart.js, jsPDF, and Lucide icons, spanning 33 lazy-loaded feature modules for financial dashboards, GST reporting, AR aging, invoicing, inventory, and multi-company workflows.',
+    problem: 'Enterprise dealers and finance teams require a single unified browser interface combining real-time cash flow, AR aging, GST return breakdowns, inventory tracking, client-side PDF document output, and role/theme preferences without navigating disconnected spreadsheets.',
     features: [
-      'Multi-project enterprise solution (Common, Domain, Data, Postgres, Service, Web)',
-      'Two-factor authentication (TOTP OTP verification and QR code pairing via Otp.NET and QRCoder)',
-      'Sales lead management & CRM conversion pipeline with automated status stages',
-      'Client contract management & service milestone delivery tracking',
-      'Angular 17+ single-page dashboard with TailwindCSS, Lucide icons, and Chart.js analytics',
-      'Granular role-based security, NLog audit logging, and AutoMapper DTO transformations'
+      '33 lazy-loaded Angular 17 feature modules covering Dashboard, Invoices, Estimates, Credit/Debit Notes, Delivery Challans, Purchase Orders, Bills, Orders, Payments, Expenses, Products, Inventory, and Customer Portal',
+      'Interactive analytics powered by Chart.js and ng2-charts including AR Aging buckets, 30-day Cash Flow forecasts, Monthly Sales, Orders Pipeline, YoY Revenue, Profit & Loss, Balance Sheet, and MRR reports',
+      'GST & Tax Compliance views modeling GSTR-1, GSTR-2B, GSTR-3B, and GSTR-9 summaries alongside Bank Reconciliation and Revenue Recognition',
+      'Custom client-side PDF engine (PdfService + jsPDF) for invoices, quotes, orders, credit/debit notes, and financial reports, plus ThermalReceiptService for printable receipts',
+      'Multi-Company context switching (CompanyContextService), responsive layout controls, dark/light theme service, and Roles & Permissions configuration'
     ],
     stack: [
-      'ASP.NET Core (.NET 8.0)',
-      'C#',
-      'Entity Framework Core',
-      'PostgreSQL (Npgsql)',
-      'JWT Bearer Authentication',
-      'Otp.NET & QRCoder (2FA TOTP)',
-      'AutoMapper',
-      'NLog',
-      'Angular 17+ SPA',
-      'TailwindCSS'
+      'Angular 17',
+      'TypeScript',
+      'TailwindCSS',
+      'SCSS',
+      'Chart.js',
+      'ng2-charts',
+      'jsPDF',
+      '@lucide/angular',
+      'RxJS'
     ],
     highlights: [
-      'Domain-Driven Design (DDD) & Clean Architecture',
-      'Two-Factor Authentication (TOTP via Otp.NET)',
-      'Dedicated PostgreSQL Persistence Library',
-      'Angular 17+ Analytics Dashboard'
+      '33 Lazy-Loaded Angular 17 Feature Modules',
+      'Chart.js & ng2-charts Financial Visualization Suite',
+      'Client-Side jsPDF Engine & Thermal Receipt Printing',
+      'Multi-Company Context & Reactive Signals Architecture'
     ],
-    github: SOCIAL_LINKS.github,
     imageUrl: '/projects/crl-erp/erp-cashflow.png',
     galleryTitle: 'Live Enterprise ERP & Financial Suite',
     images: [
       {
         url: '/projects/crl-erp/erp-cashflow.png',
-        caption: 'AR Aging & Cash Flow Command Center — Real-time accounts receivable donut breakdown (₹26.25 L), 30-day Cash Flow forecast graph, and 5-stage Orders Pipeline tracking.',
+        caption: 'AR Aging & Cash Flow Command Center — Interactive Chart.js accounts receivable breakdown, 30-day Cash Flow forecast graph, and 5-stage Orders Pipeline.',
         tag: 'AR & Cash Flow'
       },
       {
         url: '/projects/crl-erp/erp-dashboard.png',
-        caption: 'Executive Sales & Inventory Overview — Multi-metric KPI sparklines (428 Items, 42 Active Customers, 18 Low Stock Alerts), Monthly Sales bars, and YoY Revenue Trends.',
+        caption: 'Executive Sales & Inventory Overview — Multi-metric KPI cards with sparklines, Monthly Sales bars, and Revenue trends built in Angular 17 & TailwindCSS.',
         tag: 'Sales Analytics'
       },
       {
         url: '/projects/crl-erp/tax-compliance.jpg',
-        caption: 'GST & Tax Compliance Engine — Automated return summaries (GSTR-1, GSTR-2B, GSTR-3B, GSTR-9) displaying Output Tax, Input Tax Credit (ITC), Net Tax Payable, and variance ledgers.',
+        caption: 'GST & Tax Compliance Engine — Structured GSTR-1, GSTR-2B, GSTR-3B, and GSTR-9 summary views showing Output Tax, Input Tax Credit (ITC), and Net Tax Payable.',
         tag: 'GST Compliance'
       },
       {
         url: '/projects/crl-erp/invoice-reports.jpg',
-        caption: 'Invoice Reports & Billing Directory — Filterable invoice explorer (Sales, Paid, Overdue, Credit/Debit Notes) with amount totals, client details, and document export actions.',
+        caption: 'Invoice Reports & Billing Directory — Filterable invoice, credit/debit note, and payment report views with jsPDF export and print actions.',
         tag: 'Invoice Reports'
       },
       {
         url: '/projects/crl-erp/product-inventory.png',
-        caption: 'Purchase & Product Inventory Manager — Enterprise SKU directory displaying total inventory valuation (₹4.69 Cr), category badges, low/out-of-stock status filters, and stock counts.',
+        caption: 'Purchase & Product Inventory Manager — SKU inventory listing with valuation totals, category filters, and low/out-of-stock status indicators.',
         tag: 'Inventory Hub'
       },
       {
         url: '/projects/crl-erp/profit-loss.png',
-        caption: 'Profit & Loss Executive Statement — Automated P&L breakdown tracking Revenue, COGS, Gross Margin (55.14%), Operating Profit, and scheduled PDF/Excel/CSV report exports.',
+        caption: 'Profit & Loss Executive Statement — P&L statement tracking Revenue, COGS, Gross Margin, Operating Profit, and downloadable PDF reports.',
         tag: 'Profit & Loss'
       },
       {
         url: '/projects/crl-erp/system-settings.jpg',
-        caption: 'Modular ERP Settings Architecture — Unified configuration hub spanning Company, Product, Inventory, Sales, Purchase, Finance & Tax, and multi-tier Workflow Approvals.',
+        caption: 'Modular ERP Settings Architecture — Unified configuration interface covering Company, Product, Inventory, Sales, Purchase, Finance & Tax, and Workflow preferences.',
         tag: 'ERP Settings'
       }
     ],
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'CRL ERP Metacortex is an enterprise-scale resource planning and administrative control platform designed to orchestrate client engagements, internal operations, staff allocation, and financial accounting within an IT enterprise.'
+        body: 'Nexo7 ERP (ERP-Pro) is an Angular 17 dealer and financial ERP frontend application styled with TailwindCSS and SCSS. Every operational and reporting domain is organized as an independent lazy-loaded Angular feature module under app-routing.module.ts.'
       },
       {
-        title: 'Clean Architecture Structure',
-        body: 'The solution is divided into modular assemblies: MetacortexITAdminPanel.Domain (business entities), MetacortexITAdminPanel.Data (interfaces & contracts), MetacortexITAdminPanel.Postgres (database context & EF Core migrations), MetacortexITAdminPanel.Service (business services), and the Web administration panel.'
+        title: 'Modular Frontend Architecture (33 Feature Modules)',
+        body: 'Built around core singleton services (CompanyContextService, DocumentService, ErpAccessService, LayoutService, PdfService, PdfPreviewService, ThermalReceiptService, ThemeService) using Angular Signals and RxJS to coordinate company context, dark/light themes, sidebar access, and live document previews.'
       },
       {
-        title: 'Two-Factor Security & Modules',
+        title: 'Financial Analytics & Reporting Suite',
         bullets: [
-          'Two-factor authentication using Otp.NET and QRCoder for secure TOTP authenticator app pairing.',
-          'Lead tracking pipeline from initial qualification to contract conversion.',
-          'Client portfolio management recording project requirements, scopes, and SLAs.',
-          'Invoice generation module calculating taxes, milestone billing, and payment receipts.'
+          'Visualizes AR Aging buckets, Cash Flow, Monthly Sales, Inventory trends, and YoY Revenue using Chart.js 4.5 and ng2-charts.',
+          'Dedicated reporting modules for Summary, Profit & Loss, Balance Sheet, Cash Flow, AR Aging, GST Summary, Expenses, Payments, Invoices, and MRR.',
+          'Covers full sales-to-purchase lifecycle modules: Estimates, Orders, Invoices, Credit/Debit Notes, Delivery Challans, Purchase Orders, and Bills.'
         ]
       },
       {
-        title: 'Engineering Decisions',
+        title: 'Document & Receipt Generation',
         bullets: [
-          'Separation of persistence into a dedicated Postgres assembly isolates DB technology.',
-          'Domain entities are protected with private setters and encapsulated business methods.',
-          'Service layer enforces validation and transaction boundaries before committing data.',
-          'Comprehensive NLog audit logging records user actions across all administrative endpoints.'
+          'PdfService integrates jsPDF with a modular report/invoice template builder generating downloadable PDF blobs for invoices, quotes, challans, POs, bills, and financial reports.',
+          'ThermalReceiptService builds formatted POS thermal print layouts respecting configured paper width and currency formatting.'
         ]
       }
     ]
@@ -833,86 +772,83 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'appointment-management',
     name: 'Appointment Management',
-    subtitle: 'Consultant Scheduling, Multi-Gateway Payments & Booking Portal',
+    subtitle: 'SaaS Client Booking, Vendor Subscriptions & Razorpay Invoicing Platform',
     featured: false,
     tag: 'Booking Platform',
-    description: 'A complete appointment scheduling and consultant booking web platform built with ASP.NET Core and Entity Framework Core, featuring real-time slot calendar availability, dual payment gateway processing (Razorpay & Stripe), Google SSO, and automated PDF booking confirmation receipts.',
-    problem: 'Service providers and healthcare consultants lose revenue due to manual booking clashes, unconfirmed appointments without upfront payment, and lack of automated PDF appointment slips.',
+    description: 'An ASP.NET Core 8 MVC multi-tenant booking and vendor subscription platform built with Entity Framework Core 8, PostgreSQL, Razorpay checkout verification, DinkToPdf HTML-to-PDF invoices, JWT cookie auth, BCrypt, NLog, and automated SMTP notifications.',
+    problem: 'Service businesses and consultants needed a multi-tenant web portal combining customer appointment request approvals/rescheduling, reminder emails, active subscription gating, and verified online plan checkout with downloadable PDF invoices.',
     features: [
-      'Interactive appointment calendar with dynamic slot availability calculation',
-      'Automated conflict detection preventing double-booking across all providers',
-      'Dual payment gateway integration (Razorpay & Stripe) for instant consultation fees',
-      'Google Social Login (OAuth 2.0) and email/password with BCrypt hashing',
-      'Automated PDF booking confirmation receipts generated with QuestPDF & DinkToPdf',
-      'Role-based scheduling calendar with real-time status management'
+      'Customer & Client appointment workflows (ClientController, CustomerController, DashboardController) handling booking requests, approvals, rejections, rescheduling, shown-up/follow-up tracking, and manual/scheduled reminders',
+      'Vendor subscription checkout (PaymentController & PaymentRepository) integrating Razorpay order creation and constant-time HMAC-SHA256 signature verification',
+      'HTML-to-PDF subscription invoice generation via PdfHelper (DinkToPdf / libwkhtmltox) with sequential invoice numbering (INV-yyyyMMddXXX)',
+      'HTML-templated SMTP email dispatch (MailService) for subscription activation, appointment reminders, approval/rejection updates, and reschedules',
+      'JWT cookie authentication (AuthValidator), BCrypt.Net password hashing, AutoMapper, NLog exception logging, and cascaded Country/State/City endpoints'
     ],
     stack: [
-      'ASP.NET Core (.NET 8.0)',
-      'C#',
+      'ASP.NET Core MVC',
+      'C# (.NET 8)',
       'Entity Framework Core 8',
-      'PostgreSQL (Npgsql)',
-      'JWT Authentication & BCrypt',
-      'Google OAuth 2.0 SSO',
-      'Razorpay & Stripe.net',
-      'QuestPDF & DinkToPdf',
-      'AutoMapper & NLog'
+      'PostgreSQL',
+      'Razorpay',
+      'DinkToPdf',
+      'JWT Auth',
+      'BCrypt',
+      'AutoMapper',
+      'NLog',
+      'SMTP Email'
     ],
     highlights: [
-      '3-Tier Architecture (Entity, Repository, Web)',
-      'Dual Payment Gateways (Razorpay & Stripe)',
-      'Google OAuth 2.0 Single Sign-On',
-      'Automated QuestPDF Appointment Slips'
+      '3-Project Structure (Entity, Repository, Web MVC)',
+      'Razorpay Order Creation & HMAC-SHA256 Signature Verification',
+      'DinkToPdf Invoice Generation & SMTP HTML Email Templates',
+      'JWT Cookie Auth + BCrypt Credential Security'
     ],
-    github: SOCIAL_LINKS.github,
     imageUrl: '/projects/appointment-management/booking-hero.png',
     galleryTitle: 'Live Online Booking & Vendor Portal',
     images: [
       {
         url: '/projects/appointment-management/booking-hero.png',
-        caption: 'Online Appointment Booking Hero — Service-based business booking portal showcasing live revenue trends, order analytics (890 sales, 1,234 visitors), and instant scheduling CTAs.',
+        caption: 'BookingMyAppointment Landing Page — Service business booking portal introducing real-time scheduling and vendor onboarding.',
         tag: 'Booking Hero'
       },
       {
         url: '/projects/appointment-management/solutions-menu.png',
-        caption: 'Multi-Industry Solutions Directory — Categorized solutions tailored by business size (Individuals, Small Business, Enterprise) and industry vertical (Healthcare, Education, Wellness, Retail).',
+        caption: 'Industry Solutions Navigation — Service categories tailored for individuals, growing businesses, and enterprise appointment workflows.',
         tag: 'Solutions Menu'
       },
       {
         url: '/projects/appointment-management/vendor-setup.jpg',
-        caption: 'Vendor Onboarding & Setup Pipeline — Streamlined account provisioning and service configuration flow guiding vendors from signup to live appointment calendar scheduling.',
+        caption: 'Vendor Onboarding & Pricing Flow — Client registration and Monthly/Annual subscription plan activation via Razorpay checkout.',
         tag: 'Vendor Setup'
       },
       {
         url: '/projects/appointment-management/contact-map.jpg',
-        caption: 'Client Inquiry & Office Map Connect — Interactive contact form paired with embedded Google Maps location preview and instant WhatsApp support trigger.',
+        caption: 'Contact & Inquiry Portal — Customer outreach and vendor support pages backed by SMTP mail templates.',
         tag: 'Contact & Map'
       }
     ],
     caseStudy: [
       {
         title: 'Project Overview',
-        body: 'A dedicated appointment scheduling and booking management system built to eliminate scheduling friction for clinics, consultancies, and service businesses handling high daily appointment volumes with upfront payment security.'
+        body: 'Appointment Management (BookingMyAppointment) is a multi-tenant ASP.NET Core 8 MVC web platform built on PostgreSQL that enables service providers to manage customer appointments, send automated status notifications, and activate recurring plans via Razorpay.'
       },
       {
         title: '3-Tier Solution Structure',
-        body: 'Structured into AppoitmentManagement.Entity (domain entities), AppoitmentManagement.Repository (database access and business logic wrappers), and AppoitmentManagement (presentation controllers and razor views), adhering to the repository pattern.'
+        body: 'Organized into AppoitmentManagement.Entity (ApplicationDbContext, DataModels, ViewModels), AppoitmentManagement.Repository (AccountRepository, ClientRepository, CustomerRepository, PaymentRepository, JwtTokenRepository, MailService), and AppoitmentManagement (Controllers, Razor Views, PdfHelper, AutoMapper).'
       },
       {
-        title: 'Payment Integration & Security',
+        title: 'Razorpay Billing & PDF Invoices',
         bullets: [
-          'Integrated Razorpay and Stripe.net payment gateways with automated webhook verification.',
-          'Google OAuth 2.0 Single Sign-On alongside BCrypt-hashed credentials.',
-          'Automated generation of PDF consultation passes and payment receipts via QuestPDF.',
-          'Dynamic algorithm evaluates doctor/staff working hours, breaks, and existing reservations.'
+          'AccountController checks IsPlanActive before redirecting unpaid clients to SignupPricing and PaymentController.Checkout.',
+          'PaymentRepository creates Razorpay orders in integer sub-units (paise/cents) and verifies callback signatures using constant-time HMAC-SHA256 comparison.',
+          'Confirmed payments issue sequential INV-yyyyMMddXXX records in PostgreSQL, generate PDF invoices via DinkToPdf (libwkhtmltox), and email NewSubscription.html confirmations.'
         ]
       },
       {
-        title: 'Engineering Decisions',
+        title: 'Appointment & Security Workflows',
         bullets: [
-          'Repository abstraction allows seamless database swapping between PostgreSQL and SQL Server.',
-          'Model state validation and custom data annotations prevent invalid appointment submissions.',
-          'NLog logging pipeline captures payment processing events and authorization failures.',
-          'Responsive grid layout facilitates on-the-go appointment checks on mobile devices.'
+          'CustomerController processes appointment status transitions (Approved, Rejected, Re-Schedule, ShownUp, FollowUp) and triggers ReminderMail notifications.',
+          'Authenticates users with BCrypt.Net password checks, JWT tokens stored in the AuthValidator cookie, NLog diagnostics, and global SMTP error reporting.'
         ]
       }
     ]

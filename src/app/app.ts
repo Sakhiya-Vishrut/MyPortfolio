@@ -41,6 +41,9 @@ export class App implements OnInit, OnDestroy {
 
   private touchTimeout: ReturnType<typeof setTimeout> | null = null;
 
+  /** Controls scroll-to-top button visibility */
+  showScrollTop = false;
+
   ngOnInit(): void {
     this.scrollService.init();
   }
@@ -64,6 +67,19 @@ export class App implements OnInit, OnDestroy {
           this.cursorRef.nativeElement.classList.remove('cursor--active', 'cursor--hover');
         }
       }, 1500);
+    }
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      this.showScrollTop = window.scrollY > 300;
+    }
+  }
+
+  scrollToTop(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 

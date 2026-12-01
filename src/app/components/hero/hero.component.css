@@ -14,6 +14,7 @@
     position: relative;
     width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
   }
 
   .home__data {
@@ -21,19 +22,28 @@
     text-align: center;
     margin-bottom: 0.5rem;
     z-index: 2;
+    width: 100%;
+    max-width: 100%;
   }
 
   .home__image {
     position: relative;
-    display: grid;
+    width: 100%;
+    display: flex;
     justify-content: center;
+    align-items: center;
     margin-bottom: 0.75rem;
+    overflow: visible;
   }
 
   .home__profile {
-    width: min(300px, 72vw);
+    width: min(280px, 68vw);
     max-width: 100%;
     height: auto;
+    display: block;
+    margin-inline: auto;
+    /* Prevent the image from stretching full width */
+    flex-shrink: 0;
   }
 
   .home__info {
@@ -44,6 +54,7 @@
     transform: none;
     width: 100%;
     max-width: 100%;
+    text-align: center;
   }
 
   .home__name {

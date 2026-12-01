@@ -760,6 +760,24 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
               <p>{{ p.problem }}</p>
             </div>
 
+            <!-- Key Features Summary -->
+            @if (p.features && p.features.length > 0) {
+              <section class="case-card" style="margin-bottom: 1.25rem;">
+                <div class="case-card-header">
+                  <span class="case-step-num"><i class="ri-list-check-2"></i></span>
+                  <h3 class="case-card-title">Key Features &amp; Functionality</h3>
+                </div>
+                <ul class="case-bullets">
+                  @for (feat of p.features; track feat) {
+                    <li class="case-bullet">
+                      <i class="ri-checkbox-circle-fill"></i>
+                      <span>{{ feat }}</span>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+
             <!-- Detailed Case Study Sections -->
             <div class="case-sections">
               @for (sec of p.caseStudy; track sec.title; let i = $index) {

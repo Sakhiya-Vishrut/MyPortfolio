@@ -10,6 +10,7 @@
   max-width: 780px;
   margin: 0.5rem auto 0;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .contact__form-title {
@@ -35,5 +36,7 @@
   .contact__form-card {
     padding: 1.5rem 1.2rem;
     border-radius: 1.5rem;
+    margin-inline: 0;
+    width: 100%;
   }
 }

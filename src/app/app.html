@@ -19,3 +19,13 @@
 
 <!-- Interactive Case Study Dialog -->
 <app-case-study-dialog></app-case-study-dialog>
+
+<!-- Scroll To Top Button -->
+<button
+  class="scroll-top-btn"
+  [class.visible]="showScrollTop"
+  (click)="scrollToTop()"
+  aria-label="Back to top"
+  title="Back to top">
+  <i class="ri-arrow-up-line"></i>
+</button>

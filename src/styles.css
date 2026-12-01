@@ -120,7 +120,12 @@ img {
 /*=============== REUSABLE CSS CLASSES ===============*/
 .container {
   max-width: 1120px;
-  margin-inline: 1.5rem;
+  /* On desktop: centered with auto margins */
+  margin-inline: auto;
+  /* Side gutters on all screen sizes */
+  padding-inline: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .grid {
@@ -141,6 +146,10 @@ img {
   letter-spacing: -0.01em;
   margin-bottom: 2rem;
   line-height: 1.25;
+}
+
+.section > .section__title {
+  padding-inline: 1.25rem;
 }
 
 .section__title span {
@@ -296,9 +305,7 @@ img {
 
 @media screen and (max-width: 768px) {
   .header .container {
-    margin-inline: auto !important;
-    padding-inline: 0.25rem !important;
-    width: 100% !important;
+    padding-inline: 0.5rem !important;
     max-width: 100% !important;
   }
 
@@ -377,12 +384,17 @@ img {
   width: 250px;
   height: 250px;
   bottom: 0;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   justify-self: center;
 }
 
 .home__profile {
   width: 320px;
   justify-self: center;
+  display: block;
+  margin-inline: auto;
 }
 
 .home_shadow,
@@ -522,7 +534,7 @@ img {
 .about__container {
   row-gap: 3rem;
   overflow-y: clip;
-  max-width: 900px;
+  max-width: 960px;
   margin-inline: auto;
 }
 
@@ -1067,6 +1079,7 @@ img {
 .footer {
   position: relative;
   padding-block: 2.25rem 1.75rem;
+  padding-inline: 1.25rem;
   text-align: center;
   row-gap: 0.75rem;
   overflow: hidden;
@@ -1106,10 +1119,21 @@ img {
 }
 
 /*=============== BREAKPOINTS ===============*/
-/* For small devices */
-@media screen and (max-width: 360px) {
+/* Mobile (≤576px): balanced left & right margins across all cards */
+@media screen and (max-width: 576px) {
   .container {
-    margin-inline: 1rem;
+    padding-inline: 1.25rem;
+  }
+
+  .section {
+    padding-block: 2.5rem 1.25rem;
+  }
+}
+
+/* Extra-small devices (≤359px) */
+@media screen and (max-width: 359px) {
+  .container {
+    padding-inline: 1rem;
   }
 
   .blob,
@@ -1138,19 +1162,9 @@ img {
     text-align: center;
     margin-left: 0;
   }
-
-  .work__tabs {
-    width: 340px;
-    justify-self: center;
-  }
 }
 
 @media screen and (min-width: 768px) {
-  .container {
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-  }
-
   .contact__content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
@@ -1160,11 +1174,6 @@ img {
 
 /* For large devices (laptop & desktop) */
 @media screen and (min-width: 1150px) {
-  .container {
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-  }
-
   .section {
     padding-block: 4.5rem 2.25rem;
   }

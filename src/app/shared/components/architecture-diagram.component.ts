@@ -130,17 +130,17 @@ import { CommonModule } from '@angular/common';
 })
 export class ArchitectureDiagramComponent {
   readonly layers = [
-    'User / Client Interface',
-    'ASP.NET Core MVC & REST Controllers',
-    'Service / Business Logic Layer',
-    'Repository Pattern & Unit of Work',
-    'Entity Framework Core (ORM)',
-    'PostgreSQL / SQL Server Database'
+    'User / Browser Interface (Razor Views)',
+    'ASP.NET Core 8 MVC Controllers',
+    'Service & Business Logic Layer (22+ Repositories)',
+    'Data Contracts & AutoMapper DTOs',
+    'Entity Framework Core 9 (ORM)',
+    'PostgreSQL Database (Npgsql)'
   ];
 
   readonly supportingServices = [
-    'JWT Authentication & RBAC',
-    'SMTP Email Notifications',
-    'QuestPDF Document Engine'
+    'JWT Cookie Authentication (AuthToken)',
+    'Gmail SMTP Email Notifications',
+    'QuestPDF Invoices & ClosedXML / EPPlus'
   ];
 }
