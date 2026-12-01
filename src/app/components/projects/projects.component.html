@@ -1,158 +1,197 @@
-<section class="projects section" id="projects">
-  <h2 class="section__title">
-    <span>Featured</span>
-    <br />
-    Client Projects
-  </h2>
+<section class="section" id="projects">
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          02 // FEATURED WORK
+        </span>
+        <h2 class="q-title">
+          Featured
+          <span class="q-title-muted">Client Projects</span>
+        </h2>
+      </div>
 
-  <div class="projects__container container grid">
-    @for (project of projects; track project.id; let i = $index) {
-      <article class="projects__card">
-        <div>
-          <div class="projects__number">
-            <h1>0{{ i + 1 }}</h1>
-            <h3>{{ project.tag || (project.featured ? 'Flagship' : 'Enterprise') }}</h3>
-          </div>
+      <p class="q-lead">
+        Production web platforms, desktop AI systems, and enterprise applications engineered with clean architecture, verified technology stacks, and real-world business workflows.
+      </p>
+    </div>
 
-          @if (project.imageUrl) {
-            <div class="projects__img-wrapper" (click)="openCaseStudy(project)" title="Click to view full case study & screenshots">
-              <img [src]="project.imageUrl" [alt]="project.name + ' preview'" class="projects__img" />
-              <div class="projects__img-overlay">
-                <span class="projects__img-badge">
-                  <i class="ri-eye-line"></i> View System UI
+    <!-- 7 Featured Client Projects (Preserved Verbatim) -->
+    <div class="projects__container">
+      @for (project of projects; track project.id; let i = $index) {
+        <article appReveal [revealDelay]="((i % 3) * 70) + 'ms'" class="reveal q-bezel projects__card">
+          <div class="q-bezel-inner projects__inner">
+            <div>
+              <!-- Header Index & Category -->
+              <div class="projects__number">
+                <span class="projects__idx">0{{ i + 1 }}</span>
+                <span class="projects__category">
+                  <span class="q-pill-dot q-pill-dot--emerald"></span>
+                  {{ project.tag || (project.featured ? 'Flagship' : 'Enterprise') }}
                 </span>
               </div>
-            </div>
-          } @else {
-            <div class="projects__img-wrapper projects__arch-preview" (click)="openCaseStudy(project)" title="Click to view full architecture & case study">
-              <div class="projects__arch-inner">
-                <span class="projects__arch-kicker">
-                  <i class="ri-stack-line"></i> Layered Backend System
-                </span>
-                <div class="projects__arch-pills">
-                  @for (hl of project.highlights.slice(0, 3); track hl) {
-                    <span class="projects__arch-pill">{{ hl }}</span>
+
+              <!-- Thumbnail Preview or Verified Backend Architecture Preview -->
+              @if (project.imageUrl) {
+                <div
+                  class="projects__img-wrapper"
+                  (click)="openCaseStudy(project)"
+                  title="Click to view full case study &amp; screenshots"
+                >
+                  <img [src]="project.imageUrl" [alt]="project.name + ' preview'" class="projects__img" />
+                  <div class="projects__img-overlay">
+                    <span class="projects__img-badge">
+                      <i class="ri-eye-line"></i> View System UI
+                    </span>
+                  </div>
+                </div>
+              } @else {
+                <div
+                  class="projects__img-wrapper projects__arch-preview"
+                  (click)="openCaseStudy(project)"
+                  title="Click to view full architecture &amp; case study"
+                >
+                  <div class="projects__arch-inner">
+                    <span class="projects__arch-kicker">
+                      <i class="ri-stack-line"></i> Layered Backend System
+                    </span>
+                    <div class="projects__arch-pills">
+                      @for (hl of project.highlights.slice(0, 3); track hl) {
+                        <span class="projects__arch-pill">{{ hl }}</span>
+                      }
+                    </div>
+                  </div>
+                  <div class="projects__img-overlay">
+                    <span class="projects__img-badge">
+                      <i class="ri-flow-chart"></i> View Architecture
+                    </span>
+                  </div>
+                </div>
+              }
+
+              <!-- Details -->
+              <div class="projects__data">
+                <h3 class="projects__title">{{ project.name }}</h3>
+                <p class="projects__subtitle">{{ project.subtitle }}</p>
+                <p class="projects__description">{{ project.description }}</p>
+
+                @if (project.features && project.features.length > 0) {
+                  <ul class="projects__features" aria-label="Key features">
+                    @for (feat of project.features.slice(0, 3); track feat) {
+                      <li class="projects__feature-item">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>{{ feat }}</span>
+                      </li>
+                    }
+                  </ul>
+                }
+
+                @if (project.liveUrl) {
+                  <a
+                    [href]="project.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="projects__live-link"
+                    [attr.aria-label]="'Visit live website ' + project.liveUrl"
+                  >
+                    <span class="projects__live-dot"></span>
+                    <span class="projects__live-content">
+                      <span class="projects__live-label">LIVE PRODUCTION URL</span>
+                      <strong class="projects__live-url">{{ project.liveUrl }}</strong>
+                    </span>
+                    <i class="ri-external-link-line projects__live-icon"></i>
+                  </a>
+                }
+
+                <div class="projects__stack">
+                  @for (tech of project.stack; track tech) {
+                    <span class="q-pill">{{ tech }}</span>
                   }
                 </div>
               </div>
-              <div class="projects__img-overlay">
-                <span class="projects__img-badge">
-                  <i class="ri-flow-chart"></i> View Architecture
-                </span>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="projects__actions">
+              <button
+                type="button"
+                (click)="openCaseStudy(project)"
+                class="q-btn-glass projects__btn-case"
+              >
+                <span>Case Study</span>
+                <i class="ri-arrow-right-up-line"></i>
+              </button>
+
+              <div class="projects__links">
+                @if (project.liveUrl) {
+                  <a
+                    [href]="project.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="projects__ext-link projects__ext-link--live"
+                  >
+                    Live Demo <i class="ri-global-line"></i>
+                  </a>
+                }
+                @if (project.github) {
+                  <a
+                    [href]="project.github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="projects__ext-link"
+                  >
+                    GitHub <i class="ri-github-line"></i>
+                  </a>
+                }
+                @if (!project.github && !project.liveUrl) {
+                  <span class="projects__repo-private" title="Source repository is private or client-hosted">
+                    <i class="ri-lock-line"></i> Private Repo
+                  </span>
+                }
               </div>
             </div>
-          }
-
-          <div class="projects__data">
-            <h1 class="projects__title">
-              {{ project.name }}
-            </h1>
-            <p class="projects__subtitle">{{ project.subtitle }}</p>
-            <p class="projects__description">
-              {{ project.description }}
-            </p>
-
-            @if (project.features && project.features.length > 0) {
-              <ul class="projects__features" aria-label="Key features">
-                @for (feat of project.features.slice(0, 3); track feat) {
-                  <li class="projects__feature-item">
-                    <i class="ri-checkbox-circle-line"></i>
-                    <span>{{ feat }}</span>
-                  </li>
-                }
-              </ul>
-            }
-
-            @if (project.liveUrl) {
-              <a
-                [href]="project.liveUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="projects__live-link"
-                [attr.aria-label]="'Visit live website ' + project.liveUrl"
-              >
-                <span class="projects__live-dot"></span>
-                <span class="projects__live-content">
-                  <span class="projects__live-label">Live Production URL</span>
-                  <strong class="projects__live-url">{{ project.liveUrl }}</strong>
-                </span>
-                <i class="ri-external-link-line projects__live-icon"></i>
-              </a>
-            }
-
-            <div class="projects__stack">
-              @for (tech of project.stack; track tech) {
-                <span class="services__skill">{{ tech }}</span>
-              }
-            </div>
           </div>
-        </div>
-
-        <div class="projects__actions">
-          <button
-            type="button"
-            (click)="openCaseStudy(project)"
-            class="button projects__btn-case"
-          >
-            Case Study <i class="ri-arrow-right-up-long-line"></i>
-          </button>
-
-          <div class="projects__links">
-            @if (project.liveUrl) {
-              <a
-                [href]="project.liveUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="projects__ext-link projects__ext-link--live"
-              >
-                Live Demo <i class="ri-global-line"></i>
-              </a>
-            }
-            @if (project.github) {
-              <a
-                [href]="project.github"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="projects__ext-link"
-              >
-                GitHub <i class="ri-github-line"></i>
-              </a>
-            }
-            @if (!project.github && !project.liveUrl) {
-              <span class="projects__repo-private" title="Source repository is private or client-hosted">
-                <i class="ri-lock-line"></i> Private Repo
-              </span>
-            }
-          </div>
-        </div>
-      </article>
-    }
-  </div>
-
-  <!-- Smaller projects list -->
-  <div class="container smaller__section">
-    <h3 class="smaller__heading">
-      Smaller Projects &amp; Utilities
-    </h3>
-
-    <div class="smaller__grid">
-      @for (sp of smallerProjects; track sp.name) {
-        <div class="smaller__card">
-          <h4>{{ sp.name }}</h4>
-          <p>{{ sp.text }}</p>
-        </div>
+        </article>
       }
     </div>
 
-    <div class="smaller__cta">
-      <a
-        [href]="socialLinks.github"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="color: var(--first-color); font-weight: 600; font-size: 0.9rem;"
-      >
-        See all repositories on GitHub <i class="ri-arrow-right-line"></i>
-      </a>
+    <!-- Other Projects & Utilities -->
+    <div class="smaller__section">
+      <div class="smaller__header">
+        <div>
+          <span class="q-kicker">
+            <span class="q-kicker-dot"></span>
+            02B // OTHER PROJECTS
+          </span>
+          <h3 class="smaller__heading">Smaller Projects &amp; Utilities</h3>
+        </div>
+        <a
+          [href]="socialLinks.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="q-btn-glass"
+        >
+          <span>All Repositories</span>
+          <i class="ri-github-line"></i>
+        </a>
+      </div>
+
+      <div class="smaller__grid">
+        @for (sp of smallerProjects; track sp.name; let j = $index) {
+          <div class="q-bezel smaller__bezel">
+            <div class="q-bezel-inner smaller__card">
+              <div class="smaller__top">
+                <span class="smaller__num">0{{ j + 1 }}</span>
+                <i class="ri-terminal-box-line smaller__icon"></i>
+              </div>
+              <h4>{{ sp.name }}</h4>
+              <p>{{ sp.text }}</p>
+            </div>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </section>

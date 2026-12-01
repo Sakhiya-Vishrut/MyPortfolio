@@ -1,26 +1,72 @@
-<header class="header" id="header" [class.shadow-header]="isScrolled">
-  <div class="blob-animate"></div>
-  <nav class="nav container">
-    <a href="#top" class="nav__logo">Vishrut Sakhiya</a>
+<header class="q-header-wrap" id="header" [class.is-scrolled]="isScrolled">
+  <nav class="q-nav container" aria-label="Primary navigation">
+    <!-- Brand Mark -->
+    <a href="#top" class="q-brand" (click)="closeMobileMenu()">
+      <span class="q-brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path d="M4 5L12 19L20 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="12" cy="19" r="1.8" fill="#10b981" />
+        </svg>
+      </span>
+      <span class="q-brand-text">Vishrut Sakhiya</span>
+    </a>
 
-    <div class="nav__menu">
-      <ul class="nav__list">
+    <!-- Desktop Links -->
+    <ul class="q-nav-list">
+      @for (item of navItems; track item.href) {
         <li>
-          <a href="#about" class="nav__link">About</a>
+          <a [href]="item.href" class="q-nav-link">
+            <span>{{ item.label }}</span>
+          </a>
         </li>
-        <li>
-          <a href="#projects" class="nav__link">Projects</a>
-        </li>
-        <li>
-          <a href="#experience" class="nav__link">Experience</a>
-        </li>
-        <li>
-          <a href="#skills" class="nav__link">Skills</a>
-        </li>
-        <li>
-          <a href="#contact" class="nav__link">Contact</a>
-        </li>
-      </ul>
+      }
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="q-nav-actions">
+      <a href="#contact" class="q-btn-star q-btn-star--sm q-nav-cta">
+        <span>CONTACT</span>
+        <span aria-hidden="true" class="q-chevrons">&raquo;</span>
+      </a>
+
+      <button
+        type="button"
+        class="q-menu-toggle"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="isMobileMenuOpen"
+        aria-label="Toggle navigation menu"
+      >
+        <i [class]="isMobileMenuOpen ? 'ri-close-line' : 'ri-menu-4-line'"></i>
+      </button>
     </div>
   </nav>
+
+  <!-- Mobile Drawer -->
+  @if (isMobileMenuOpen) {
+    <div class="q-mobile-drawer">
+      <div class="q-mobile-drawer-inner container">
+        <ul class="q-mobile-list">
+          @for (item of navItems; track item.href) {
+            <li>
+              <a [href]="item.href" class="q-mobile-link" (click)="closeMobileMenu()">
+                <span>{{ item.label }}</span>
+                <i class="ri-arrow-right-up-line"></i>
+              </a>
+            </li>
+          }
+        </ul>
+        <div class="q-mobile-drawer-cta">
+          <a
+            [href]="socialLinks.resume"
+            download
+            class="q-btn-solid"
+            style="width: 100%;"
+            (click)="closeMobileMenu()"
+          >
+            Download Resume <i class="ri-download-2-line"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  }
 </header>

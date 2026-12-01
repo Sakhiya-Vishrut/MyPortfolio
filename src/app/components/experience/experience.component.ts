@@ -1,11 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PortfolioService } from '../../services/portfolio.service';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RevealDirective],
   templateUrl: './experience.component.html',
   styleUrls: ['./experience.component.css']
 })
@@ -13,12 +14,5 @@ export class ExperienceComponent {
   private portfolioService = inject(PortfolioService);
 
   readonly experiences = this.portfolioService.experiences;
-  readonly educationItems = this.portfolioService.educationItems;
   readonly growthPath = this.portfolioService.growthPath;
-
-  activeTab = signal<'experience' | 'education'>('experience');
-
-  setTab(tab: 'experience' | 'education'): void {
-    this.activeTab.set(tab);
-  }
 }

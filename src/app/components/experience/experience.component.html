@@ -1,100 +1,87 @@
-<section class="work section" id="experience">
-  <h2 class="section__title">
-    <span>My Career</span>
-    <br />
-    Experience & Education
-  </h2>
+<section class="section" id="experience">
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          03 // CAREER TRACK
+        </span>
+        <h2 class="q-title">
+          Professional
+          <span class="q-title-muted">Experience</span>
+        </h2>
+      </div>
 
-  <div class="work__container container grid">
-    <div class="work__tabs">
-      <!-- Button Experience -->
-      <button
-        class="work__button"
-        [class.work-active]="activeTab() === 'experience'"
-        (click)="setTab('experience')"
-        type="button"
-      >
-        Experience <i class="ri-briefcase-3-line"></i>
-      </button>
-
-      <!-- Button Education -->
-      <button
-        class="work__button"
-        [class.work-active]="activeTab() === 'education'"
-        (click)="setTab('education')"
-        type="button"
-      >
-        Education <i class="ri-graduation-cap-line"></i>
-      </button>
+      <p class="q-lead">
+        Engineering production enterprise applications, backend REST APIs, relational data layers, and mobile interfaces across real client environments.
+      </p>
     </div>
 
-    <div class="work__area">
-      <div class="work__line"></div>
+    <!-- Tron-Circuit Timeline -->
+    <div class="q-timeline">
+      <div class="q-timeline-rail" aria-hidden="true"></div>
 
-      <!-- Content Experience -->
-      @if (activeTab() === 'experience') {
-        <div class="work__content">
-          @for (exp of experiences; track exp.role) {
-            <div class="work__card">
-              <div class="work__data">
+      @for (exp of experiences; track exp.role; let i = $index) {
+        <div appReveal [revealDelay]="(i * 80) + 'ms'" class="reveal q-timeline-item">
+          <div class="q-timeline-node" [class.is-active]="exp.current" aria-hidden="true"></div>
+
+          <article class="q-bezel q-exp-bezel">
+            <div class="q-bezel-inner q-exp-card">
+              <div class="q-exp-head">
                 <div>
-                  <h1 class="work__title">{{ exp.role }}</h1>
-                  <h3 class="work__subtitle">{{ exp.org }} · {{ exp.place }}</h3>
+                  <span class="q-exp-index">ROLE // 0{{ i + 1 }}</span>
+                  <h3 class="q-exp-role">{{ exp.role }}</h3>
+                  <p class="q-exp-org">
+                    <span>{{ exp.org }}</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{{ exp.place }}</span>
+                  </p>
                 </div>
-                <h2 class="work__year" style="color: var(--first-color-light); font-size: 1.15rem;">
+
+                <span class="q-exp-badge" [class.is-current]="exp.current">
+                  @if (exp.current) {
+                    <span class="q-kicker-dot"></span>
+                  }
                   {{ exp.badge }}
-                </h2>
+                </span>
               </div>
 
-              <ul style="display: grid; row-gap: 0.5rem; margin-top: 0.5rem;">
+              <ul class="q-exp-points">
                 @for (point of exp.points; track point) {
-                  <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; color: var(--text-color);">
-                    <i class="ri-checkbox-circle-line" style="color: var(--first-color); margin-top: 0.15rem;"></i>
+                  <li class="q-exp-point">
+                    <i class="ri-checkbox-circle-line"></i>
                     <span>{{ point }}</span>
                   </li>
                 }
               </ul>
             </div>
-          }
-        </div>
-      }
-
-      <!-- Content Education -->
-      @if (activeTab() === 'education') {
-        <div class="work__content">
-          @for (edu of educationItems; track edu.degree) {
-            <div class="work__card">
-              <div class="work__data">
-                <div>
-                  <h1 class="work__title">{{ edu.degree }}</h1>
-                  <h3 class="work__subtitle">{{ edu.school }}</h3>
-                </div>
-                <h2 class="work__year" style="color: var(--first-color-light); font-size: 1.15rem;">
-                  {{ edu.years }}
-                </h2>
-              </div>
-
-              <p class="work__description">
-                Academic foundation in Computer Science, Software Engineering, algorithms, relational database architectures, and distributed systems.
-              </p>
-            </div>
-          }
+          </article>
         </div>
       }
     </div>
 
-    <!-- Growth path -->
-    <div class="growth__section">
-      <h3 class="growth__heading">
-        Growth Path
-      </h3>
-      <div class="growth__grid">
-        @for (step of growthPath; track step; let i = $index) {
-          <div class="growth__item">
-            <span class="growth__pill">
-              <span class="growth__num">0{{ i + 1 }}</span>
-              <span>{{ step }}</span>
-            </span>
+    <!-- Growth Path Execution Pipeline -->
+    <div appReveal class="reveal q-growth-wrap">
+      <div class="q-growth-head">
+        <span class="q-growth-label">
+          <span class="q-pill-dot q-pill-dot--emerald"></span>
+          CAREER PROGRESSION // GROWTH PATH
+        </span>
+        <span class="q-growth-count">04 MILESTONES</span>
+      </div>
+
+      <div class="q-growth-grid">
+        @for (step of growthPath; track step; let idx = $index) {
+          <div class="q-growth-cell">
+            <div class="q-growth-top">
+              <span class="q-growth-num">0{{ idx + 1 }}</span>
+              <span class="q-growth-status">VERIFIED</span>
+            </div>
+            <p class="q-growth-title">{{ step }}</p>
+            <div class="q-growth-track" aria-hidden="true">
+              <span class="q-growth-fill" [style.width.%]="(idx + 1) * 25"></span>
+            </div>
           </div>
         }
       </div>

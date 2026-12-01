@@ -11,13 +11,18 @@ import { HowIBuildComponent } from './components/how-i-build/how-i-build.compone
 import { EducationComponent } from './components/education/education.component';
 import { ThingsBuiltComponent } from './components/things-built/things-built.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { FooterComponent } from './components/footer/footer.component';
 import { CaseStudyDialogComponent } from './shared/components/case-study-dialog.component';
+import { TronBackgroundComponent } from './shared/components/tron-background.component';
+import { SectionDividerComponent } from './shared/components/section-divider.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     CommonModule,
+    TronBackgroundComponent,
+    SectionDividerComponent,
     HeaderComponent,
     HeroComponent,
     AboutComponent,
@@ -28,6 +33,7 @@ import { CaseStudyDialogComponent } from './shared/components/case-study-dialog.
     EducationComponent,
     ThingsBuiltComponent,
     ContactComponent,
+    FooterComponent,
     CaseStudyDialogComponent
   ],
   templateUrl: './app.html',
@@ -39,16 +45,13 @@ export class App implements OnInit, OnDestroy {
 
   @ViewChild('cursorRef') cursorRef!: ElementRef<HTMLDivElement>;
 
-  private touchTimeout: ReturnType<typeof setTimeout> | null = null;
-
-  /** Controls scroll-to-top button visibility */
   showScrollTop = false;
 
   ngOnInit(): void {
     this.scrollService.init();
   }
 
-  private updateCursor(clientX: number, clientY: number, target?: EventTarget | null, isTouch = false): void {
+  private updateCursor(clientX: number, clientY: number, target?: EventTarget | null): void {
     if (!isPlatformBrowser(this.platformId) || !this.cursorRef?.nativeElement) return;
 
     const cursor = this.cursorRef.nativeElement;
@@ -56,56 +59,28 @@ export class App implements OnInit, OnDestroy {
     cursor.classList.add('cursor--active');
 
     if (target && target instanceof HTMLElement) {
-      const isInteractive = !!target.closest('a, button, input, textarea, select, [role="button"], .button, .projects__card, .services__card, .case-tab');
+      const isInteractive = !!target.closest('a, button, input, textarea, select, [role="button"], .q-bezel, .projects__card, .case-tab');
       cursor.classList.toggle('cursor--hover', isInteractive);
-    }
-
-    if (isTouch) {
-      if (this.touchTimeout) clearTimeout(this.touchTimeout);
-      this.touchTimeout = setTimeout(() => {
-        if (this.cursorRef?.nativeElement) {
-          this.cursorRef.nativeElement.classList.remove('cursor--active', 'cursor--hover');
-        }
-      }, 1500);
     }
   }
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
-      this.showScrollTop = window.scrollY > 300;
+      this.showScrollTop = window.scrollY > 320;
     }
   }
 
   scrollToTop(): void {
     if (isPlatformBrowser(this.platformId)) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.scrollService.scrollTo(0, 0);
     }
   }
 
   @HostListener('document:pointermove', ['$event'])
   onPointerMove(e: PointerEvent): void {
-    this.updateCursor(e.clientX, e.clientY, e.target, e.pointerType === 'touch');
-  }
-
-  @HostListener('document:pointerdown', ['$event'])
-  onPointerDown(e: PointerEvent): void {
-    this.updateCursor(e.clientX, e.clientY, e.target, e.pointerType === 'touch');
-  }
-
-  @HostListener('document:touchstart', ['$event'])
-  onTouchStart(e: TouchEvent): void {
-    if (e.touches && e.touches.length > 0) {
-      const touch = e.touches[0];
-      this.updateCursor(touch.clientX, touch.clientY, e.target, true);
-    }
-  }
-
-  @HostListener('document:touchmove', ['$event'])
-  onTouchMove(e: TouchEvent): void {
-    if (e.touches && e.touches.length > 0) {
-      const touch = e.touches[0];
-      this.updateCursor(touch.clientX, touch.clientY, e.target, true);
+    if (e.pointerType !== 'touch') {
+      this.updateCursor(e.clientX, e.clientY, e.target);
     }
   }
 
@@ -118,8 +93,5 @@ export class App implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.scrollService.destroy();
-    if (this.touchTimeout) {
-      clearTimeout(this.touchTimeout);
-    }
   }
 }

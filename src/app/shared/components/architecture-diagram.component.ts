@@ -7,9 +7,9 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   styles: [`
     .arch-diagram {
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
       display: grid;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     @media screen and (min-width: 600px) {
@@ -25,83 +25,80 @@ import { CommonModule } from '@angular/common';
     }
 
     .arch-layer {
-      background: rgba(48, 41, 35, 0.7);
-      border: 1px solid rgba(176, 141, 87, 0.3);
-      border-radius: 0.75rem;
-      padding: 0.65rem 1rem;
+      background: rgba(7, 11, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
       text-align: center;
-      font-size: 0.78rem;
-      font-family: var(--second-font);
-      font-weight: 600;
-      color: var(--title-color);
-      transition: border-color 0.3s ease, background 0.3s ease;
+      font-size: 0.76rem;
+      font-family: var(--mono-font);
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
 
     .arch-layer:hover {
-      border-color: var(--first-color);
-      background: rgba(176, 141, 87, 0.12);
+      border-color: var(--border-cyan);
+      background: rgba(6, 182, 212, 0.1);
     }
 
     .arch-layer.is-first {
       border-style: dashed;
-      color: var(--first-color-light);
-      background: rgba(32, 27, 24, 0.6);
+      color: var(--accent-cyan-bright);
     }
 
     .arch-layer.is-last {
-      background: var(--first-color);
-      color: var(--body-color);
-      font-weight: 800;
-      border-color: var(--first-color-light);
-      box-shadow: 0 4px 16px rgba(176, 141, 87, 0.35);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 700;
+      border-color: rgba(16, 185, 129, 0.55);
     }
 
     .arch-arrow {
       text-align: center;
-      color: var(--first-color-light);
-      font-size: 0.9rem;
+      color: var(--accent-cyan-bright);
+      font-size: 0.85rem;
       line-height: 1;
     }
 
     .arch-services {
-      border-top: 1px dashed rgba(176, 141, 87, 0.3);
-      padding-top: 1rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      padding-top: 0.9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
       justify-content: center;
     }
 
     @media screen and (min-width: 600px) {
       .arch-services {
         border-top: none;
-        border-left: 1px dashed rgba(176, 141, 87, 0.3);
-        padding-left: 1.25rem;
+        border-left: 1px dashed rgba(255, 255, 255, 0.14);
+        padding-left: 1.15rem;
         padding-top: 0;
       }
     }
 
     .arch-services-title {
-      font-family: var(--second-font);
-      font-size: 0.75rem;
+      font-family: var(--mono-font);
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--first-color-light);
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan-bright);
       text-align: center;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .arch-service-pill {
-      background: rgba(32, 27, 24, 0.8);
-      border: 1px solid rgba(176, 141, 87, 0.35);
-      border-radius: 0.75rem;
-      padding: 0.6rem 0.85rem;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
       text-align: center;
-      font-size: 0.75rem;
-      font-family: var(--second-font);
-      font-weight: 600;
-      color: var(--first-color-light);
+      font-size: 0.72rem;
+      font-family: var(--mono-font);
+      color: var(--text-primary);
     }
   `],
   template: `
@@ -112,7 +109,7 @@ import { CommonModule } from '@angular/common';
             {{ layer }}
           </div>
           @if (i < layers.length - 1) {
-            <div class="arch-arrow">↓</div>
+            <div class="arch-arrow">&#8595;</div>
           }
         }
       </div>

@@ -1,0 +1,228 @@
+<footer class="q-footer" id="footer" aria-label="Site footer">
+  <app-asteroid-belt-planet
+    [height]="'auto'"
+    [params]="beltParams"
+    [interactive]="true"
+    [shatter]="true"
+    [reform]="9000"
+    styleClass="q-footer-stage"
+    ariaLabel="Interactive 3D cratered planet and asteroid belt behind footer"
+  >
+    <!-- Non-blocking Tron horizon, grid, and readability scrim over WebGL canvas -->
+    <div class="q-footer-horizon" aria-hidden="true"></div>
+    <div class="q-footer-glow" aria-hidden="true"></div>
+    <div class="q-footer-grid-bg" aria-hidden="true"></div>
+    <div class="q-footer-scrim" aria-hidden="true"></div>
+
+    <div class="container q-footer-inner">
+      <!-- Top Double-Bezel Terminal Banner -->
+      <div appReveal class="reveal q-bezel q-footer-cta">
+        <div class="q-bezel-inner q-footer-cta-inner">
+          <div class="q-footer-cta-copy">
+            <span class="q-footer-kicker">
+              <span class="q-kicker-dot"></span>
+              SYSTEM TERMINUS // AVAILABLE FOR ENGINEERING WORK
+            </span>
+            <h2 class="q-footer-cta-title">
+              Let&apos;s build resilient <span>.NET &amp; Full Stack</span> software.
+            </h2>
+            <p class="q-footer-cta-sub" data-shatter>
+              Open to backend architecture roles, enterprise API engineering, and collaborative full-stack product builds.
+            </p>
+          </div>
+
+          <div class="q-footer-cta-actions">
+            <a href="#contact" class="q-btn-star">
+              <span>Start a Project</span>
+              <span aria-hidden="true">&raquo;</span>
+            </a>
+            <a [href]="socialLinks.resume" download class="q-btn-solid">
+              <span>Resume PDF</span>
+              <i class="ri-download-2-line"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 4-Column Architectural Matrix -->
+      <div appReveal revealDelay="80ms" class="reveal q-footer-columns">
+        <!-- Col 1: Brand Identity + Social Buttons -->
+        <div class="q-footer-brand">
+          <a href="#top" class="q-footer-logo">
+            <span class="q-brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
+                <path
+                  d="M5 7L14 21L23 7"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="14" cy="21" r="2.2" fill="#10b981" />
+              </svg>
+            </span>
+            <span class="q-brand-copy">
+              <strong>Sakhiya Vishrut</strong>
+              <small>FULL STACK &amp; .NET ENGINEER</small>
+            </span>
+          </a>
+
+          <p class="q-footer-bio" data-shatter>
+            Architecting clean enterprise backends, secure REST APIs, and responsive Angular &amp; desktop software powered by PostgreSQL and SQL Server.
+          </p>
+
+          <div class="q-footer-social-row" aria-label="Social media profiles">
+            <a
+              [href]="socialLinks.github"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="q-social-btn"
+              aria-label="GitHub profile"
+            >
+              <i class="ri-github-fill"></i>
+              <span>GitHub</span>
+            </a>
+            <a
+              [href]="socialLinks.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="q-social-btn"
+              aria-label="LinkedIn profile"
+            >
+              <i class="ri-linkedin-box-fill"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              [href]="'mailto:' + socialLinks.email"
+              class="q-social-btn"
+              aria-label="Send email"
+            >
+              <i class="ri-mail-send-fill"></i>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Navigation -->
+        <nav class="q-footer-nav" aria-label="Quick navigation">
+          <h3 class="q-col-title">
+            <span class="q-col-tag">01</span>
+            Quick Navigation
+          </h3>
+          <ul class="q-link-list">
+            @for (item of quickLinks; track item.label) {
+              <li>
+                <a [href]="item.href" class="q-nav-item">
+                  <i class="ri-arrow-right-s-line q-nav-arrow" aria-hidden="true"></i>
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <!-- Col 3: Portfolio Sections -->
+        <nav class="q-footer-nav" aria-label="Portfolio sections">
+          <h3 class="q-col-title">
+            <span class="q-col-tag">02</span>
+            Portfolio Index
+          </h3>
+          <ul class="q-link-list">
+            @for (item of exploreLinks; track item.href) {
+              <li>
+                <a [href]="item.href" class="q-nav-item">
+                  <i class="ri-arrow-right-s-line q-nav-arrow" aria-hidden="true"></i>
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <!-- Col 4: Professional Contact Card -->
+        <div class="q-footer-contact-panel">
+          <h3 class="q-col-title">
+            <span class="q-col-tag">03</span>
+            Direct Contact
+          </h3>
+
+          <div class="q-contact-console">
+            <div class="q-console-row">
+              <span class="q-console-label">
+                <i class="ri-mail-line"></i> EMAIL
+              </span>
+              <div class="q-console-email-wrap">
+                <a [href]="'mailto:' + socialLinks.email" class="q-console-value q-console-link">
+                  {{ socialLinks.email }}
+                </a>
+                <button
+                  type="button"
+                  class="q-copy-chip"
+                  (click)="copyEmail()"
+                  [attr.aria-label]="copied() ? 'Email copied' : 'Copy email address'"
+                  [title]="copied() ? 'Copied!' : 'Copy email'"
+                >
+                  <i [class]="copied() ? 'ri-check-line' : 'ri-file-copy-line'"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="q-console-row">
+              <span class="q-console-label">
+                <i class="ri-phone-line"></i> PHONE / WHATSAPP
+              </span>
+              <div class="q-console-links">
+                <a [href]="socialLinks.phoneTel" class="q-console-value q-console-link">
+                  {{ socialLinks.phone }}
+                </a>
+                <a
+                  href="https://wa.me/917573008353"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="q-wa-badge"
+                >
+                  <i class="ri-whatsapp-line"></i> Chat
+                </a>
+              </div>
+            </div>
+
+            <div class="q-console-row">
+              <span class="q-console-label">
+                <i class="ri-map-pin-2-line"></i> LOCATION
+              </span>
+              <span class="q-console-value">{{ socialLinks.location }}</span>
+            </div>
+
+            <div class="q-console-status">
+              <span class="q-kicker-dot"></span>
+              <span>ONLINE // OPEN TO WORK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legal & Back-To-Top Bar -->
+      <div class="q-footer-bottom">
+        <p class="q-footer-copy">
+          &copy; 2026 <strong>Sakhiya Vishrut</strong>. All Rights Reserved.
+        </p>
+
+        <div class="q-footer-bottom-right">
+          <span class="q-footer-stack-tag">ANGULAR &middot; .NET &middot; THREE.JS</span>
+
+          <button
+            type="button"
+            class="q-back-top"
+            (click)="scrollToTop()"
+            aria-label="Back to top"
+          >
+            <span>Back to Top</span>
+            <span class="q-back-top-icon" aria-hidden="true">
+              <i class="ri-arrow-up-line"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </app-asteroid-belt-planet>
+</footer>

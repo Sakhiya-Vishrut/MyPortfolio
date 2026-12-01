@@ -1,41 +1,53 @@
-<section class="about section" id="about">
-  <div class="blob-animate" style="top: 30%; left: 50%; transform: translate(-50%, -50%); width: min(340px, 75vw); height: min(340px, 75vw); opacity: 0.14; filter: blur(60px); pointer-events: none; z-index: 0;"></div>
+<section class="section" id="about">
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          01 // ABOUT ME
+        </span>
+        <h2 class="q-title">
+          About
+          <span class="q-title-muted">Vishrut Sakhiya</span>
+        </h2>
+      </div>
 
-  <div class="about__container container" style="position: relative; z-index: 1;">
-    <div class="about__data">
-      <h2 class="section__title">
-        <span>About</span>
-        <br />
-        Vishrut Sakhiya
-      </h2>
-
-      <p class="about__description">
-        I'm a <b>Full Stack Developer &amp; .NET Software Engineer</b> focused on building reliable, maintainable, and business-oriented enterprise applications with <b>C#, ASP.NET Core, Angular, REST APIs, EF Core</b>, and relational databases.
+      <p class="q-lead">
+        I'm a Full Stack Developer &amp; .NET Software Engineer focused on building reliable, maintainable, and business-oriented enterprise applications with C#, ASP.NET Core, Angular, REST APIs, EF Core, and relational databases.
       </p>
+    </div>
 
-      <p class="about__description">
-        My strongest area is backend and full-stack development. I enjoy turning business requirements into practical software, working through <b>authentication, database design, APIs, business logic</b>, and scalable application structure that can grow.
-      </p>
+    <!-- Second Bio Card + 4 Pillars Matrix -->
+    <div appReveal class="reveal q-bezel q-about-summary">
+      <div class="q-bezel-inner q-about-summary-inner">
+        <span class="q-about-summary-tag">ENGINEERING FOCUS</span>
+        <p class="q-about-summary-text">
+          My strongest area is backend and full-stack development. I enjoy turning business requirements into practical software, working through <strong>authentication, database design, APIs, business logic</strong>, and scalable application structure that can grow.
+        </p>
+      </div>
+    </div>
 
-      <!-- 4 Pillars -->
-      <div class="about__pillars">
-        @for (pillar of skillPillars; track pillar.title) {
-          <div class="about__pillar-card">
-            <h4>{{ pillar.title }}</h4>
-            <p>{{ pillar.text }}</p>
+    <div class="q-pillars-grid">
+      @for (pillar of skillPillars; track pillar.title; let i = $index) {
+        <article appReveal [revealDelay]="(i * 75) + 'ms'" class="reveal q-bezel q-pillar-bezel">
+          <div class="q-bezel-inner q-pillar-card">
+            <div class="q-pillar-top">
+              <span class="q-pillar-idx">0{{ i + 1 }}</span>
+              <span class="q-pillar-dot"></span>
+            </div>
+            <h3 class="q-pillar-title">{{ pillar.title }}</h3>
+            <p class="q-pillar-text">{{ pillar.text }}</p>
           </div>
-        }
-      </div>
+        </article>
+      }
+    </div>
 
-      <div class="about__action">
-        <a
-          [href]="socialLinks.resume"
-          download
-          class="button"
-        >
-          Download Resume <i class="ri-file-list-2-line"></i>
-        </a>
-      </div>
+    <div class="q-about-action">
+      <a [href]="socialLinks.resume" download class="q-btn-solid">
+        <span>Download Resume</span>
+        <i class="ri-file-list-2-line"></i>
+      </a>
     </div>
   </div>
 </section>

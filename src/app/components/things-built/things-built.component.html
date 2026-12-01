@@ -1,41 +1,74 @@
 <section class="section" id="built">
-  <h2 class="section__title">
-    <span>Open Source</span>
-    <br />
-    Things I've Built
-  </h2>
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          07 // OPEN SOURCE ARCHIVE
+        </span>
+        <h2 class="q-title">
+          Open Source
+          <span class="q-title-muted">Things I've Built</span>
+        </h2>
+      </div>
 
-  <div class="container built__intro">
-    <p class="built__subtitle">
-      Selected open-source repositories, projects, and utilities available on my GitHub profile.
-    </p>
-  </div>
+      <p class="q-lead">
+        Selected open-source repositories, utilities, Android builds, and frontend experiments published on my GitHub profile.
+      </p>
+    </div>
 
-  <div class="container built__grid">
-    @for (item of githubBuiltItems; track item) {
+    <!-- Qronos Agent Inbox Style Feed -->
+    <div appReveal class="reveal q-bezel q-inbox-shell">
+      <div class="q-bezel-inner q-inbox-inner">
+        <div class="q-inbox-bar">
+          <span class="q-inbox-bar-title">
+            <i class="ri-git-repository-line"></i>
+            REPOSITORIES // SAKHIYA-VISHRUT
+          </span>
+          <span class="q-inbox-count">{{ githubBuiltItems.length }} INDEXED</span>
+        </div>
+
+        <div class="q-inbox-list">
+          @for (item of githubBuiltItems; track item; let idx = $index) {
+            <a
+              [href]="socialLinks.github + '/' + item"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="q-inbox-row"
+            >
+              <div class="q-inbox-left">
+                <span class="q-inbox-avatar">
+                  <i class="ri-github-fill"></i>
+                  <span class="q-inbox-status" aria-hidden="true"></span>
+                </span>
+
+                <div class="q-inbox-meta">
+                  <span class="q-inbox-name">{{ item }}</span>
+                  <span class="q-inbox-path">github.com/Sakhiya-Vishrut/{{ item }}</span>
+                </div>
+              </div>
+
+              <div class="q-inbox-right">
+                <span class="q-inbox-tag">REPO 0{{ idx + 1 }}</span>
+                <i class="ri-arrow-right-up-line q-inbox-arrow"></i>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="built__cta">
       <a
         [href]="socialLinks.github"
         target="_blank"
         rel="noopener noreferrer"
-        class="built__card"
+        class="q-btn-star"
       >
-        <span class="built__card-left">
-          <i class="ri-github-fill built__icon"></i>
-          <span class="built__name">{{ item }}</span>
-        </span>
-        <i class="ri-arrow-right-up-long-line built__arrow"></i>
+        <span>Visit GitHub Profile</span>
+        <span aria-hidden="true">&raquo;</span>
       </a>
-    }
-  </div>
-
-  <div class="container built__cta">
-    <a
-      [href]="socialLinks.github"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="button"
-    >
-      Visit GitHub Profile <i class="ri-github-line"></i>
-    </a>
+    </div>
   </div>
 </section>

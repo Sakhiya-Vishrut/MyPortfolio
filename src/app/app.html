@@ -1,31 +1,63 @@
-<!-- Custom Glowing Cursor -->
+<!-- Tron Animated Background -->
+<app-tron-background></app-tron-background>
+
+<!-- Subtle Architectural Vertical Rails (Desktop) -->
+<div class="q-rails" aria-hidden="true">
+  <span class="q-rail q-rail--left-outer"></span>
+  <span class="q-rail q-rail--left-inner"></span>
+  <span class="q-rail q-rail--right-inner"></span>
+  <span class="q-rail q-rail--right-outer"></span>
+</div>
+
+<!-- Custom Tron Pointer Glow (Desktop fine pointer only) -->
 <div class="cursor" #cursorRef></div>
 
-<!-- Header -->
+<!-- Sticky Translucent Qronos Navbar -->
 <app-header></app-header>
 
-<!-- Main Sections -->
+<!-- Main Portfolio Sections -->
 <main class="main">
   <app-hero></app-hero>
+  <app-section-divider></app-section-divider>
+
   <app-about></app-about>
+  <app-section-divider></app-section-divider>
+
   <app-projects></app-projects>
+  <app-section-divider></app-section-divider>
+
   <app-experience></app-experience>
-  <app-skills></app-skills>
-  <app-how-i-build></app-how-i-build>
-  <app-things-built></app-things-built>
+  <app-section-divider></app-section-divider>
+
   <app-education></app-education>
+  <app-section-divider></app-section-divider>
+
+  <app-skills></app-skills>
+  <app-section-divider></app-section-divider>
+
+  <app-how-i-build></app-how-i-build>
+  <app-section-divider></app-section-divider>
+
+  <app-things-built></app-things-built>
+  <app-section-divider></app-section-divider>
+
   <app-contact></app-contact>
 </main>
+
+<app-section-divider></app-section-divider>
+<app-footer></app-footer>
 
 <!-- Interactive Case Study Dialog -->
 <app-case-study-dialog></app-case-study-dialog>
 
 <!-- Scroll To Top Button -->
 <button
+  type="button"
   class="scroll-top-btn"
   [class.visible]="showScrollTop"
   (click)="scrollToTop()"
   aria-label="Back to top"
-  title="Back to top">
+  title="Back to top"
+>
   <i class="ri-arrow-up-line"></i>
 </button>

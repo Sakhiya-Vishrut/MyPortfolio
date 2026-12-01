@@ -1,55 +1,129 @@
-<section class="home section section-top section-two" id="top">
-  <div class="home__shadow"></div>
-  <div class="home__container container grid">
-    <div class="home__data">
-      <h3 class="home__greeting">Hello, I'm</h3>
-      <h1 class="home__name">
-        Vishrut <br />
-        Sakhiya
-      </h1>
+<section class="q-hero" id="top">
+  <div class="container q-hero-container">
+    <div class="q-hero-grid">
+      <!-- Left: Identity, Headline & Actions -->
+      <div class="q-hero-copy">
+        <div class="q-hero-badge">
+          <span class="q-hero-badge-dot"></span>
+          <span>FULL STACK &amp; .NET SOFTWARE ENGINEER</span>
+        </div>
+
+        <p class="q-hero-greeting">Hello, I'm</p>
+
+        <h1 class="q-hero-name">
+          <span>Vishrut</span>
+          <span class="q-hero-name-gradient">Sakhiya</span>
+        </h1>
+
+        <p class="q-hero-role">
+          <span class="q-hero-role-prefix">Creative</span>
+          <strong class="q-hero-role-main">Full Stack Developer</strong>
+        </p>
+
+        <p class="q-hero-summary">
+          Building enterprise backend architectures, clean REST APIs, and responsive full-stack web &amp; desktop software across
+          <strong>C#, ASP.NET Core, Angular, PostgreSQL</strong>, and <strong>SQL Server</strong>.
+        </p>
+
+        <div class="q-hero-actions">
+          <a href="#projects" class="q-btn-star">
+            <span>Explore Projects</span>
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+
+          <a [href]="socialLinks.resume" download class="q-btn-solid">
+            <span>Download Resume</span>
+            <i class="ri-download-2-line"></i>
+          </a>
+        </div>
+
+        <div class="q-hero-socials">
+          <a
+            [href]="socialLinks.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="q-social-chip"
+            aria-label="LinkedIn"
+          >
+            <i class="ri-linkedin-fill"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a
+            [href]="socialLinks.github"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="q-social-chip"
+            aria-label="GitHub"
+          >
+            <i class="ri-github-line"></i>
+            <span>GitHub</span>
+          </a>
+          <a
+            [href]="'mailto:' + socialLinks.email"
+            class="q-social-chip"
+            aria-label="Email"
+          >
+            <i class="ri-mail-line"></i>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Dashboard-Framed Portrait Console -->
+      <div class="q-hero-visual">
+        <div class="q-bezel q-portrait-shell">
+          <div class="q-bezel-inner q-portrait-inner">
+            <!-- Top Terminal Status Bar -->
+            <div class="q-portrait-bar">
+              <span class="q-portrait-bar-left">
+                <span class="q-kicker-dot"></span>
+                <span>PROFILE // VISHRUT.DEV</span>
+              </span>
+              <span class="q-portrait-bar-tag">{{ projectsCount }} SYSTEMS</span>
+            </div>
+
+            <!-- Centered Portrait Stage -->
+            <div class="q-portrait-stage">
+              <div class="q-portrait-aura" aria-hidden="true"></div>
+              <img
+                src="/vishrut-hero.png"
+                alt="Vishrut Sakhiya - .NET Developer & Software Engineer"
+                class="q-portrait-img"
+              />
+            </div>
+
+            <!-- Bottom Telemetry Footer -->
+            <div class="q-portrait-telemetry">
+              <div class="q-telemetry-cell">
+                <span class="q-telemetry-label">PRIMARY STACK</span>
+                <span class="q-telemetry-val">.NET · C# · Angular</span>
+              </div>
+              <div class="q-telemetry-cell">
+                <span class="q-telemetry-label">BASE</span>
+                <span class="q-telemetry-val">Ahmedabad, IN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="home__image">
-      <div class="blob-animate"></div>
-      <img
-        src="/vishrut-hero.png"
-        alt="Vishrut Sakhiya - .NET Developer & Software Engineer"
-        class="home__profile"
-      />
-    </div>
-
-    <div class="home__info">
-      <h3 class="home__split">Creative</h3>
-      <h2 class="home__profession-1">Full Stack</h2>
-      <h2 class="home__profession-2">Developer</h2>
-    </div>
-
-    <div class="home__social">
-      <a
-        [href]="socialLinks.linkedin"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="home__social-link"
-        aria-label="LinkedIn"
-      >
-        <i class="ri-linkedin-fill"></i>
-      </a>
-      <a
-        [href]="socialLinks.github"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="home__social-link"
-        aria-label="GitHub"
-      >
-        <i class="ri-github-line"></i>
-      </a>
-      <a
-        [href]="'mailto:' + socialLinks.email"
-        class="home__social-link"
-        aria-label="Email"
-      >
-        <i class="ri-mail-line"></i>
-      </a>
+    <!-- Bottom Tech Marquee (Qronos Hero Pattern) -->
+    <div class="q-marquee-wrap" aria-label="Core technologies">
+      <div class="q-marquee-track">
+        @for (tech of marqueeItems; track $index) {
+          <span class="q-marquee-item">
+            <span class="q-pill-dot q-pill-dot--emerald"></span>
+            {{ tech }}
+          </span>
+        }
+        @for (tech of marqueeItems; track 'dup-' + $index) {
+          <span class="q-marquee-item" aria-hidden="true">
+            <span class="q-pill-dot"></span>
+            {{ tech }}
+          </span>
+        }
+      </div>
     </div>
   </div>
 </section>

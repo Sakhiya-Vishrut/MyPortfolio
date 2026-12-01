@@ -1,29 +1,43 @@
-<section class="services section" id="methodology">
-  <h2 class="section__title">
-    <span>Engineering</span>
-    <br />
-    Methodology & Delivery
-  </h2>
+<section class="section" id="methodology">
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          06 // EXECUTION WORKFLOW
+        </span>
+        <h2 class="q-title">
+          Engineering
+          <span class="q-title-muted">Methodology &amp; Delivery</span>
+        </h2>
+      </div>
 
-  <div class="container build__intro">
-    <p class="build__subtitle">
-      A structured, systematic engineering process ensuring reliable, high-performance, and maintainable software.
-    </p>
-  </div>
+      <p class="q-lead">
+        A structured, systematic engineering process ensuring reliable, high-performance, and maintainable software from discovery through production deployment.
+      </p>
+    </div>
 
-  <div class="build__container container grid">
-    @for (step of workflowSteps; track step.title; let i = $index) {
-      <article class="build__card">
-        <div class="build__header">
-          <span class="build__number">{{ padZero(i + 1) }}</span>
-          <i class="ri-checkbox-circle-fill build__check"></i>
-        </div>
+    <div class="build__container">
+      @for (step of workflowSteps; track step.title; let i = $index) {
+        <article appReveal [revealDelay]="((i % 4) * 60) + 'ms'" class="reveal q-bezel">
+          <div class="q-bezel-inner build__card">
+            <div class="build__header">
+              <span class="build__number">STEP // {{ padZero(i + 1) }}</span>
+              <i class="ri-checkbox-circle-fill build__check"></i>
+            </div>
 
-        <div class="build__body">
-          <h3 class="build__title">{{ step.title }}</h3>
-          <p class="build__desc">{{ step.text }}</p>
-        </div>
-      </article>
-    }
+            <div class="build__body">
+              <h3 class="build__title">{{ step.title }}</h3>
+              <p class="build__desc">{{ step.text }}</p>
+            </div>
+
+            <div class="build__bar" aria-hidden="true">
+              <span class="build__bar-fill"></span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
   </div>
 </section>

@@ -1,2 +1,43 @@
-<!-- Education is integrated directly into the Experience & Education tabbed section in ExperienceComponent -->
-<div id="education"></div>
+<section class="section" id="education">
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          04 // ACADEMIC FOUNDATION
+        </span>
+        <h2 class="q-title">
+          Education &amp;
+          <span class="q-title-muted">Degrees</span>
+        </h2>
+      </div>
+
+      <p class="q-lead">
+        Formal computer science and software engineering education grounding practical full-stack architecture and database systems.
+      </p>
+    </div>
+
+    <div class="q-edu-grid">
+      @for (edu of educationItems; track edu.degree; let i = $index) {
+        <article appReveal [revealDelay]="(i * 90) + 'ms'" class="reveal q-bezel">
+          <div class="q-bezel-inner q-edu-card">
+            <div class="q-edu-top">
+              <span class="q-edu-badge">
+                <i class="ri-graduation-cap-line"></i>
+                DEGREE // 0{{ i + 1 }}
+              </span>
+              <span class="q-edu-years">{{ edu.years }}</span>
+            </div>
+
+            <h3 class="q-edu-degree">{{ edu.degree }}</h3>
+            <p class="q-edu-school">{{ edu.school }}</p>
+            <p class="q-edu-note">
+              Core focus on software engineering principles, algorithms, relational database management, and modern application architecture.
+            </p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

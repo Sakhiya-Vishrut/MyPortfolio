@@ -11,6 +11,10 @@ import { PortfolioService } from '../../services/portfolio.service';
 })
 export class HeaderComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
+  private portfolioService = inject(PortfolioService);
+
+  readonly navItems = this.portfolioService.navItems.filter((item) => item.href !== '#top');
+  readonly socialLinks = this.portfolioService.socialLinks;
 
   isScrolled = false;
   isMobileMenuOpen = false;
@@ -26,9 +30,16 @@ export class HeaderComponent implements OnInit {
     this.checkScroll();
   }
 
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (isPlatformBrowser(this.platformId) && window.innerWidth >= 960 && this.isMobileMenuOpen) {
+      this.isMobileMenuOpen = false;
+    }
+  }
+
   private checkScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
-      this.isScrolled = window.scrollY >= 50;
+      this.isScrolled = window.scrollY >= 36;
     }
   }
 

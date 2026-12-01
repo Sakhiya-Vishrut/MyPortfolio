@@ -20,44 +20,22 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
     ArchitectureDiagramComponent
   ],
   styles: [`
-    :host {
-      display: contents;
-    }
-
-    dialog.case-dialog {
-      border: none;
-      background: transparent;
-      padding: 0;
-      max-width: min(880px, 92vw);
-      width: 100%;
-      max-height: 88vh;
-      margin: auto;
-      overflow: hidden;
-      border-radius: 2rem;
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95), 0 0 50px rgba(176, 141, 87, 0.2);
-      outline: none;
-    }
-
-    dialog.case-dialog::backdrop {
-      background: rgba(18, 14, 12, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
+    :host { display: contents; }
 
     .case-container {
       display: flex;
       flex-direction: column;
       max-height: 88vh;
-      background: radial-gradient(circle at 85% 10%, rgba(176, 141, 87, 0.16), transparent 50%),
-                  linear-gradient(155deg, #2b231d, #1c1714);
-      border: 1px solid rgba(176, 141, 87, 0.35);
-      border-radius: 2rem;
-      color: var(--text-color);
+      background:
+        radial-gradient(circle at 80% 0%, rgba(6, 182, 212, 0.14), transparent 50%),
+        linear-gradient(155deg, #0b111c, #03050a);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      color: var(--text-muted);
       overflow: hidden;
       position: relative;
     }
 
-    /* Sticky Header */
     .case-header {
       position: sticky;
       top: 0;
@@ -66,75 +44,70 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       justify-content: space-between;
       align-items: flex-start;
       gap: 1.25rem;
-      padding: 1.5rem 2rem 1.25rem 2rem;
-      background: rgba(36, 29, 24, 0.96);
+      padding: 1.35rem 1.75rem 1.15rem;
+      background: rgba(4, 7, 13, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(176, 141, 87, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.085);
     }
 
     .case-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.3rem 0.85rem;
-      border-radius: 2rem;
-      background: rgba(176, 141, 87, 0.12);
-      border: 1px solid var(--first-color);
-      color: var(--first-color-light);
-      font-size: 0.72rem;
-      font-family: var(--second-font);
+      padding: 0.28rem 0.78rem;
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--accent-cyan-bright);
+      font-size: 0.7rem;
+      font-family: var(--mono-font);
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .case-title {
-      font-family: var(--second-font);
-      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 2.05rem);
       font-weight: 800;
-      color: var(--title-color);
-      line-height: 1.2;
-      margin-bottom: 0.35rem;
-      letter-spacing: -0.01em;
+      color: #ffffff;
+      line-height: 1.18;
+      margin-bottom: 0.3rem;
     }
 
     .case-subtitle {
-      font-family: var(--body-font);
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--first-color-light);
+      font-size: 0.9rem;
+      color: var(--text-muted);
       line-height: 1.4;
     }
 
     .case-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-shrink: 0;
     }
 
     .case-btn-close {
-      background: rgba(32, 27, 24, 0.85);
-      border: 1px solid rgba(176, 141, 87, 0.4);
+      background: rgba(10, 16, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 50%;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
-      color: var(--title-color);
+      color: var(--text-primary);
       cursor: pointer;
-      font-size: 1.35rem;
-      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      font-size: 1.3rem;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
     }
 
     .case-btn-close:hover {
-      border-color: var(--first-color);
-      color: var(--first-color-light);
-      background: rgba(176, 141, 87, 0.25);
-      transform: scale(1.08);
-      box-shadow: 0 0 18px rgba(176, 141, 87, 0.4);
+      border-color: var(--accent-cyan-bright);
+      color: #ffffff;
+      background: rgba(6, 182, 212, 0.18);
     }
 
     .case-btn-github,
@@ -142,35 +115,31 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.55rem 1.1rem;
-      border-radius: 2rem;
-      background: rgba(32, 27, 24, 0.85);
-      border: 1px solid rgba(176, 141, 87, 0.4);
-      color: var(--title-color);
-      font-family: var(--second-font);
-      font-size: 0.78rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      background: rgba(10, 16, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+      font-family: var(--mono-font);
+      font-size: 0.74rem;
       font-weight: 600;
-      text-decoration: none;
-      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
     }
 
     .case-btn-github:hover {
-      border-color: var(--first-color);
-      color: var(--first-color-light);
-      background: rgba(176, 141, 87, 0.2);
+      border-color: var(--accent-cyan-bright);
+      color: var(--accent-cyan-bright);
+      background: rgba(6, 182, 212, 0.12);
     }
 
     .case-btn-live {
-      background: linear-gradient(135deg, rgba(176, 141, 87, 0.28), rgba(176, 141, 87, 0.14));
-      border-color: var(--first-color);
-      color: var(--first-color-light);
-      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
     }
 
     .case-btn-live:hover {
-      background: rgba(176, 141, 87, 0.35);
-      transform: translateY(-1px);
-      box-shadow: 0 0 18px rgba(176, 141, 87, 0.35);
+      background: rgba(16, 185, 129, 0.26);
     }
 
     .case-live-banner {
@@ -179,24 +148,17 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.75rem;
-      padding: 1rem 1.35rem;
-      border-radius: 1.25rem;
-      background: linear-gradient(135deg, rgba(176, 141, 87, 0.18), rgba(32, 27, 24, 0.85));
-      border: 1px solid var(--first-color);
-      text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.3s ease;
-    }
-
-    .case-live-banner:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(176, 141, 87, 0.28);
+      margin-bottom: 1.5rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
     .case-live-info {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
       min-width: 0;
     }
 
@@ -204,96 +166,64 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-family: var(--second-font);
-      font-size: 0.7rem;
+      font-family: var(--mono-font);
+      font-size: 0.68rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--first-color-light);
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
     }
 
     .case-live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
       display: inline-block;
     }
 
     .case-live-url {
-      font-family: var(--body-font);
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--title-color);
+      font-family: var(--mono-font);
+      font-size: 0.92rem;
+      color: #ffffff;
       word-break: break-word;
-      overflow-wrap: anywhere;
     }
 
     .case-live-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.5rem 1rem;
-      border-radius: 2rem;
-      background: var(--first-color);
-      color: #1c1613;
-      font-family: var(--second-font);
-      font-size: 0.76rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #020408;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Scrollable Body */
     .case-body {
       overflow-y: auto;
-      padding: 1.75rem 2rem 2.25rem 2rem;
+      padding: 1.5rem 1.75rem 2rem;
       flex: 1;
       scrollbar-width: thin;
-      scrollbar-color: #493A2D #201B18;
-    }
-
-    .case-body::-webkit-scrollbar {
-      width: 7px;
-    }
-    .case-body::-webkit-scrollbar-track {
-      background: #201B18;
-    }
-    .case-body::-webkit-scrollbar-thumb {
-      background: #493A2D;
-      border-radius: 6px;
-    }
-    .case-body::-webkit-scrollbar-thumb:hover {
-      background: #B08D57;
+      scrollbar-color: #1f2937 #03050a;
     }
 
     .case-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
     }
 
-    .case-tag {
-      background: rgba(32, 27, 24, 0.75);
-      color: var(--title-color);
-      border: 1px solid rgba(176, 141, 87, 0.32);
-      padding: 0.35rem 0.85rem;
-      border-radius: 2rem;
-      font-size: 0.75rem;
-      font-family: var(--second-font);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    /* Screenshot Gallery */
     .case-gallery {
-      margin-bottom: 2rem;
-      border-radius: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(176, 141, 87, 0.35);
-      background: rgba(22, 17, 14, 0.9);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #02050b;
     }
 
     .case-gallery-header {
@@ -301,43 +231,38 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.85rem 1.25rem;
-      border-bottom: 1px solid rgba(176, 141, 87, 0.2);
-      background: rgba(36, 29, 24, 0.75);
+      padding: 0.8rem 1.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 11, 18, 0.9);
     }
 
     .case-gallery-title {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-family: var(--second-font);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--first-color-light);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--mono-font);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-cyan-bright);
+      letter-spacing: 0.05em;
     }
 
     .case-gallery-counter {
-      font-family: var(--second-font);
-      font-size: 0.75rem;
-      color: var(--first-color);
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 1rem;
-      background: rgba(176, 141, 87, 0.15);
-      border: 1px solid rgba(176, 141, 87, 0.3);
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      color: var(--text-primary);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .case-gallery-preview {
-      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       max-height: 410px;
-      overflow: hidden;
-      background: #0d0a09;
+      background: #010306;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -347,17 +272,15 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #0f0c0a;
-      transition: opacity 0.3s ease;
     }
 
     .case-gallery-caption-bar {
-      padding: 0.9rem 1.25rem;
-      background: rgba(24, 19, 16, 0.96);
-      border-top: 1px solid rgba(176, 141, 87, 0.2);
+      padding: 0.85rem 1.15rem;
+      background: rgba(5, 8, 14, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .case-gallery-badge {
@@ -365,62 +288,53 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 1rem;
-      background: rgba(176, 141, 87, 0.2);
-      border: 1px solid var(--first-color);
-      color: var(--first-color-light);
-      font-family: var(--second-font);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-family: var(--mono-font);
+      font-size: 0.68rem;
+      font-weight: 600;
     }
 
     .case-gallery-caption {
-      font-family: var(--body-font);
       font-size: 0.84rem;
-      color: var(--text-color);
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
     .case-gallery-thumbs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
-      padding: 0.85rem 1.25rem;
-      border-top: 1px solid rgba(176, 141, 87, 0.2);
-      background: rgba(18, 14, 12, 0.98);
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.7rem;
+      padding: 0.85rem 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #020408;
     }
 
-    .case-gallery-thumbs.cols-3 {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .case-gallery-thumbs.cols-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
+    .case-gallery-thumbs.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .case-gallery-thumbs.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
     .case-gallery-thumb {
       position: relative;
-      border-radius: 0.85rem;
+      border-radius: 9px;
       overflow: hidden;
-      border: 2px solid rgba(176, 141, 87, 0.25);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       cursor: pointer;
-      background: #120e0c;
-      height: 76px;
-      padding: 0;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      background: #03060c;
+      height: 74px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
     .case-gallery-thumb:hover {
-      border-color: var(--first-color-light);
+      border-color: var(--accent-cyan-bright);
       transform: translateY(-2px);
     }
 
     .case-gallery-thumb.active {
-      border-color: var(--first-color);
-      box-shadow: 0 0 15px rgba(176, 141, 87, 0.5);
-      transform: scale(1.02);
+      border-color: var(--accent-cyan-bright);
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.45);
     }
 
     .case-gallery-thumb img {
@@ -435,16 +349,15 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 0.2rem 0.35rem;
-      background: rgba(0, 0, 0, 0.75);
+      padding: 0.18rem 0.35rem;
+      background: rgba(0, 2, 6, 0.82);
       text-align: center;
     }
 
     .case-thumb-tag {
-      font-family: var(--second-font);
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--first-color-light);
+      font-family: var(--mono-font);
+      font-size: 0.62rem;
+      color: var(--accent-cyan-bright);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -452,165 +365,125 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
     }
 
     .case-problem {
-      margin-bottom: 1.75rem;
-      padding: 1.35rem 1.6rem;
-      border-radius: 1.5rem;
-      background: rgba(176, 141, 87, 0.08);
-      border: 1px solid rgba(176, 141, 87, 0.3);
-      border-left: 4px solid var(--first-color);
-      font-family: var(--body-font);
-      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+      padding: 1.25rem 1.45rem;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-left: 3px solid var(--accent-cyan-bright);
+      font-size: 0.91rem;
       line-height: 1.65;
+      color: var(--text-primary);
     }
 
     .case-problem-header {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-      color: var(--first-color-light);
-      font-family: var(--second-font);
-      font-size: 0.85rem;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+      color: var(--accent-cyan-bright);
+      font-family: var(--mono-font);
+      font-size: 0.74rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
     }
 
     .case-sections {
       display: grid;
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
 
     .case-card {
-      background: rgba(32, 27, 24, 0.65);
-      border: 1px solid rgba(176, 141, 87, 0.22);
-      border-radius: 1.5rem;
-      padding: 1.6rem;
-      transition: border-color 0.3s ease;
+      background: rgba(7, 11, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 1.35rem;
     }
 
     .case-card:hover {
-      border-color: rgba(176, 141, 87, 0.45);
+      border-color: rgba(34, 211, 238, 0.3);
     }
 
     .case-card-header {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
     }
 
     .case-step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: rgba(176, 141, 87, 0.15);
-      border: 1px solid var(--first-color);
-      color: var(--first-color-light);
-      font-family: var(--second-font);
-      font-size: 0.75rem;
-      font-weight: 800;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--accent-cyan-bright);
+      font-family: var(--mono-font);
+      font-size: 0.72rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .case-card-title {
-      font-family: var(--second-font);
-      font-size: 1.15rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--title-color);
+      color: var(--text-primary);
       margin: 0;
-      line-height: 1.3;
     }
 
     .case-card-body {
-      font-family: var(--body-font);
-      font-size: 0.88rem;
-      color: var(--text-color);
+      font-size: 0.875rem;
+      color: var(--text-muted);
       line-height: 1.65;
     }
 
     .case-bullets {
-      margin-top: 0.85rem;
+      margin-top: 0.7rem;
       display: grid;
-      gap: 0.55rem;
-      list-style: none;
-      padding: 0;
+      gap: 0.5rem;
     }
 
     .case-bullet {
       display: flex;
       align-items: flex-start;
-      gap: 0.6rem;
-      font-family: var(--body-font);
-      font-size: 0.86rem;
-      color: var(--text-color);
+      gap: 0.55rem;
+      font-size: 0.855rem;
+      color: #cbd5e1;
       line-height: 1.55;
     }
 
     .case-bullet i {
-      color: var(--first-color);
-      font-size: 1.05rem;
+      color: var(--accent-emerald);
+      font-size: 1rem;
       margin-top: 0.1rem;
       flex-shrink: 0;
     }
 
     .case-footer {
-      margin-top: 2rem;
+      margin-top: 1.75rem;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 1.25rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(176, 141, 87, 0.2);
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.085);
     }
 
     @media screen and (max-width: 768px) {
-      .case-header {
-        padding: 1.15rem 1.15rem 0.9rem 1.15rem;
-      }
-      .case-badge {
-        font-size: 0.64rem;
-        padding: 0.25rem 0.65rem;
-        border-radius: 1rem;
-      }
-      .case-body {
-        padding: 1.15rem;
-      }
-      .case-title {
-        font-size: 1.45rem !important;
-      }
-      .case-gallery-header {
-        padding: 0.75rem 1rem;
-      }
-      .case-gallery-title {
-        font-size: 0.72rem;
-      }
-      .case-gallery-preview {
-        aspect-ratio: 16 / 9;
-        max-height: none;
-        height: auto;
-      }
+      .case-header { padding: 1rem 1.1rem 0.85rem; }
+      .case-body { padding: 1.1rem; }
       .case-gallery-thumbs,
       .case-gallery-thumbs.cols-3,
-      .case-gallery-thumbs.cols-4 {
-        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      }
-      .case-gallery-thumb {
-        height: 58px;
-      }
+      .case-gallery-thumbs.cols-4 { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+      .case-gallery-thumb { height: 56px; }
       .case-actions .case-btn-github span,
-      .case-actions .case-btn-live span {
-        display: none;
-      }
-      .case-btn-close {
-        width: 36px;
-        height: 36px;
-        font-size: 1.2rem;
-      }
+      .case-actions .case-btn-live span { display: none; }
+      .case-btn-close { width: 34px; height: 34px; font-size: 1.15rem; }
     }
   `],
   template: `
@@ -627,8 +500,8 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
           <div class="case-header">
             <div>
               <span class="case-badge">
-                <i class="ri-sparkling-fill"></i>
-                Detailed Case Study · {{ p.tag || (p.featured ? 'Flagship' : 'Enterprise') }}
+                <i class="ri-cpu-line"></i>
+                CASE STUDY · {{ p.tag || (p.featured ? 'Flagship' : 'Enterprise') }}
               </span>
               <h2 id="cs-title" class="case-title">
                 {{ p.name }}
@@ -677,7 +550,10 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
             <!-- Tech stack pills -->
             <div class="case-tags">
               @for (tech of p.stack; track tech) {
-                <span class="case-tag">{{ tech }}</span>
+                <span class="q-pill">
+                  <span class="q-pill-dot"></span>
+                  {{ tech }}
+                </span>
               }
             </div>
 
@@ -687,10 +563,10 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                 <div class="case-gallery-header">
                   <div class="case-gallery-title">
                     <i class="ri-screenshot-2-line"></i>
-                    <span>{{ p.galleryTitle || 'Live System UI Showcase' }}</span>
+                    <span>{{ p.galleryTitle || 'LIVE SYSTEM UI' }}</span>
                   </div>
                   <span class="case-gallery-counter">
-                    {{ activeImageIndex + 1 }} of {{ p.images.length }}
+                    {{ activeImageIndex + 1 }} / {{ p.images.length }}
                   </span>
                 </div>
 
@@ -741,7 +617,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                 <div class="case-live-info">
                   <span class="case-live-kicker">
                     <span class="case-live-dot"></span>
-                    Live Client Production Website
+                    LIVE CLIENT PRODUCTION WEBSITE
                   </span>
                   <strong class="case-live-url">{{ p.liveUrl }}</strong>
                 </div>
@@ -755,14 +631,14 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
             <div class="case-problem">
               <div class="case-problem-header">
                 <i class="ri-lightbulb-flash-line"></i>
-                <span>Problem Statement &amp; Solution</span>
+                <span>PROBLEM STATEMENT &amp; SOLUTION</span>
               </div>
               <p>{{ p.problem }}</p>
             </div>
 
             <!-- Key Features Summary -->
             @if (p.features && p.features.length > 0) {
-              <section class="case-card" style="margin-bottom: 1.25rem;">
+              <section class="case-card" style="margin-bottom: 1.1rem;">
                 <div class="case-card-header">
                   <span class="case-step-num"><i class="ri-list-check-2"></i></span>
                   <h3 class="case-card-title">Key Features &amp; Functionality</h3>
@@ -805,7 +681,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                   }
 
                   @if ((p.id === 'logistic-management' || p.id === 'Logistic Management') && sec.title.includes('Architecture')) {
-                    <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(176, 141, 87, 0.2);">
+                    <div style="margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
                       <app-architecture-diagram></app-architecture-diagram>
                     </div>
                   }
@@ -818,8 +694,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
               <button
                 type="button"
                 (click)="onClose()"
-                class="button"
-                style="cursor: pointer; padding: 0.75rem 1.75rem; font-size: 0.85rem;"
+                class="q-btn-glass"
               >
                 Close Case Study <i class="ri-close-circle-line"></i>
               </button>
@@ -828,8 +703,7 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                   [href]="p.liveUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="button"
-                  style="padding: 0.75rem 1.75rem; font-size: 0.85rem;"
+                  class="q-btn-solid"
                 >
                   Visit Live Website <i class="ri-external-link-line"></i>
                 </a>
@@ -839,10 +713,10 @@ import { ArchitectureDiagramComponent } from './architecture-diagram.component';
                   [href]="p.github"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="button"
-                  style="padding: 0.75rem 1.75rem; font-size: 0.85rem; background: transparent; border: 1px solid var(--first-color); color: var(--first-color-light);"
+                  class="q-btn-star"
                 >
-                  View Repository on GitHub <i class="ri-arrow-right-up-line"></i>
+                  <span>View Repository on GitHub</span>
+                  <i class="ri-arrow-right-up-line"></i>
                 </a>
               }
             </div>

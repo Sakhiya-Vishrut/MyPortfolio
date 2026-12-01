@@ -1,29 +1,48 @@
-<section class="services section" id="skills">
-  <h2 class="section__title">
-    <span>Technical</span>
-    <br />
-    Skills & Competencies
-  </h2>
+<section class="section" id="skills">
+  <div class="container">
+    <!-- Qronos 12-Col Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          05 // TECHNICAL MATRIX
+        </span>
+        <h2 class="q-title">
+          Technical
+          <span class="q-title-muted">Skills &amp; Competencies</span>
+        </h2>
+      </div>
 
-  <div class="services__container container grid">
-    @for (category of skillCategories; track category.title; let i = $index) {
-      <article class="services__card">
-        <div class="services__data">
-          <div class="services__header">
-            <span class="services__number">0{{ i + 1 }}</span>
-            <i class="ri-checkbox-circle-fill services__icon"></i>
+      <p class="q-lead">
+        Core programming languages, backend frameworks, database engines, architectural patterns, frontend tools, and mobile technologies.
+      </p>
+    </div>
+
+    <!-- Qronos Unified Bento Grid -->
+    <div class="q-skills-bento">
+      @for (category of skillCategories; track category.title; let i = $index) {
+        <article appReveal [revealDelay]="((i % 3) * 65) + 'ms'" class="reveal q-skill-cell">
+          <div class="q-skill-top">
+            <span class="q-skill-num">0{{ i + 1 }}</span>
+            <span class="q-skill-status">
+              <span class="q-pill-dot q-pill-dot--emerald"></span>
+              CORE STACK
+            </span>
           </div>
 
-          <h2 class="services__title">{{ category.title }}</h2>
-          <h3 class="services__subtitle">Core Technologies &amp; Frameworks</h3>
+          <h3 class="q-skill-title">{{ category.title }}</h3>
+          <p class="q-skill-sub">Core Technologies &amp; Frameworks</p>
 
-          <div class="services__skills">
+          <div class="q-skill-pills">
             @for (item of category.items; track item) {
-              <span class="services__skill">{{ item }}</span>
+              <span class="q-pill">
+                <span class="q-pill-dot"></span>
+                {{ item }}
+              </span>
             }
           </div>
-        </div>
-      </article>
-    }
+        </article>
+      }
+    </div>
   </div>
 </section>

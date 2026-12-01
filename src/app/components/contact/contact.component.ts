@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PortfolioService } from '../../services/portfolio.service';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface StatusMessage {
   kind: 'ok' | 'err';
@@ -11,7 +12,7 @@ interface StatusMessage {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RevealDirective],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })
@@ -19,7 +20,6 @@ export class ContactComponent {
   private portfolioService = inject(PortfolioService);
 
   readonly socialLinks = this.portfolioService.socialLinks;
-  readonly currentYear = new Date().getFullYear();
 
   copied = signal<boolean>(false);
 
@@ -32,7 +32,6 @@ export class ContactComponent {
 
   errors: Record<string, string> = {};
   statusMessage: StatusMessage | null = null;
-  isSubmitting = false;
 
   copyEmail(): void {
     if (navigator.clipboard) {

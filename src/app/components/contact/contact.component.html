@@ -1,182 +1,175 @@
-<section class="contact section" id="contact">
-  <div class="contact__container container grid">
-    <div class="contact__data">
-      <h2 class="section__title">Contact Me</h2>
-
-      <p class="contact__description">Tell me about your next project or backend engineering challenge.</p>
-
-      <button class="contact__button button" (click)="copyEmail()" type="button" id="contact-btn">
-        {{ copied() ? 'Copied to Clipboard!' : 'Copy Email' }} <i [class]="copied() ? 'ri-check-line' : 'ri-file-copy-line'"></i>
-        <span class="contact__email" id="contact-email">{{ socialLinks.email }}</span>
-      </button>
-    </div>
-
-    <div class="contact__content grid">
-      <div class="contact__info grid">
-        <div>
-          <h3 class="contact__title">Email</h3>
-          <address class="contact__address">
-            <a [href]="'mailto:' + socialLinks.email" style="color: inherit;">{{ socialLinks.email }}</a>
-          </address>
-        </div>
-
-        <div>
-          <h3 class="contact__title">Location</h3>
-          <address class="contact__address">
-            {{ socialLinks.location }}
-          </address>
-        </div>
+<section class="section" id="contact">
+  <div class="container">
+    <!-- Qronos CTA Split Header -->
+    <div appReveal class="reveal q-header">
+      <div>
+        <span class="q-kicker">
+          <span class="q-kicker-dot"></span>
+          08 // GET IN TOUCH
+        </span>
+        <h2 class="q-title">
+          Contact
+          <span class="q-title-muted">Me.</span>
+        </h2>
       </div>
 
-      <div class="contact__social">
-        <h3 class="contact__title">Professional Profiles</h3>
-
-        <div class="contact__links">
-          <a
-            [href]="socialLinks.linkedin"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact__link"
+      <div class="q-contact-head-right">
+        <p class="q-lead">
+          Tell me about your next project or backend engineering challenge.
+        </p>
+        <div class="q-contact-quick-btns">
+          <button
+            type="button"
+            id="contact-btn"
+            class="q-btn-star"
+            (click)="copyEmail()"
           >
-            LinkedIn
-            <i class="ri-arrow-right-up-long-line"></i>
-          </a>
-
-          <a
-            [href]="socialLinks.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact__link"
-          >
-            GitHub
-            <i class="ri-arrow-right-up-long-line"></i>
-          </a>
-        </div>
-      </div>
-
-      <div class="contact__write">
-        <h3 class="contact__title">Direct Reach</h3>
-
-        <div class="contact__links">
-          <a
-            [href]="'https://wa.me/917573008353'"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact__link"
-          >
-            WhatsApp
-            <i class="ri-arrow-right-up-long-line"></i>
-          </a>
-
-          <a
-            [href]="socialLinks.phoneTel"
-            class="contact__link"
-          >
-            Phone (+91 7573008353)
-            <i class="ri-arrow-right-up-long-line"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Direct Message Form -->
-    <div class="contact__form-card">
-      <h3 class="contact__form-title">
-        Send a Direct Message
-      </h3>
-      <p class="contact__form-subtitle">
-        Fill out this form and it will prepare a structured email directly to Vishrut.
-      </p>
-
-      <form (ngSubmit)="onSubmit()" noValidate style="display: grid; gap: 1.15rem;">
-        <div class="contact__form-row">
-          <div>
-            <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Your Name *</label>
-            <input
-              type="text"
-              name="name"
-              [(ngModel)]="formData.name"
-              (input)="onInputChange('name')"
-              placeholder="e.g. John Doe"
-              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
-            />
-            @if (errors['name']) {
-              <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['name'] }}</span>
-            }
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Email Address *</label>
-            <input
-              type="email"
-              name="email"
-              [(ngModel)]="formData.email"
-              (input)="onInputChange('email')"
-              placeholder="e.g. john@company.com"
-              style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
-            />
-            @if (errors['email']) {
-              <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['email'] }}</span>
-            }
-          </div>
-        </div>
-
-        <div>
-          <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Subject *</label>
-          <input
-            type="text"
-            name="subject"
-            [(ngModel)]="formData.subject"
-            (input)="onInputChange('subject')"
-            placeholder="e.g. .NET Backend Project / Job Opportunity"
-            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none;"
-          />
-          @if (errors['subject']) {
-            <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['subject'] }}</span>
-          }
-        </div>
-
-        <div>
-          <label style="display: block; font-size: 0.813rem; color: var(--title-color); margin-bottom: 0.35rem; font-family: var(--second-font);">Your Message *</label>
-          <textarea
-            rows="4"
-            name="message"
-            [(ngModel)]="formData.message"
-            (input)="onInputChange('message')"
-            placeholder="Describe your project, timeline, or requirements..."
-            style="width: 100%; padding: 0.85rem 1.25rem; background-color: var(--body-color); border: 1px solid var(--border-color); border-radius: 1rem; color: var(--title-color); font-family: var(--body-font); font-size: 0.9rem; outline: none; resize: vertical;"
-          ></textarea>
-          @if (errors['message']) {
-            <span style="color: #ff6b6b; font-size: 0.75rem; margin-top: 0.25rem; display: block;">{{ errors['message'] }}</span>
-          }
-        </div>
-
-        @if (statusMessage) {
-          <div style="padding: 0.85rem 1.25rem; border-radius: 1rem; background-color: rgba(176, 141, 87, 0.15); border: 1px solid var(--first-color); color: var(--first-color-light); font-size: 0.85rem;">
-            {{ statusMessage.text }}
-          </div>
-        }
-
-        <div style="margin-top: 0.5rem;">
-          <button type="submit" class="button" style="cursor: pointer;">
-            Send Message <i class="ri-send-plane-fill"></i>
+            <span>{{ copied() ? 'Copied to Clipboard!' : 'Copy Email' }}</span>
+            <i [class]="copied() ? 'ri-check-line' : 'ri-file-copy-line'"></i>
           </button>
+
+          <a [href]="'mailto:' + socialLinks.email" class="q-btn-solid">
+            <span>Direct Mail</span>
+            <i class="ri-mail-send-line"></i>
+          </a>
         </div>
-      </form>
+      </div>
+    </div>
+
+    <!-- Dashboard Info Matrix -->
+    <div appReveal class="reveal q-contact-matrix">
+      <div class="q-contact-cell">
+        <span class="q-cell-label">EMAIL &amp; LOCATION</span>
+        <address class="q-cell-val">
+          <a [href]="'mailto:' + socialLinks.email" class="q-cell-link">{{ socialLinks.email }}</a>
+          <span class="q-cell-sub">{{ socialLinks.location }}</span>
+        </address>
+      </div>
+
+      <div class="q-contact-cell">
+        <span class="q-cell-label">PROFESSIONAL PROFILES</span>
+        <div class="q-cell-links">
+          <a [href]="socialLinks.linkedin" target="_blank" rel="noopener noreferrer" class="q-cell-link">
+            <span>LinkedIn</span>
+            <i class="ri-arrow-right-up-line"></i>
+          </a>
+          <a [href]="socialLinks.github" target="_blank" rel="noopener noreferrer" class="q-cell-link">
+            <span>GitHub</span>
+            <i class="ri-arrow-right-up-line"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="q-contact-cell">
+        <span class="q-cell-label">DIRECT REACH</span>
+        <div class="q-cell-links">
+          <a href="https://wa.me/917573008353" target="_blank" rel="noopener noreferrer" class="q-cell-link">
+            <span>WhatsApp</span>
+            <i class="ri-arrow-right-up-line"></i>
+          </a>
+          <a [href]="socialLinks.phoneTel" class="q-cell-link">
+            <span>Phone ({{ socialLinks.phone }})</span>
+            <i class="ri-arrow-right-up-line"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Double-Bezel Direct Message Form -->
+    <div appReveal class="reveal q-bezel q-form-shell">
+      <div class="q-bezel-inner q-form-card">
+        <div class="q-form-head">
+          <div>
+            <span class="q-form-kicker">DISPATCH CONSOLE // MAILTO</span>
+            <h3 class="q-form-title">Send a Direct Message</h3>
+            <p class="q-form-subtitle">
+              Fill out this form and it will prepare a structured email directly to Vishrut.
+            </p>
+          </div>
+          <span class="q-form-status">
+            <span class="q-kicker-dot"></span>
+            READY
+          </span>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" novalidate class="q-form-grid">
+          <div class="q-form-row">
+            <div class="q-field">
+              <label for="c-name">Your Name *</label>
+              <input
+                id="c-name"
+                type="text"
+                name="name"
+                [(ngModel)]="formData.name"
+                (input)="onInputChange('name')"
+                placeholder="e.g. John Doe"
+              />
+              @if (errors['name']) {
+                <span class="q-error">{{ errors['name'] }}</span>
+              }
+            </div>
+
+            <div class="q-field">
+              <label for="c-email">Email Address *</label>
+              <input
+                id="c-email"
+                type="email"
+                name="email"
+                [(ngModel)]="formData.email"
+                (input)="onInputChange('email')"
+                placeholder="e.g. john@company.com"
+              />
+              @if (errors['email']) {
+                <span class="q-error">{{ errors['email'] }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="q-field">
+            <label for="c-subject">Subject *</label>
+            <input
+              id="c-subject"
+              type="text"
+              name="subject"
+              [(ngModel)]="formData.subject"
+              (input)="onInputChange('subject')"
+              placeholder="e.g. .NET Backend Project / Job Opportunity"
+            />
+            @if (errors['subject']) {
+              <span class="q-error">{{ errors['subject'] }}</span>
+            }
+          </div>
+
+          <div class="q-field">
+            <label for="c-message">Your Message *</label>
+            <textarea
+              id="c-message"
+              rows="4"
+              name="message"
+              [(ngModel)]="formData.message"
+              (input)="onInputChange('message')"
+              placeholder="Describe your project, timeline, or requirements..."
+            ></textarea>
+            @if (errors['message']) {
+              <span class="q-error">{{ errors['message'] }}</span>
+            }
+          </div>
+
+          @if (statusMessage) {
+            <div class="q-status-banner">
+              <i class="ri-checkbox-circle-fill"></i>
+              <span>{{ statusMessage.text }}</span>
+            </div>
+          }
+
+          <div>
+            <button type="submit" class="q-btn-star">
+              <span>Send Message</span>
+              <i class="ri-send-plane-fill"></i>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
-
-<!-- FOOTER -->
-<footer class="footer grid">
-  <div class="blob-animate"></div>
-
-  <div class="footer__copy">
-    All Rights Reserved By <span>Vishrut Sakhiya</span>
-  </div>
-
-  <div class="footer__year">
-    &#169;
-    <span id="footer-year">{{ currentYear }}</span>
-  </div>
-</footer>
