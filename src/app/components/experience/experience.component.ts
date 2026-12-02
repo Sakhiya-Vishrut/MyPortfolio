@@ -15,4 +15,5 @@ export class ExperienceComponent {
 
   readonly experiences = this.portfolioService.experiences;
   readonly growthPath = this.portfolioService.growthPath;
+  readonly growthWeights = [95, 94, 91, 95];
 }

@@ -198,7 +198,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     role: 'Junior Software Engineer',
     org: 'Hats Off Solutions',
-    place: 'Gandhinagar / Ahmedabad, Gujarat, India',
+    place: 'Gandhinagar',
     badge: 'Current role',
     current: true,
     points: [
@@ -210,7 +210,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     role: 'Trainee Software Engineer',
     org: 'Unique IT Solution',
-    place: 'Ahmedabad, Gujarat, India',
+    place: 'Ahmedabad',
     badge: 'Earlier role',
     current: false,
     points: [
@@ -222,7 +222,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     role: 'Android Developer',
     org: 'Mobile Application Engineering',
-    place: 'Ahmedabad / Rajkot, Gujarat, India',
+    place: 'Rajkot',
     badge: 'Mobile role',
     current: false,
     points: [
@@ -236,14 +236,14 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
-    degree: 'Master of Computer Applications (MCA)',
-    school: 'Parul University, Vadodara',
-    years: '2025 – 2027'
-  },
-  {
     degree: 'Bachelor of Science in Information Technology',
     school: 'Saurashtra University, Rajkot',
     years: '2022 – 2025'
+  },
+    {
+    degree: 'Master of Computer Applications (MCA)',
+    school: 'Parul University, Vadodara',
+    years: '2025 – 2027'
   }
 ];
 
@@ -263,7 +263,6 @@ export const SMALLER_PROJECTS: SmallerProject[] = [
   { name: 'E-Commerce Application (Android)', text: 'Native Android shopping application engineered in Java & Android SDK with interactive product catalogs and shopping cart workflows.' },
   { name: 'OTT Player (Android)', text: 'Native Android media streaming application featuring custom video player controls, channel playlists, and responsive Material UI.' },
   { name: 'Darshan University Clone', text: 'Responsive frontend clone of an academic institution portal with modern styling and navigation.' },
-  { name: 'Snake & Tic-Tac-Toe Games', text: 'Interactive web games built with JavaScript, canvas rendering, and dynamic turn/score tracking algorithms.' }
 ];
 
 export const GITHUB_BUILT_ITEMS: string[] = [
@@ -281,7 +280,7 @@ export const SOCIAL_LINKS = {
   email: 'sakhiyavishrut.me@gmail.com',
   phone: '+91 7573008353',
   phoneTel: 'tel:+917573008353',
-  location: 'Ahmedabad, Gujarat, India',
+  location: 'Ahmedabad',
   resume: '/resume/Vishrut-Sakhiya-Resume.pdf'
 };
 
@@ -363,165 +362,6 @@ export const PROJECTS: ProjectItem[] = [
           'Controls Windows master volume and mute via user32.dll keybd_event P/Invoke, lock screen, and screenshot capture.',
           'Requires explicit voice confirmation ("yes" / "confirm") before executing system shutdown or restart commands.',
           'Tracks live CPU/RAM metrics, indexes user directories asynchronously, persists facts in LocalApplicationData JSON, and logs to rolling Serilog files.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'iscon-gathiya',
-    name: 'ISconGathiya',
-    subtitle: 'Multi-Branch Workforce, Branch & Shift Attendance Management System',
-    featured: true,
-    tag: 'Enterprise System',
-    description: 'An ASP.NET Core 8 MVC web application built with C#, Entity Framework Core, Dapper, and PostgreSQL to manage distributed restaurant branches, employee directories, and Day/Night shift attendance tracking across locations.',
-    problem: 'Coordinating staff records, Day/Night shift attendance, absentee tracking, and temporary branch transfers across multiple retail branches required a centralized database-backed web portal with role-based access control.',
-    features: [
-      'Multi-branch location management (BranchController) with encoded branch IDs, create/edit forms, and AJAX grid filtering across cities and states',
-      'Shift-segmented attendance tracking (AttendanceController) supporting Day/Night shift selection, live Present and Absent views, employee sign-out, absence reason updates, and inter-branch staff transfers (ChangeBranch)',
-      'Centralized Employee Directory (EmployeeController) with multi-criteria location, shift, and branch filters plus tabbed employee detail views (Overview, Contact, Employment, Documents)',
-      '6-project clean layered architecture (Common, Data, Domain, Postgres, Service, Web MVC) combining Entity Framework Core 8 with Dapper stored-data access',
-      'JWT cookie authentication, custom AuthManager authorization, IMemoryCache caching, and NLog diagnostics'
-    ],
-    stack: [
-      'ASP.NET Core MVC',
-      'C# (.NET 8)',
-      'Entity Framework Core',
-      'Dapper',
-      'PostgreSQL',
-      'JWT Auth',
-      'NLog',
-      'Bootstrap'
-    ],
-    highlights: [
-      '6-Layer Solution (Common, Data, Domain, Postgres, Service, Web)',
-      'Dual ORM Strategy: EF Core 8 (Npgsql) + DapperService',
-      'Day/Night Shift Attendance & Inter-Branch Transfers',
-      'JWT Cookie Authentication & Custom AuthManager'
-    ],
-    github: 'https://github.com/Sakhiya-Vishrut/IsconGathiya',
-    imageUrl: '/projects/iscon-gathiya/employee-details.jpg',
-    galleryTitle: 'Live Enterprise Portal & Operations UI',
-    images: [
-      {
-        url: '/projects/iscon-gathiya/employee-details.jpg',
-        caption: 'Employee Profile Details Modal — Staff record viewer featuring Overview, Contact, Employment, and Documents tabs with branch assignment and active status.',
-        tag: 'Employee Profile'
-      },
-      {
-        url: '/projects/iscon-gathiya/attendance-list.jpg',
-        caption: 'Branch Attendance Tracker — Live Present list segmented by branch and Day/Night shift toggles with instant search filtering and employee sign-out actions.',
-        tag: 'Attendance Tracker'
-      },
-      {
-        url: '/projects/iscon-gathiya/employee-directory.jpg',
-        caption: 'Centralized Employee Directory — Multi-criteria filtering across State, City, Shift, Branch, Name, and Staff ID with Day/Night shift rows and CRUD actions.',
-        tag: 'Employee Directory'
-      },
-      {
-        url: '/projects/iscon-gathiya/branch-management.jpg',
-        caption: 'Multi-Branch Operations Ledger — Store directory managing physical branch records across Gujarat locations including Changodar, Chotila, Makarba, Vadodara, and Gandhinagar.',
-        tag: 'Branch Directory'
-      }
-    ],
-    caseStudy: [
-      {
-        title: 'Project Overview',
-        body: 'ISconGathiya is an internal operations and workforce management web platform built with ASP.NET Core 8 MVC and PostgreSQL. It centralizes branch records, staff onboarding profiles, and daily Day/Night shift attendance workflows in a single administrative interface.'
-      },
-      {
-        title: 'Multi-Project Architecture',
-        body: 'The codebase follows a decoupled 6-project layout: IsconGathiya (MVC Controllers, Razor Views, Mappers, ViewModels), IsconGathiya.Service (Branch, Employee, Attendance, Location & Account repositories plus MemoryCacheManager), IsconGathiya.Data (DapperService), IsconGathiya.Domain (EF Core ApplicationDbContext & DataModels), IsconGathiya.Postgres, and IsconGathiya.Common (Auth, Crypto, Email, Logging helpers).'
-      },
-      {
-        title: 'Core Functional Modules',
-        bullets: [
-          'AttendanceController: Shift-based employee lookup (GetEmployeesByShift), attendance submission, Present/Absent dashboards, sign-out recording, reason updates, and inter-branch transfers.',
-          'BranchController: Branch directory listing and encoded-ID add/edit forms with SweetAlert TempData feedback notifications.',
-          'EmployeeController: Filterable staff directory with cascaded Country/State/City lookups (LocationRepository) and detail modal partials.',
-          'Global exception handling middleware in Program.cs dispatching structured diagnostic error reports in non-development environments.'
-        ]
-      },
-      {
-        title: 'Data & Security Layer',
-        bullets: [
-          'Uses Npgsql Entity Framework Core 8 alongside Dapper for high-efficiency filtered grid queries.',
-          'System.IdentityModel.Tokens.Jwt handles token generation and claim decoding for authenticated sessions.',
-          'MemoryCacheManager reduces repeated database lookups across location and branch dropdown datasets.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'ca-web',
-    name: 'CA-Web (Saiyed & Associates)',
-    subtitle: 'Chartered Accountant Advisory Website (Angular 21 SSR)',
-    featured: false,
-    tag: 'Financial Portal',
-    description: 'A live Server-Side Rendered (SSR) web portal engineered with Angular 21, Express 5, TypeScript, and Bootstrap 5 for a Chartered Accountancy practice, showcasing statutory service divisions and EmailJS-powered client inquiry dispatch.',
-    problem: 'A Chartered Accountancy firm needed a fast, search-indexable web presence organizing specialized Tax, Audit, GST, Litigation, and Advisory practices alongside direct consultation inquiries without maintaining a custom backend mail server.',
-    features: [
-      'Angular 21 application with Server-Side Rendering (@angular/ssr + Express 5), robots.txt, and sitemap.xml for SEO',
-      'Dedicated routes across practice areas: Advisory & Consultancy, Audit & Assurance, GST Services, Income Tax, Litigation, About Us, and Contact Us',
-      'Direct client consultation form integrated with @emailjs/browser, template-driven validation, and SweetAlert2 confirmation/error modals',
-      'Responsive Bootstrap 5 and Bootstrap Icons UI enhanced with AOS scroll reveal animations and custom Web Animations API transitions'
-    ],
-    stack: [
-      'Angular 21',
-      'TypeScript',
-      'Angular SSR',
-      'Express',
-      'Bootstrap 5',
-      'EmailJS',
-      'SweetAlert2',
-      'AOS',
-      'RxJS'
-    ],
-    highlights: [
-      'Live Production Deployment at saiyedassociates.com',
-      'Angular 21 SSR with Express 5 Node Engine',
-      'EmailJS Consultation Pipeline + SweetAlert2 Feedback',
-      '7 Standalone Practice & Informational Routes'
-    ],
-    liveUrl: 'https://www.saiyedassociates.com',
-    imageUrl: '/projects/ca-web/hero-portal.jpg',
-    galleryTitle: 'Live Angular 21 SSR Advisory Portal',
-    images: [
-      {
-        url: '/projects/ca-web/hero-portal.jpg',
-        caption: 'Saiyed & Associates Advisory Landing Page — Server-Side Rendered (SSR) Angular 21 portal with responsive navigation and practice highlights.',
-        tag: 'Portal Hero'
-      },
-      {
-        url: '/projects/ca-web/tax-services.jpg',
-        caption: 'Tax & Audit Advisory Modules — Service cards detailing ITR Filing (AIS/26AS matching), Tax Planning, TDS Retainers, Tax Audit Assistance (Section 44AB), Scrutiny Defense, and Corporate Tax Consultancy.',
-        tag: 'Tax & Audit'
-      },
-      {
-        url: '/projects/ca-web/gst-workflow.png',
-        caption: 'GST Compliance Workflow — Visual breakdown of GST registration, return preparation, ITC reconciliation, and statutory filing stages.',
-        tag: 'GST Workflow'
-      },
-      {
-        url: '/projects/ca-web/office-locator.jpg',
-        caption: 'Office Locator & Client Inquiry — Contact page pairing direct consultation dispatch (EmailJS + SweetAlert2) with office location details.',
-        tag: 'Contact & Map'
-      }
-    ],
-    caseStudy: [
-      {
-        title: 'Project Overview',
-        body: 'CA-Web is the live corporate website for Saiyed & Associates, built with Angular 21 standalone components and Angular SSR. It organizes the firm\'s statutory accounting and tax advisory practices into clear, navigable pages with direct client inquiry delivery.'
-      },
-      {
-        title: 'Angular 21 SSR Architecture',
-        body: 'Uses @angular/ssr with an Express 5 Node server (server.ts) to pre-render routes cleanly for search engines and fast initial paint, paired with static sitemap.xml and robots.txt configuration.'
-      },
-      {
-        title: 'Practice Routes & Client Inquiry Flow',
-        bullets: [
-          'Routes configured in app.routes.ts: Home, About-Us, Contact-Us, Consultancy-and-advisory, Audit-Assurance, GST-services, Income-Tax, and Litigation.',
-          'ContactUsComponents validates consultation forms with Angular FormsModule and dispatches messages via @emailjs/browser.',
-          'Provides clear success and error dialog feedback using SweetAlert2 with disabled submit state during async requests.'
         ]
       }
     ]
@@ -611,68 +451,7 @@ export const PROJECTS: ProjectItem[] = [
       }
     ]
   },
-  {
-    id: 'logistic-management',
-    name: 'Logistic Management',
-    subtitle: 'Fleet Operations, Freight Dispatch, Lorry Reports & Billing System',
-    featured: true,
-    tag: 'Flagship Platform',
-    description: 'A multi-layer fleet and freight operations web application (TransportGuru) built in ASP.NET Core 8 MVC, Entity Framework Core 9, and PostgreSQL, covering bookings, freight memos, dispatch challans, labour payments, QuestPDF invoices, Excel exports, and SMTP alerts.',
-    problem: 'Fleet operators managing depots, divisions, vehicles, drivers, bookings, freight memos, labour rates, and multi-party billing (consigner, consignee, customer) needed an integrated system replacing manual dispatch sheets and billing calculations.',
-    features: [
-      '22+ MVC operational controllers covering Companies, Depots, Divisions, Transporters, Vehicles, Drivers, Consigners, Consignees, Customers, Bookings, and Team Members',
-      'End-to-end consignment workflows: Freight Memos, Customer Freight & Rate matrices, Dispatch Challans, Invoices, and Lorry Reports',
-      'Labour and per-labour rate management with automated Labour Payment calculations and reporting',
-      'Dynamic PDF invoice generation using QuestPDF alongside ClosedXML, EPPlus, and OpenXML Excel workbook exports across invoices, challans, memos, and lorry reports',
-      'JWT cookie-backed authentication (AuthToken), AutoMapper 14 DTO mapping, QRCoder utilities, and Gmail SMTP email notifications'
-    ],
-    stack: [
-      'ASP.NET Core MVC',
-      'C# (.NET 8)',
-      'Entity Framework Core 9',
-      'PostgreSQL',
-      'JWT Auth',
-      'QuestPDF',
-      'ClosedXML',
-      'EPPlus',
-      'AutoMapper',
-      'QRCoder',
-      'SMTP Email'
-    ],
-    highlights: [
-      '6-Assembly Layered Solution (Common, Data, Domain, Postgres, Service, Web)',
-      'QuestPDF Invoices + ClosedXML & EPPlus Excel Exports',
-      '22+ Operational Controllers (Freight, Challan, Labour, Lorry)',
-      'JWT Cookie Authentication & Gmail SMTP Dispatch'
-    ],
-    caseStudy: [
-      {
-        title: 'Project Overview',
-        body: 'Logistic Management (TransportGuru) is an enterprise transport and freight operations web application engineered in ASP.NET Core 8 MVC with Entity Framework Core 9 and PostgreSQL. It centralizes depot setup, fleet and driver records, consignment bookings, freight billing, labour settlements, and document export pipelines.'
-      },
-      {
-        title: 'Multi-Layered Architecture',
-        body: 'Structured across 6 assemblies: TransportGuru (MVC Controllers & Views), TransportGuru.Service (22+ scoped repositories & login auth), TransportGuru.Data (repository contracts), TransportGuru.Domain (EF Core ApplicationDbContext & entities), TransportGuru.Postgres, and TransportGuru.common (EmailSender & shared constants).'
-      },
-      {
-        title: 'PDF, Excel & Email Pipelines',
-        bullets: [
-          'InvoiceController generates formatted PDF invoices with QuestPDF (Community license) alongside Excel exports.',
-          'DispatchChallanController, FreightMemoController, InvoiceController, and LorryReportController export structured .xlsx reports via ClosedXML and EPPlus.',
-          'EmailSender dispatches HTML operational notifications to team members and system users over configured SMTP (smtp.gmail.com).'
-        ]
-      },
-      {
-        title: 'Core Operational Modules',
-        bullets: [
-          'Master Data: Company, Depot, Division, Transporter, Vehicle Category, Vehicle, Driver, Customer, Consigner, and Consignee management.',
-          'Dispatch & Billing: BookController, CustomerFreightController, RateController, FreightMemoController, DispatchChallanController, and InvoiceController.',
-          'Labour & Analytics: LabourController, RatePerLabourController, LabourPaymentController, LorryReportController, and DasboardController secured via cookie-stored JWT tokens.'
-        ]
-      }
-    ]
-  },
-  {
+    {
     id: 'crl-erp-metacortax',
     name: 'Nexo7 ERP',
     subtitle: 'Modular Financial Analytics & Business Operations SPA (Angular 17)',
@@ -770,6 +549,81 @@ export const PROJECTS: ProjectItem[] = [
     ]
   },
   {
+    id: 'ca-web',
+    name: 'CA-Web (Saiyed & Associates)',
+    subtitle: 'Chartered Accountant Advisory Website (Angular 21 SSR)',
+    featured: false,
+    tag: 'Financial Portal',
+    description: 'A live Server-Side Rendered (SSR) web portal engineered with Angular 21, Express 5, TypeScript, and Bootstrap 5 for a Chartered Accountancy practice, showcasing statutory service divisions and EmailJS-powered client inquiry dispatch.',
+    problem: 'A Chartered Accountancy firm needed a fast, search-indexable web presence organizing specialized Tax, Audit, GST, Litigation, and Advisory practices alongside direct consultation inquiries without maintaining a custom backend mail server.',
+    features: [
+      'Angular 21 application with Server-Side Rendering (@angular/ssr + Express 5), robots.txt, and sitemap.xml for SEO',
+      'Dedicated routes across practice areas: Advisory & Consultancy, Audit & Assurance, GST Services, Income Tax, Litigation, About Us, and Contact Us',
+      'Direct client consultation form integrated with @emailjs/browser, template-driven validation, and SweetAlert2 confirmation/error modals',
+      'Responsive Bootstrap 5 and Bootstrap Icons UI enhanced with AOS scroll reveal animations and custom Web Animations API transitions'
+    ],
+    stack: [
+      'Angular 21',
+      'TypeScript',
+      'Angular SSR',
+      'Express',
+      'Bootstrap 5',
+      'EmailJS',
+      'SweetAlert2',
+      'AOS',
+      'RxJS'
+    ],
+    highlights: [
+      'Live Production Deployment at saiyedassociates.com',
+      'Angular 21 SSR with Express 5 Node Engine',
+      'EmailJS Consultation Pipeline + SweetAlert2 Feedback',
+      '7 Standalone Practice & Informational Routes'
+    ],
+    liveUrl: 'https://www.saiyedassociates.com',
+    imageUrl: '/projects/ca-web/hero-portal.jpg',
+    galleryTitle: 'Live Angular 21 SSR Advisory Portal',
+    images: [
+      {
+        url: '/projects/ca-web/hero-portal.jpg',
+        caption: 'Saiyed & Associates Advisory Landing Page — Server-Side Rendered (SSR) Angular 21 portal with responsive navigation and practice highlights.',
+        tag: 'Portal Hero'
+      },
+      {
+        url: '/projects/ca-web/tax-services.jpg',
+        caption: 'Tax & Audit Advisory Modules — Service cards detailing ITR Filing (AIS/26AS matching), Tax Planning, TDS Retainers, Tax Audit Assistance (Section 44AB), Scrutiny Defense, and Corporate Tax Consultancy.',
+        tag: 'Tax & Audit'
+      },
+      {
+        url: '/projects/ca-web/gst-workflow.png',
+        caption: 'GST Compliance Workflow — Visual breakdown of GST registration, return preparation, ITC reconciliation, and statutory filing stages.',
+        tag: 'GST Workflow'
+      },
+      {
+        url: '/projects/ca-web/office-locator.jpg',
+        caption: 'Office Locator & Client Inquiry — Contact page pairing direct consultation dispatch (EmailJS + SweetAlert2) with office location details.',
+        tag: 'Contact & Map'
+      }
+    ],
+    caseStudy: [
+      {
+        title: 'Project Overview',
+        body: 'CA-Web is the live corporate website for Saiyed & Associates, built with Angular 21 standalone components and Angular SSR. It organizes the firm\'s statutory accounting and tax advisory practices into clear, navigable pages with direct client inquiry delivery.'
+      },
+      {
+        title: 'Angular 21 SSR Architecture',
+        body: 'Uses @angular/ssr with an Express 5 Node server (server.ts) to pre-render routes cleanly for search engines and fast initial paint, paired with static sitemap.xml and robots.txt configuration.'
+      },
+      {
+        title: 'Practice Routes & Client Inquiry Flow',
+        bullets: [
+          'Routes configured in app.routes.ts: Home, About-Us, Contact-Us, Consultancy-and-advisory, Audit-Assurance, GST-services, Income-Tax, and Litigation.',
+          'ContactUsComponents validates consultation forms with Angular FormsModule and dispatches messages via @emailjs/browser.',
+          'Provides clear success and error dialog feedback using SweetAlert2 with disabled submit state during async requests.'
+        ]
+      }
+    ]
+  },
+  {
     id: 'appointment-management',
     name: 'Appointment Management',
     subtitle: 'SaaS Client Booking, Vendor Subscriptions & Razorpay Invoicing Platform',
@@ -852,5 +706,150 @@ export const PROJECTS: ProjectItem[] = [
         ]
       }
     ]
-  }
+  },
+  {
+    id: 'iscon-gathiya',
+    name: 'Iscon Gathiya',
+    subtitle: 'Multi-Branch Workforce, Branch & Shift Attendance Management System',
+    featured: true,
+    tag: 'Enterprise System',
+    description: 'An ASP.NET Core 8 MVC web application built with C#, Entity Framework Core, Dapper, and PostgreSQL to manage distributed restaurant branches, employee directories, and Day/Night shift attendance tracking across locations.',
+    problem: 'Coordinating staff records, Day/Night shift attendance, absentee tracking, and temporary branch transfers across multiple retail branches required a centralized database-backed web portal with role-based access control.',
+    features: [
+      'Multi-branch location management (BranchController) with encoded branch IDs, create/edit forms, and AJAX grid filtering across cities and states',
+      'Shift-segmented attendance tracking (AttendanceController) supporting Day/Night shift selection, live Present and Absent views, employee sign-out, absence reason updates, and inter-branch staff transfers (ChangeBranch)',
+      'Centralized Employee Directory (EmployeeController) with multi-criteria location, shift, and branch filters plus tabbed employee detail views (Overview, Contact, Employment, Documents)',
+      '6-project clean layered architecture (Common, Data, Domain, Postgres, Service, Web MVC) combining Entity Framework Core 8 with Dapper stored-data access',
+      'JWT cookie authentication, custom AuthManager authorization, IMemoryCache caching, and NLog diagnostics'
+    ],
+    stack: [
+      'ASP.NET Core MVC',
+      'C# (.NET 8)',
+      'Entity Framework Core',
+      'Dapper',
+      'PostgreSQL',
+      'JWT Auth',
+      'NLog',
+      'Bootstrap'
+    ],
+    highlights: [
+      '6-Layer Solution (Common, Data, Domain, Postgres, Service, Web)',
+      'Dual ORM Strategy: EF Core 8 (Npgsql) + DapperService',
+      'Day/Night Shift Attendance & Inter-Branch Transfers',
+      'JWT Cookie Authentication & Custom AuthManager'
+    ],
+    github: 'https://github.com/Sakhiya-Vishrut/IsconGathiya',
+    imageUrl: '/projects/iscon-gathiya/employee-details.jpg',
+    galleryTitle: 'Live Enterprise Portal & Operations UI',
+    images: [
+      {
+        url: '/projects/iscon-gathiya/employee-details.jpg',
+        caption: 'Employee Profile Details Modal — Staff record viewer featuring Overview, Contact, Employment, and Documents tabs with branch assignment and active status.',
+        tag: 'Employee Profile'
+      },
+      {
+        url: '/projects/iscon-gathiya/attendance-list.jpg',
+        caption: 'Branch Attendance Tracker — Live Present list segmented by branch and Day/Night shift toggles with instant search filtering and employee sign-out actions.',
+        tag: 'Attendance Tracker'
+      },
+      {
+        url: '/projects/iscon-gathiya/employee-directory.jpg',
+        caption: 'Centralized Employee Directory — Multi-criteria filtering across State, City, Shift, Branch, Name, and Staff ID with Day/Night shift rows and CRUD actions.',
+        tag: 'Employee Directory'
+      },
+      {
+        url: '/projects/iscon-gathiya/branch-management.jpg',
+        caption: 'Multi-Branch Operations Ledger — Store directory managing physical branch records across Gujarat locations including Changodar, Chotila, Makarba, Vadodara, and Gandhinagar.',
+        tag: 'Branch Directory'
+      }
+    ],
+    caseStudy: [
+      {
+        title: 'Project Overview',
+        body: 'ISconGathiya is an internal operations and workforce management web platform built with ASP.NET Core 8 MVC and PostgreSQL. It centralizes branch records, staff onboarding profiles, and daily Day/Night shift attendance workflows in a single administrative interface.'
+      },
+      {
+        title: 'Multi-Project Architecture',
+        body: 'The codebase follows a decoupled 6-project layout: IsconGathiya (MVC Controllers, Razor Views, Mappers, ViewModels), IsconGathiya.Service (Branch, Employee, Attendance, Location & Account repositories plus MemoryCacheManager), IsconGathiya.Data (DapperService), IsconGathiya.Domain (EF Core ApplicationDbContext & DataModels), IsconGathiya.Postgres, and IsconGathiya.Common (Auth, Crypto, Email, Logging helpers).'
+      },
+      {
+        title: 'Core Functional Modules',
+        bullets: [
+          'AttendanceController: Shift-based employee lookup (GetEmployeesByShift), attendance submission, Present/Absent dashboards, sign-out recording, reason updates, and inter-branch transfers.',
+          'BranchController: Branch directory listing and encoded-ID add/edit forms with SweetAlert TempData feedback notifications.',
+          'EmployeeController: Filterable staff directory with cascaded Country/State/City lookups (LocationRepository) and detail modal partials.',
+          'Global exception handling middleware in Program.cs dispatching structured diagnostic error reports in non-development environments.'
+        ]
+      },
+      {
+        title: 'Data & Security Layer',
+        bullets: [
+          'Uses Npgsql Entity Framework Core 8 alongside Dapper for high-efficiency filtered grid queries.',
+          'System.IdentityModel.Tokens.Jwt handles token generation and claim decoding for authenticated sessions.',
+          'MemoryCacheManager reduces repeated database lookups across location and branch dropdown datasets.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'logistic-management',
+    name: 'Logistic Management',
+    subtitle: 'Fleet Operations, Freight Dispatch, Lorry Reports & Billing System',
+    featured: true,
+    tag: 'Flagship Platform',
+    description: 'A multi-layer fleet and freight operations web application (TransportGuru) built in ASP.NET Core 8 MVC, Entity Framework Core 9, and PostgreSQL, covering bookings, freight memos, dispatch challans, labour payments, QuestPDF invoices, Excel exports, and SMTP alerts.',
+    problem: 'Fleet operators managing depots, divisions, vehicles, drivers, bookings, freight memos, labour rates, and multi-party billing (consigner, consignee, customer) needed an integrated system replacing manual dispatch sheets and billing calculations.',
+    features: [
+      '22+ MVC operational controllers covering Companies, Depots, Divisions, Transporters, Vehicles, Drivers, Consigners, Consignees, Customers, Bookings, and Team Members',
+      'End-to-end consignment workflows: Freight Memos, Customer Freight & Rate matrices, Dispatch Challans, Invoices, and Lorry Reports',
+      'Labour and per-labour rate management with automated Labour Payment calculations and reporting',
+      'Dynamic PDF invoice generation using QuestPDF alongside ClosedXML, EPPlus, and OpenXML Excel workbook exports across invoices, challans, memos, and lorry reports',
+      'JWT cookie-backed authentication (AuthToken), AutoMapper 14 DTO mapping, QRCoder utilities, and Gmail SMTP email notifications'
+    ],
+    stack: [
+      'ASP.NET Core MVC',
+      'C# (.NET 8)',
+      'Entity Framework Core 9',
+      'PostgreSQL',
+      'JWT Auth',
+      'QuestPDF',
+      'ClosedXML',
+      'EPPlus',
+      'AutoMapper',
+      'QRCoder',
+      'SMTP Email'
+    ],
+    highlights: [
+      '6-Assembly Layered Solution (Common, Data, Domain, Postgres, Service, Web)',
+      'QuestPDF Invoices + ClosedXML & EPPlus Excel Exports',
+      '22+ Operational Controllers (Freight, Challan, Labour, Lorry)',
+      'JWT Cookie Authentication & Gmail SMTP Dispatch'
+    ],
+    caseStudy: [
+      {
+        title: 'Project Overview',
+        body: 'Logistic Management (TransportGuru) is an enterprise transport and freight operations web application engineered in ASP.NET Core 8 MVC with Entity Framework Core 9 and PostgreSQL. It centralizes depot setup, fleet and driver records, consignment bookings, freight billing, labour settlements, and document export pipelines.'
+      },
+      {
+        title: 'Multi-Layered Architecture',
+        body: 'Structured across 6 assemblies: TransportGuru (MVC Controllers & Views), TransportGuru.Service (22+ scoped repositories & login auth), TransportGuru.Data (repository contracts), TransportGuru.Domain (EF Core ApplicationDbContext & entities), TransportGuru.Postgres, and TransportGuru.common (EmailSender & shared constants).'
+      },
+      {
+        title: 'PDF, Excel & Email Pipelines',
+        bullets: [
+          'InvoiceController generates formatted PDF invoices with QuestPDF (Community license) alongside Excel exports.',
+          'DispatchChallanController, FreightMemoController, InvoiceController, and LorryReportController export structured .xlsx reports via ClosedXML and EPPlus.',
+          'EmailSender dispatches HTML operational notifications to team members and system users over configured SMTP (smtp.gmail.com).'
+        ]
+      },
+      {
+        title: 'Core Operational Modules',
+        bullets: [
+          'Master Data: Company, Depot, Division, Transporter, Vehicle Category, Vehicle, Driver, Customer, Consigner, and Consignee management.',
+          'Dispatch & Billing: BookController, CustomerFreightController, RateController, FreightMemoController, DispatchChallanController, and InvoiceController.',
+          'Labour & Analytics: LabourController, RatePerLabourController, LabourPaymentController, LorryReportController, and DasboardController secured via cookie-stored JWT tokens.'
+        ]
+      }
+    ]
+  },
 ];

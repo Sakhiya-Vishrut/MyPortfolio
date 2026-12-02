@@ -80,7 +80,7 @@
             </div>
             <p class="q-growth-title">{{ step }}</p>
             <div class="q-growth-track" aria-hidden="true">
-              <span class="q-growth-fill" [style.width.%]="(idx + 1) * 25"></span>
+              <span class="q-growth-fill" [style.width.%]="growthWeights[idx] ?? 92"></span>
             </div>
           </div>
         }

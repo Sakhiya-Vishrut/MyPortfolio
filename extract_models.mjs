@@ -128,7 +128,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     role: 'Junior Software Engineer',
     org: 'Hats Off Solutions',
-    place: 'Gandhinagar / Ahmedabad, Gujarat, India',
+    place: 'Gandhinagar',
     badge: 'Current role',
     current: true,
     points: [
@@ -199,7 +199,7 @@ export const SOCIAL_LINKS = {
   email: 'sakhiyavishrut.me@gmail.com',
   phone: '+91 7573008353',
   phoneTel: 'tel:+917573008353',
-  location: 'Ahmedabad, Gujarat, India',
+  location: 'Ahmedabad',
   resume: '/resume/Vishrut-Sakhiya-Resume.pdf'
 };
 

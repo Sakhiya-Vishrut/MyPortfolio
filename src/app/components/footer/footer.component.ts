@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PortfolioService } from '../../services/portfolio.service';
-import { ScrollService } from '../../services/scroll.service';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import {
   AsteroidBeltPlanetComponent,
@@ -23,7 +22,6 @@ interface FooterNavLink {
 })
 export class FooterComponent {
   private readonly portfolioService = inject(PortfolioService);
-  private readonly scrollService = inject(ScrollService);
 
   readonly socialLinks = this.portfolioService.socialLinks;
   readonly copied = signal<boolean>(false);
@@ -38,8 +36,8 @@ export class FooterComponent {
     stipple: 'dither',
     stippleSize: 1,
     levels: 5,
-    exposure: 0.78,
-    grain: 0.82,
+    exposure: 0.68,
+    grain: 0.80,
   };
 
   readonly quickLinks: FooterNavLink[] = [
@@ -65,9 +63,5 @@ export class FooterComponent {
         setTimeout(() => this.copied.set(false), 2400);
       });
     }
-  }
-
-  scrollToTop(): void {
-    this.scrollService.scrollTo(0, 0);
   }
 }
